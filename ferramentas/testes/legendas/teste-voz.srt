@@ -1,0 +1,7 @@
+1
+00:00:00,000 --> 00:00:04,440
+Olá, aqui é o teste de legenda automática do André Vadella.
+
+2
+00:00:04,799 --> 00:00:06,559
+Performance e evolução.
