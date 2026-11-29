@@ -24,12 +24,18 @@ def main():
     ap.add_argument("midia")
     ap.add_argument("--modelo", default="large-v3-turbo")
     ap.add_argument("--idioma", default="pt")
+    ap.add_argument(
+        "--dica",
+        default="André Varela, Performance & Evolução, GTA Loucura, GTA 6, hipertrofia, RIR, consultoria esportiva.",
+        help="Nomes e termos que costumam aparecer (melhora a grafia)",
+    )
     a = ap.parse_args()
 
     midia = Path(a.midia)
     modelo = WhisperModel(a.modelo, device="cpu", compute_type="int8")
     segs, info = modelo.transcribe(
-        str(midia), language=a.idioma, word_timestamps=True, vad_filter=True
+        str(midia), language=a.idioma, word_timestamps=True, vad_filter=True,
+        initial_prompt=a.dica,
     )
     segs = list(segs)
 
