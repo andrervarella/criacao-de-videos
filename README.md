@@ -31,3 +31,7 @@ Tudo aqui é visível para qualquer pessoa, **para sempre** (o histórico do Git
 
 - ✅ Pode: logo, moldura, layout, arte e vídeo de divulgação que vão ser postados de qualquer jeito.
 - ❌ Não pode: dados de alunos, senhas e chaves, documentos pessoais, ou arte e roteiro de jogo que ainda devem ficar em segredo.
+
+## Ferramentas gratuitas de vídeo
+
+HyperFrames, FFmpeg, Whisper e yt-dlp: [`ferramentas/FERRAMENTAS-VIDEO.md`](ferramentas/FERRAMENTAS-VIDEO.md). Inclui legenda automática (`para-legendar/`) e render HyperFrames (`hyperframes/<projeto>/`) rodando no GitHub.

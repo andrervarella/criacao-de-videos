@@ -97,3 +97,7 @@ O formato do `slides.json` é o mesmo da GTA Loucura (`tipo`, `etiqueta`, `titul
 
 ## Atualização de publicação (25/11/2026)
 Para AV, priorizar Metricool para Insights, melhores horários e agendamento nativo; Windsor.ai pode ser alternativa de publicação imediata quando autorizado e disponível. Isso substitui as indicações antigas de publicar exclusivamente pelo Windsor ou vidIQ. Confirmar conta correta, limite do plano, mídia, aprovação final, data/fuso e ausência de duplicidade; consultar calendário e confirmar status. Dados de acesso e operação ficam somente nos protocolos privados. Respeitar as diretrizes AV vigentes, inclusive não pedir salvamentos/compartilhamentos explicitamente como padrão.
+
+## Ferramentas gratuitas (29/11/2026)
+
+Usar também HyperFrames, FFmpeg, Whisper (legenda automática) e yt-dlp (só estudo): ver `ferramentas/FERRAMENTAS-VIDEO.md`.

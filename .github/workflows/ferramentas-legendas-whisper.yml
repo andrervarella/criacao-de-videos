@@ -1,0 +1,76 @@
+name: Ferramentas - Legendas automáticas (Whisper)
+# Como usar: suba um vídeo/áudio em qualquer pasta chamada "para-legendar/"
+# (ex.: gta-loucura/videos/2026-12-01-xxx/para-legendar/corte.mp4).
+# As legendas .srt/.vtt/.txt/.palavras.json aparecem ao lado do arquivo.
+# Também roda pelo botão "Run workflow" informando o caminho do arquivo.
+on:
+  push:
+    paths:
+      - '**/para-legendar/**.mp4'
+      - '**/para-legendar/**.mov'
+      - '**/para-legendar/**.m4a'
+      - '**/para-legendar/**.mp3'
+      - '**/para-legendar/**.wav'
+      - '.github/workflows/ferramentas-legendas-whisper.yml'
+      - 'ferramentas/scripts/legendar.py'
+  workflow_dispatch:
+    inputs:
+      arquivo:
+        description: 'Caminho do vídeo/áudio no repositório'
+        required: true
+      modelo:
+        description: 'Modelo Whisper (large-v3-turbo = melhor; small = mais rápido)'
+        default: 'large-v3-turbo'
+permissions:
+  contents: write
+concurrency:
+  group: legendas-whisper
+  cancel-in-progress: false
+jobs:
+  legendar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Instalar FFmpeg, espeak-ng e faster-whisper (tudo gratuito)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
+          python -m pip install -q faster-whisper
+      - name: Descobrir o que legendar
+        id: lista
+        run: |
+          if [ -n "${{ github.event.inputs.arquivo }}" ]; then
+            echo "${{ github.event.inputs.arquivo }}" > lista.txt
+          else
+            BEFORE="${{ github.event.before }}"
+            if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then BEFORE="HEAD~1"; fi
+            git diff --name-only --diff-filter=AM "$BEFORE" "${{ github.sha }}" \
+              | grep -E '/para-legendar/.*\.(mp4|mov|m4a|mp3|wav)$' > lista.txt || true
+          fi
+          # Autoteste: quando o próprio workflow/script muda, gera uma voz em português e legenda
+          if [ ! -s lista.txt ]; then
+            mkdir -p ferramentas/testes/legendas
+            espeak-ng -v pt-br -s 140 -w ferramentas/testes/legendas/teste-voz.wav \
+              "Olá, aqui é o teste de legenda automática do André Varela. Performance e evolução."
+            echo ferramentas/testes/legendas/teste-voz.wav > lista.txt
+          fi
+          cat lista.txt
+      - name: Gerar legendas
+        run: |
+          while IFS= read -r f; do
+            [ -z "$f" ] && continue
+            python ferramentas/scripts/legendar.py "$f" --modelo "${{ github.event.inputs.modelo || 'large-v3-turbo' }}"
+          done < lista.txt
+      - name: Salvar legendas no repositório
+        run: |
+          git config user.name "AV Editorial Bot"
+          git config user.email "av-editorial-bot@users.noreply.github.com"
+          git add -A -- '*.srt' '*.vtt' '*.palavras.json' '*.txt' ':!lista.txt' 'ferramentas/testes/legendas/'
+          if ! git diff --cached --quiet; then
+            git commit -m "Legendas automáticas (Whisper)"
+            git pull --rebase -q && git push
+          fi

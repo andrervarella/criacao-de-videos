@@ -160,3 +160,7 @@ Ver `gta-loucura/modelos/README.md`. Vídeo = layout v6 (vídeo grande + letras 
 
 ## Atualização de publicação (25/11/2026)
 Para GTA Loucura, usar Windsor.ai como opção de publicação imediata e Metricool para agenda nativa, Insights e melhores horários; vidIQ segue opção de produção/hospedagem e publicação quando autorizado e verificado. Validar conta, permissões e limites em cada execução. Nunca duplicar peças em ferramentas distintas; conferir histórico, aprovação, qualidade e status real. Agendado não significa publicado. Dados de acesso e operação ficam somente nos protocolos privados.
+
+## Ferramentas gratuitas (29/11/2026)
+
+Usar também HyperFrames, FFmpeg, Whisper (legenda automática) e yt-dlp (só estudo): ver `ferramentas/FERRAMENTAS-VIDEO.md`.

@@ -1,0 +1,69 @@
+name: Ferramentas - Renderizar vídeo HyperFrames
+# Como usar: cada vídeo é uma pasta dentro de uma pasta "hyperframes/"
+# (ex.: andre-varela/hyperframes/abertura-v1-1080x1920/index.html).
+# Ao subir/alterar o index.html, o MP4 sai em <projeto>/render/<projeto>.mp4
+# e fica no link público raw.githubusercontent.com/andrervarella/criacao-de-videos/main/...
+# Também roda pelo botão "Run workflow" informando a pasta do projeto.
+on:
+  push:
+    paths:
+      - '**/hyperframes/*/index.html'
+      - '**/hyperframes/*/compositions/**'
+      - '.github/workflows/ferramentas-render-hyperframes.yml'
+  workflow_dispatch:
+    inputs:
+      projeto:
+        description: 'Pasta do projeto (a que tem o index.html)'
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: render-hyperframes
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar FFmpeg e fontes
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-noto-color-emoji
+      - name: Descobrir projetos alterados
+        run: |
+          if [ -n "${{ github.event.inputs.projeto }}" ]; then
+            echo "${{ github.event.inputs.projeto }}" > projetos.txt
+          else
+            BEFORE="${{ github.event.before }}"
+            if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then BEFORE="HEAD~1"; fi
+            git diff --name-only --diff-filter=AM "$BEFORE" "${{ github.sha }}" \
+              | grep -E '/hyperframes/[^/]+/' | sed -E 's#(.*/hyperframes/[^/]+)/.*#\1#' | sort -u > projetos.txt || true
+            # Autoteste quando o próprio workflow muda
+            [ -s projetos.txt ] || echo ferramentas/testes/hyperframes/teste-av-1080x1920 > projetos.txt
+          fi
+          cat projetos.txt
+      - name: Checar e renderizar
+        env:
+          HYPERFRAMES_SKIP_SKILLS: '1'
+        run: |
+          while IFS= read -r p; do
+            [ -z "$p" ] && continue
+            nome=$(basename "$p")
+            mkdir -p "$p/render"
+            (cd "$p" && npx -y hyperframes@latest lint || true)
+            (cd "$p" && npx -y hyperframes@latest render -o "render/$nome.mp4")
+            ffprobe -v error -show_entries format=duration:stream=width,height -of csv=p=0 "$p/render/$nome.mp4"
+          done < projetos.txt
+      - name: Hospedar MP4 no GitHub público
+        run: |
+          git config user.name "AV Editorial Bot"
+          git config user.email "av-editorial-bot@users.noreply.github.com"
+          git add -A -- '**/hyperframes/*/render/*.mp4'
+          if ! git diff --cached --quiet; then
+            git commit -m "Render HyperFrames"
+            git pull --rebase -q && git push
+          fi
