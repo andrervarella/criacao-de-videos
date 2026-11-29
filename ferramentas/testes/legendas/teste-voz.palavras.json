@@ -47,26 +47,26 @@
  {
   "palavra": "André",
   "inicio": 3.4,
-  "fim": 3.86
+  "fim": 3.88
  },
  {
-  "palavra": "Vadella.",
-  "inicio": 3.86,
-  "fim": 4.44
+  "palavra": "Varela,",
+  "inicio": 3.88,
+  "fim": 4.46
  },
  {
   "palavra": "Performance",
-  "inicio": 4.8,
+  "inicio": 4.9,
   "fim": 5.46
  },
  {
-  "palavra": "e",
+  "palavra": "&",
   "inicio": 5.46,
-  "fim": 6.0
+  "fim": 6.02
  },
  {
-  "palavra": "evolução.",
-  "inicio": 6.0,
-  "fim": 6.56
+  "palavra": "Evolução.",
+  "inicio": 6.02,
+  "fim": 6.66
  }
 ]
