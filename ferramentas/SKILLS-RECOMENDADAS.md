@@ -11,6 +11,7 @@ Existência conferida no GitHub em 04/12/2026; **ainda não testadas no nosso fl
 | Ghost Editor | `kurbaitaev/ghost-editor` | Gravação crua falando → Reel pronto (19 estilos). Ideal para o Instagram **André Varela** (ele falando dá mais views). Segundo o post de divulgação, renderiza no Mac: deixar para quando houver computador. |
 | last30days | `mvanhorn/last30days-skill` | Pauta: o que o público falou nos últimos 30 dias (Reddit, X, YouTube, TikTok). Para GTA Loucura e AV Games. |
 | Humanizer | `blader/humanizer` | Revisar legendas, roteiros e carrosséis para não soar como IA (regra do André). |
+| VoiceStudio | `debpalash/VoiceStudio` | Alternativa local e grátis ao ElevenLabs (clonar/criar voz, dublar, transcrever). Roda no computador com placa de vídeo (CUDA) ou Mac: **só quando o André tiver computador**. Até lá, vozes dos jogos seguem no ElevenLabs. Usar só o repositório original; evitar forks recém-criados com app/modelos empacotados (risco de segurança). |
 | Lista Awesome Claude Video Skills | (catálogo do Agent Skills Hub) | Consultar quando faltar ferramenta para uma etapa. |
 
 ## Receita: 1 gravação = 1 semana de conteúdo
