@@ -15,22 +15,24 @@ os.makedirs('seg', exist_ok=True); os.makedirs('ov', exist_ok=True)
 # (t0, t1, fonte, início na fonte, recorte "w:h:x:y" ou None, título, badge, legenda-pequena)
 SEG = [
  (0.0, 4.4, AR, 20.3, '1080:1090:0:420', 'CRIEI GAMES\nSEM SABER PROGRAMAR', None, None),
- (4.4, 8.3, PZ+'jogo_fase1/revisao/animacao_0312/golpes_casaco_lamina_em_jogo.mp4', 2.0, None, 'O QUE NINGUÉM\nTE CONTA', None, None),
- (8.3, 12.2, BO, 16.4, '1080:620:0:610', 'PERSONAL TRAINER\nHORAS VAGAS · SÓ NO CELULAR', None, None),
+ (4.4, 8.2, PZ+'jogo_fase1/revisao/animacao_0312/golpes_casaco_lamina_em_jogo.mp4', 2.0, None, 'O QUE NINGUÉM\nTE CONTA', None, None),
+ (8.2, 12.2, BO, 16.4, '1080:620:0:610', 'PERSONAL TRAINER\nHORAS VAGAS · SÓ NO CELULAR', None, None),
  (12.2, 13.4, AR, 10.0, '1080:1090:0:420', None, None, 'ARASHI VANGUARD'),
  (13.4, 14.6, BO, 25.0, '1080:620:0:610', None, None, 'BOTECO SIMULATOR'),
  (14.6, 15.8, PZ+'jogo_fase1/revisao/animacao_0312/corrida_presidiario_em_jogo.mp4', 0.8, None, None, None, 'PROTOCOLO ZERO'),
- (15.8, 18.5, BO, 49.0, '1080:990:0:600', 'FERRAMENTAS CERTAS\n+ IA BOA', None, None),
- (18.5, 21.0, 'CODE', 0, None, None, ('CLAUDE', 'Opus · escreve o código'), None),
- (21.0, 23.5, PZ+'jogo_fase1/revisao/animacao_0312/golpes_casaco_maos_em_jogo.mp4', 3.0, None, None, ('CLAUDE', 'Opus · escreve o código'), None),
- (23.5, 25.4, PZ+'jogo_fase1/revisao/animacao_0312/golpes_presidiario_em_jogo.mp4', 2.0, None, None, ('PIXELLAB', 'arte em pixel'), None),
- (25.4, 27.9, MOTO, 0, None, None, ('CHATGPT', 'imagem de cena'), None),
- (27.9, 29.8, AR, 0.3, '1080:1090:0:420', None, ('MINIMAX', 'voz do narrador'), None),
- (29.8, 32.2, BO, 32.6, '1080:990:0:600', None, ('ELEVENLABS', 'voz dos personagens'), None),
- (32.2, 35.6, AR, 16.0, '1080:1090:0:420', None, ('VERCEL', 'link · joga no celular'), None),
- (35.6, 38.2, BO, 44.4, '1080:990:0:600', 'HISTÓRIA · PIADAS\nPERSONAGENS: ISSO É MEU', None, None),
- (38.2, 42.2, PZ+'jogo_fase1/assets/cutscenes_hf/jorge/JC-01_video_v1.mp4', 0.0, None, 'INSPIRAÇÃO NOS CLÁSSICOS\nRESULTADO ÚNICO', None, None),
- (42.2, 47.6, INTRO, 1.0, None, None, None, None),
+ (15.8, 18.6, BO, 49.0, '1080:990:0:600', 'FERRAMENTAS CERTAS\n+ IA BOA', None, None),
+ (18.6, 21.0, 'CODE', 0, None, None, ('CLAUDE', 'Opus · escreve o código'), None),
+ (21.0, 23.6, PZ+'jogo_fase1/revisao/animacao_0312/golpes_casaco_maos_em_jogo.mp4', 3.0, None, None, ('CLAUDE', 'Opus · escreve o código'), None),
+ (23.6, 25.5, AR, 12.0, '1080:1090:0:420', None, ('GODOT', 'motor do jogo'), None),
+ (25.5, 27.8, 'CODE2', 0, None, None, ('GITHUB', 'guarda tudo do projeto'), None),
+ (27.8, 29.7, PZ+'jogo_fase1/revisao/animacao_0312/golpes_presidiario_em_jogo.mp4', 2.0, None, None, ('PIXELLAB', 'arte em pixel'), None),
+ (29.7, 32.5, MOTO, 0, None, None, ('CHATGPT', 'imagem de cena'), None),
+ (32.5, 34.5, AR, 0.3, '1080:1090:0:420', None, ('MINIMAX', 'voz do narrador'), None),
+ (34.5, 36.9, BO, 32.6, '1080:990:0:600', None, ('ELEVENLABS', 'voz dos personagens'), None),
+ (36.9, 40.4, AR, 16.0, '1080:1090:0:420', None, ('VERCEL', 'link · joga no celular'), None),
+ (40.4, 44.3, BO, 44.4, '1080:990:0:600', 'HISTÓRIA · PIADAS\nPERSONAGENS: ISSO É MEU', None, None),
+ (44.3, 47.3, PZ+'jogo_fase1/assets/cutscenes_hf/jorge/JC-01_video_v1.mp4', 0.0, None, 'INSPIRAÇÃO NOS CLÁSSICOS\nRESULTADO ÚNICO', None, None),
+ (47.3, 52.8, INTRO, 1.0, None, None, None, None),
 ]
 TOTAL = SEG[-1][1]
 
@@ -44,8 +46,8 @@ def run(cmd): subprocess.run(cmd, check=True)
 # ---------- 1. segmentos ----------
 def seg_video(i, s):
     t0, t1, src, ss, crop, *_ = s; d = t1 - t0; out = f'seg/{i:02d}.mp4'
-    if src == 'CODE':
-        code_card(d, out); return out
+    if src in ('CODE', 'CODE2'):
+        code_card(d, out, 'boteco/marketing/build_comercial7.py' if src == 'CODE2' else 'arashi/marketing/comercial_curto/montar.py'); return out
     if src.endswith('.png'):
         # Ken Burns lento na pintura
         vf = (f"scale=2160:-1,zoompan=z='1+0.0015*in':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={int(d*FPS)}:s={W}x{H}:fps={FPS},"
@@ -59,9 +61,9 @@ def seg_video(i, s):
     run(['ffmpeg','-v','error','-y','-ss',f'{ss:.3f}','-i',src,'-t',f'{d:.3f}','-filter_complex',vf,'-an','-c:v','libx264','-preset','veryfast','-crf','18',out])
     return out
 
-def code_card(d, out):
+def code_card(d, out, path):
     """Painel escuro com código real do repositório rolando (ideia: 'o Claude escreve o código')."""
-    src = open('arashi/marketing/comercial_curto/montar.py', encoding='utf8').read().splitlines()[:120]
+    src = open(path, encoding='utf8').read().splitlines()[:120]
     lh = 40; img = Image.new('RGB', (W, lh*len(src)+H), (16, 18, 24)); dr = ImageDraw.Draw(img)
     for k, line in enumerate(src):
         col = (120, 200, 255) if line.strip().startswith(('def','import','from','for','if')) else (200, 205, 215)
@@ -124,7 +126,7 @@ img = Image.new('RGBA', (W, 420), (0,0,0,0)); dr = ImageDraw.Draw(img)
 shadow_text(dr, (W//2, 40), 'QUER JOGAR DE GRAÇA?', font(70), (255,255,255))
 shadow_text(dr, (W//2, 160), 'COMENTA', font(96, 900), (255,214,0))
 shadow_text(dr, (W//2, 280), 'SEGREDO', font(120, 900), (255,214,0))
-img.save('ov/cta.png'); ovs.append(('ov/cta.png', 0, 1150, 42.2, TOTAL))
+img.save('ov/cta.png'); ovs.append(('ov/cta.png', 0, 1150, 47.3, TOTAL))
 # marca d'água
 img = Image.new('RGBA', (W, 80), (0,0,0,0)); dr = ImageDraw.Draw(img)
 shadow_text(dr, (W-40, 40), '@_avgames', font(34, 700), (255,255,255), anchor='rm', stroke=5)
@@ -157,7 +159,7 @@ fc = fc.rstrip(';')
 run(['ffmpeg','-v','error','-y',*inputs,'-filter_complex',fc,'-map',last,'-c:v','libx264','-preset','medium','-crf','19','-pix_fmt','yuv420p','video_mudo.mp4'])
 
 # música: trilha do próprio comercial do Arashi (música do jogo), baixa, com fade
-run(['ffmpeg','-v','error','-y','-i',AR,'-vn','-af','volume=0.22,afade=t=in:d=1,afade=t=out:st=26:d=2','-t','28','musica.wav'])
+run(['ffmpeg','-v','error','-y','-i',AR,'-vn','-af','volume=0.22,afade=t=in:d=1','-t','28','musica.wav'])
 run(['ffmpeg','-v','error','-y','-i','video_mudo.mp4','-i','narr/narr.mp3','-stream_loop','-1','-i','musica.wav',
      '-filter_complex', f"[1:a]adelay=200|200,apad[n];[2:a]atrim=0:{TOTAL},afade=t=out:st={TOTAL-2}:d=2[m];[n][m]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,alimiter=limit=0.95[a]",
      '-map','0:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',
