@@ -1,6 +1,6 @@
 # Reel "O que ninguém te conta" (AV Games) — 25/12/2026
 
-Vídeo vertical 1080×1920, 71 s (v7, 26/12): no ElevenLabs entram a fuga da pensão (Adilson + Seu Firmino, trailer vertical v3 60–68 s) e o pedreiro Vardeci (comercial v7 36–41 s), com as vozes originais; pênalti do bêbado (comercial v6 52 s) na parte da história; Fiado com virar o espeto (PixelLab), separar briga (ferramentas) e virar a cerveja no copo (montagem).
+Vídeo vertical 1080×1920, 71 s (v8, 26/12): gameplay atual do Arashi v0.31 (`marketing/gameplay-reel/` do repo do jogo: entrada do Baku, combate, poder roubado) e do Protocolo Zero; Boteco ainda com trechos dos comerciais antigos (aguardando gravação atual).
 
 - 1080p: `o-que-ninguem-te-conta-1080p.mp4` (26 MB) · 720p: `o-que-ninguem-te-conta-720p.mp4` (6 MB)
 - Narração: ElevenLabs, voz "AV Games - Narrador da locadora (retrô)" (OCLTqlGop8p9wJb0KguF), eleven_v4. Tempos das palavras em `narracao-palavras.json`.
