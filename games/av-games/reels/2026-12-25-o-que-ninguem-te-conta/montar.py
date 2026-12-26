@@ -20,7 +20,7 @@ IMG = {
  'ftw': '/home/claude/ftw-race/assets/previews/cascavel/reta-principal.png',
 }
 NARR = 'narr/narr5.mp3'; WORDS = 'narr/words5.json'
-os.makedirs('seg8', exist_ok=True); os.makedirs('ov8', exist_ok=True)
+os.makedirs('seg9', exist_ok=True); os.makedirs('ov9', exist_ok=True)
 
 # cortes na narração (tempo da narração) e amostras inseridas
 CUT1, CUT2 = 29.72, 32.18
@@ -28,9 +28,8 @@ A = [(PZ + 'jogo_fase1/assets/audio/narr/narr_001.ogg', 'O mundo mudou, e três 
 T3 = 'boteco/marketing/Boteco Simulator - trailer vertical v3.mp4'
 B6 = 'boteco/marketing/Boteco Simulator - comercial v6 carro do ovo.mp4'
 # (arquivo, início, duração, recorte, legenda, quem)
-B = [(T3, 60.0, 3.9, '1080:990:0:600', 'Me esconde! O sargento tá vindo com o mandado da pensão!', 'ADILSON · FUGA DA PENSÃO'),
-     (T3, 64.0, 3.9, '1080:990:0:600', 'Entra no meio da roda de truco, sô, que eu tampo ocê com o boné.', 'SEU FIRMINO'),
-     (BO, 36.2, 5.0, '1080:990:0:600', 'O caminhão de areia atolô. Atolô na areia, patrão. Ironia do destino.', 'VARDECI · O PEDREIRO')]
+B = [('boteco/marketing/gameplay-reel/esconder_pensao.mp4', 0.0, 10.33, '1060:596:110:40', [(0.0, 'Eu sou um santo. Eu sou um santo.', 'ADILSON · ESCONDIDO DA PENSÃO'), (2.6, 'Bar arrumadinho. Tudo no lugar.', 'SARGENTO MOREIRA'), (5.6, 'TRUCO, marreco! Corre não, sô!', 'SEU FIRMINO'), (8.1, 'Hã? Que gritaria é essa aí?', 'SARGENTO MOREIRA')], None),
+     ('boteco/marketing/gameplay-reel/pedreiro.mp4', 0.3, 4.9, '1000:562:280:0', [(0.0, 'Mestre de obra! Nóis vai te pagá... semana que vem.', 'VARDECI · O PEDREIRO')], None)]
 PAD = 0.35
 def dur(p): return float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',p],capture_output=True,text=True).stdout)
 DA = sum(dur(p) + PAD for p, *_ in A); DB = sum(x[2] + PAD for x in B)
@@ -51,11 +50,12 @@ CA = '1080:1090:0:420'; CB = '1080:620:0:610'; CBX = '1080:990:0:600'
 PZM = PZ+'jogo_fase1/revisao/animacao_0312/golpes_casaco_maos_em_jogo.mp4'
 GR = PZ+'marketing/gameplay-reel/'
 AG = 'arashi/marketing/gameplay-reel/'; CZ = '1000:562'
+BG = 'boteco/marketing/gameplay-reel/'; CB2 = '1120:630'
 M0, M1 = 44.6, 48.22; MD = (M1 - M0) / 5
 SEG = [
  (0.0, 2.84, GR+'casaco_lamina.mp4', 5.5, None, 'CRIEI GAMES SEM\nENTENDER NADA DISSO', None, None),
  (2.84, 6.2, AG+'chefe_entrada.mp4', 0.8, CZ, 'O SEGREDO QUE EU DEMOREI\n6 MESES PRA APRENDER', None, None),
- (6.2, 9.48, BO, 24.5, CB, 'O SEGREDO QUE EU DEMOREI\n6 MESES PRA APRENDER', None, None),
+ (6.2, 9.48, BG+'truco.mp4', 0.0, CB2, 'O SEGREDO QUE EU DEMOREI\n6 MESES PRA APRENDER', None, None),
  (9.48, 13.89, FI+'c09.mp4', 1.0, None, 'FERRAMENTAS CERTAS\n+ IA BOA', None, None),
  (13.89, 16.04, 'CODE', 0, None, None, ('CLAUDE', 'Opus · escreve o código'), None),
  (16.04, 18.68, GR+'fuga_cadeia_combate.mp4', 1.0, None, None, ('CLAUDE', 'Opus · escreve o código'), None),
@@ -65,14 +65,14 @@ SEG = [
  (24.56, 27.04, IMG['lua'], 0, None, None, ('CHATGPT', 'imagem de cena'), None),
  (27.04, CUT1, IMG['torre'], 0, None, None, ('MINIMAX', 'voz do narrador'), None),
  ('abs', A0, A0 + DA, GR+'nave.mp4', 0.0, None, None, ('MINIMAX', 'voz do narrador'), None),
- (CUT1, CUT2, BO, 32.0, CBX, None, ('ELEVENLABS', 'voz dos personagens'), None),
+ (CUT1, CUT2, BG+'mecanico_desculpa.mp4', 0.0, CB2, None, ('ELEVENLABS', 'voz dos personagens'), None),
 ] + [('abs', B0 + sum(x[2] + PAD for x in B[:j]), B0 + sum(x[2] + PAD for x in B[:j+1]), x[0], x[1], x[3], None, ('ELEVENLABS', 'voz dos personagens'), None) for j, x in enumerate(B)] + [
  (CUT2, 35.92, GR+'plataforma_castlevania.mp4', 2.6, None, None, ('VERCEL', 'link · joga no celular'), None),
- (35.92, 41.15, BO, 16.4, CB, 'PERSONAL TRAINER\nHORAS VAGAS · SÓ NO CELULAR', None, None),
+ (35.92, 41.15, BG+'mecanico.mp4', 0.4, CB2, 'PERSONAL TRAINER\nHORAS VAGAS · SÓ NO CELULAR', None, None),
  (41.15, 42.9, GR+'navinha_ou_moto.mp4', 0.5, None, 'HISTÓRIA · PIADAS\nPERSONAGENS: ISSO É MEU', None, None),
- (42.9, M0, B6, 52.6, CB, 'HISTÓRIA · PIADAS\nPERSONAGENS: ISSO É MEU', None, None),
+ (42.9, M0, BG+'penalti_bebado.mp4', 3.2, '960:540', 'HISTÓRIA · PIADAS\nPERSONAGENS: ISSO É MEU', None, None),
  (M0, M0+MD, AG+'poder_roubado.mp4', 5.0, CZ, None, None, 'ARASHI VANGUARD'),
- (M0+MD, M0+2*MD, BO, 25.0, CB, None, None, 'BOTECO SIMULATOR'),
+ (M0+MD, M0+2*MD, BG+'caramelo_espetinho.mp4', 2.2, CB2, None, None, 'BOTECO SIMULATOR'),
  (M0+2*MD, M0+3*MD, GR+'navinha_ou_moto.mp4', 6.0, None, None, None, 'PROTOCOLO ZERO'),
  (M0+3*MD, M0+4*MD, FI+'c06.mp4', 0.2, None, None, None, 'FIADO SÓ AMANHÃ'),
  (M0+4*MD, M1, IMG['ftw'], 0, None, None, None, 'FTW RACE · EM PREPARAÇÃO'),
@@ -94,7 +94,7 @@ def run(cmd): subprocess.run(cmd, check=True)
 
 # ---------- 1. segmentos ----------
 def seg_video(i, s):
-    t0, t1, src, ss, crop, *_ = s; d = t1 - t0; out = f'seg8/{i:02d}.mp4'
+    t0, t1, src, ss, crop, *_ = s; d = t1 - t0; out = f'seg9/{i:02d}.mp4'
     if src in ('CODE', 'CODE2'):
         code_card(d, out, 'boteco/marketing/build_comercial7.py' if src == 'CODE2' else 'arashi/marketing/comercial_curto/montar.py'); return out
     if src.endswith('.png'):
@@ -133,8 +133,8 @@ def exact(i, s, p):
     run(['ffmpeg','-v','error','-y','-i',p,'-vf',f'tpad=stop_mode=clone:stop={max(0,N-n)+2},fps={FPS}','-frames:v',str(N),'-an','-c:v','libx264','-preset','veryfast','-crf','18',q])
     return q
 parts = [exact(i, s, seg_video(i, s)) for i, s in enumerate(SEG)]
-open('seg8/list.txt','w').write(''.join(f"file '{os.path.abspath(p)}'\n" for p in parts))
-run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i','seg8/list.txt','-c','copy','base8.mp4'])
+open('seg9/list.txt','w').write(''.join(f"file '{os.path.abspath(p)}'\n" for p in parts))
+run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i','seg9/list.txt','-c','copy','base9.mp4'])
 
 # ---------- 2. overlays ----------
 def shadow_text(dr, xy, txt, f, fill, anchor='ma', stroke=10):
@@ -172,21 +172,21 @@ ovs = []
 for i, s in enumerate(SEG):
     t0, t1, src, ss, crop, title, badge, label = s
     if title:
-        p = f'ov8/t{i}.png'; title_png(title, p); ovs.append((p, 0, 120, t0, t1))
+        p = f'ov9/t{i}.png'; title_png(title, p); ovs.append((p, 0, 120, t0, t1))
     if label:
-        p = f'ov8/l{i}.png'; label_png(label, p); ovs.append((p, 0, 1300, t0, t1))
+        p = f'ov9/l{i}.png'; label_png(label, p); ovs.append((p, 0, 1300, t0, t1))
     if badge:
-        p = f'ov8/b{i}.png'
+        p = f'ov9/b{i}.png'
         if not os.path.exists(p): badge_png(badge[0], badge[1], p)
         ovs.append((p, 0, 1250, t0, t1))
 img = Image.new('RGBA', (W, 420), (0,0,0,0)); dr = ImageDraw.Draw(img)
 shadow_text(dr, (W//2, 40), 'QUER JOGAR DE GRAÇA?', font(70), (255,255,255))
 shadow_text(dr, (W//2, 160), 'COMENTA', font(96, 900), (255,214,0))
 shadow_text(dr, (W//2, 280), 'SEGREDO', font(120, 900), (255,214,0))
-img.save('ov8/cta.png'); ovs.append(('ov8/cta.png', 0, 1150, ab(M1), TOTAL))
+img.save('ov9/cta.png'); ovs.append(('ov9/cta.png', 0, 1150, ab(M1), TOTAL))
 img = Image.new('RGBA', (W, 80), (0,0,0,0)); dr = ImageDraw.Draw(img)
 shadow_text(dr, (W-40, 40), '@_avgames', font(34, 700), (255,255,255), anchor='rm', stroke=5)
-img.save('ov8/wm.png'); ovs.append(('ov8/wm.png', 0, 1830, 0, TOTAL))
+img.save('ov9/wm.png'); ovs.append(('ov9/wm.png', 0, 1830, 0, TOTAL))
 
 # legendas: narração (tempos mapeados) + amostras (linha inteira, em 2 linhas se precisar)
 fcap = font(58, 800)
@@ -207,26 +207,29 @@ for w in words:
     if len(cur) >= 5 or w['text'][-1] in '.,…?:!': chunks.append(cur); cur = []
 if cur: chunks.append(cur)
 for k, c in enumerate(chunks):
-    txt = ' '.join(x['text'] for x in c).replace('…', '...'); p = f'ov8/c{k:02d}.png'; cap_png(txt, p)
+    txt = ' '.join(x['text'] for x in c).replace('…', '...'); p = f'ov9/c{k:02d}.png'; cap_png(txt, p)
     t0 = c[0]['start']; t1 = chunks[k+1][0]['start'] if k+1 < len(chunks) else c[-1]['end'] + 0.6
     if t0 < CUT1 <= t1: t1 = CUT1
     if t0 < CUT2 <= t1: t1 = CUT2
     ovs.append((p, 0, 1690, ab(t0), ab(t1 - 0.01)))
 t = A0
 for j, (p, txt, quem) in enumerate(A):
-    d = dur(p); cap_png(txt, f'ov8/sa{j}.png', 2); speaker_png(quem, f'ov8/qa{j}.png')
-    ovs.append((f'ov8/sa{j}.png', 0, 1600, t, t + d + PAD)); ovs.append((f'ov8/qa{j}.png', 0, 1515, t, t + d + PAD)); t += d + PAD
+    d = dur(p); cap_png(txt, f'ov9/sa{j}.png', 2); speaker_png(quem, f'ov9/qa{j}.png')
+    ovs.append((f'ov9/sa{j}.png', 0, 1600, t, t + d + PAD)); ovs.append((f'ov9/qa{j}.png', 0, 1515, t, t + d + PAD)); t += d + PAD
 t = B0
-for j, (p, ss_, d, crop_, txt, quem) in enumerate(B):
-    cap_png(txt, f'ov8/sb{j}.png', 2); speaker_png(quem, f'ov8/qb{j}.png')
-    ovs.append((f'ov8/sb{j}.png', 0, 1600, t, t + d + PAD)); ovs.append((f'ov8/qb{j}.png', 0, 1515, t, t + d + PAD)); t += d + PAD
+for j, (p, ss_, d, crop_, lines, _q) in enumerate(B):
+    for m, (off, txt, quem) in enumerate(lines):
+        t0 = t + off; t1 = t + (lines[m+1][0] if m+1 < len(lines) else d + PAD)
+        cap_png(txt, f'ov9/sb{j}_{m}.png', 2); speaker_png(quem, f'ov9/qb{j}_{m}.png')
+        ovs.append((f'ov9/sb{j}_{m}.png', 0, 1600, t0, t1)); ovs.append((f'ov9/qb{j}_{m}.png', 0, 1515, t0, t1))
+    t += d + PAD
 
 # ---------- 3. composição ----------
-inputs = ['-i', 'base8.mp4']; fc = ''; last = '[0:v]'
+inputs = ['-i', 'base9.mp4']; fc = ''; last = '[0:v]'
 for k, (p, x, y, t0, t1) in enumerate(ovs):
     inputs += ['-i', p]
     fc += f"{last}[{k+1}:v]overlay={x}:{y}:enable='between(t,{t0:.3f},{t1:.3f})'[v{k}];"; last = f'[v{k}]'
-run(['ffmpeg','-v','error','-y',*inputs,'-filter_complex',fc.rstrip(';'),'-map',last,'-c:v','libx264','-preset','medium','-crf','19','-pix_fmt','yuv420p','video8_mudo.mp4'])
+run(['ffmpeg','-v','error','-y',*inputs,'-filter_complex',fc.rstrip(';'),'-map',last,'-c:v','libx264','-preset','medium','-crf','19','-pix_fmt','yuv420p','video9_mudo.mp4'])
 
 # ---------- 4. áudio: narração cortada + amostras + música ----------
 def sil(d): return f"anullsrc=r=44100:cl=stereo:d={d:.3f}"
@@ -244,9 +247,9 @@ for x in B:
     fa.append(piece(f"[{idx}:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=1.6,apad=pad_dur={PAD}")); idx += 1
 fa.append(piece(f"[0:a]atrim={CUT2},asetpts=PTS-STARTPTS,aformat=sample_rates=44100:channel_layouts=stereo"))
 fa.append(''.join(labs) + f"concat=n={len(labs)}:v=0:a=1,adelay=200|200,apad[voz]")
-run(['ffmpeg','-v','error','-y',*ins,'-filter_complex',';'.join(fa),'-map','[voz]','-t',f'{TOTAL:.3f}','voz8.wav'])
+run(['ffmpeg','-v','error','-y',*ins,'-filter_complex',';'.join(fa),'-map','[voz]','-t',f'{TOTAL:.3f}','voz9.wav'])
 run(['ffmpeg','-v','error','-y','-i',AR,'-vn','-af','volume=0.22,afade=t=in:d=1','-t','28','musica.wav'])
-run(['ffmpeg','-v','error','-y','-i','video8_mudo.mp4','-i','voz8.wav','-stream_loop','-1','-i','musica.wav',
+run(['ffmpeg','-v','error','-y','-i','video9_mudo.mp4','-i','voz9.wav','-stream_loop','-1','-i','musica.wav',
      '-filter_complex', f"[2:a]atrim=0:{TOTAL},volume='if(between(t,{A0},{A0+DA})+between(t,{B0},{B0+DB}),0.45,1)':eval=frame,afade=t=out:st={TOTAL-2}:d=2[m];[1:a][m]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,alimiter=limit=0.95[a]",
-     '-map','0:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart','AV Games - O que ninguem te conta v8.mp4'])
+     '-map','0:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart','AV Games - O que ninguem te conta v9.mp4'])
 print('ok', round(TOTAL, 2))
