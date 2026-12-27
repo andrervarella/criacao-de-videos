@@ -1,0 +1,25 @@
+# Estilo 2 e pauta (27/12/2026)
+Pedido do André: combinar o nosso esquema (narração, faixa técnica, ciência) com o visual do Reel DhYMfsXORzt ("para onde vai a gordura", 26 s, sem voz e sem marca do perfil) e usar geração de vídeo. Personagem não precisa ser ele: criar figurões diferentes e virais.
+
+## Estilo 2
+- Personagem original e exagerado, de perto (uns 70% da tela), careta, roupa colorida. Nunca copiar o corredor do Reel nem personagem conhecido.
+- Pixel art de alta definição, contorno escuro, luz dramática de uma cor só (pôr do sol, neon) e cenário detalhado, mais escuro que o personagem.
+- Pergunta grande na tela desde o começo; mira no ponto do corpo; mergulho; uma fatia de tecido; relógio; volta com o corpo mudado; loop.
+- Nosso diferencial: narrador em português e faixa com o termo técnico.
+- Texto na tela sempre por código, nunca pela geração (sai errado).
+- Produção: imagem de partida (PixelLab ou outra ferramenta) e movimento no vidIQ MiniMax H3 (8 s = 48 créditos, 768p). A anatomia gerada precisa ser conferida quadro a quadro; o que sair errado fica com o nosso motor em código.
+- Primeira imagem de teste: `personagens-virais/bigode-caibra-384x688.png`.
+
+## Pauta que faltava
+1. Cãibra no abdômen (próxima) 2. 30 dias de academia por dentro 3. Vista escureceu ao levantar da cama 4. Vista escureceu ao puxar peso 5. Bolha ou calo na barra
+
+## Quatro ideias novas, com a ciência conferida
+| Tema | O que se sustenta | Fonte | Cuidado |
+|---|---|---|---|
+| Para onde vai a gordura? | A maior parte da massa sai pela respiração, como CO2 (84%), e o resto como água (16%) | Meerman e Brown, BMJ 2014, PubMed 25516540 | É cálculo, não medição em pessoas. Respirar mais rápido parado não emagrece |
+| Mil abdominais derretem a barriga? | Treinar um músculo não tirou mais gordura daquele lugar (13 estudos, 1.158 pessoas) | Ramirez-Campillo et al., 2022, Human Movement (meta-análise) | A conta foi feita comparando um membro com o outro, não a barriga |
+| Dor de lado correndo | Melhor explicação: irritação da membrana que forra a barriga | Morton e Callister, 2015, PMC4281377 (revisão) | Ainda não provado: dizer "é a mais aceita" |
+| Parou de treinar: o músculo some? | 10 semanas parado; em 5 semanas de volta, recuperou o nível de antes | Halonen et al., 2024, PubMed 39364857 | Um estudo, com iniciantes |
+
+## Cãibra: base
+Miller et al., 2022, J Athl Train, PMC8775277 (revisão): vários fatores, não uma causa só; alongar com calma é o tratamento na hora; "beba mais água" para todo mundo não é a melhor prevenção.

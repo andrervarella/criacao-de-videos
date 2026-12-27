@@ -21,6 +21,8 @@
 - **Formato da explicação:** seguir `ESTUDO-8BIT-SCIENCES.md` e `ESTUDO-OUTRAS-REFERENCIAS.md` (mergulho no corpo, uma fatia de tecido viva, células trabalhando).
 - Comparação do dia a dia ajuda (ex.: frear o carro na ladeira).
 
+## Estilo novo e pauta completa: ver `PAUTA-E-ESTILO-2.md`
+
 ## Ordem de produção
 1. Pré-treino que formiga (feito, v6)
 2. Como o músculo cresce (feito, v4; mascote "pedreiro" pode voltar em outros vídeos)
