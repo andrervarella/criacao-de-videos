@@ -7,6 +7,21 @@
 - A nossa diferença: narração em português, o André como personagem e estudo por trás.
 - A escada, a corrida e o agachamento têm que mexer de verdade (quadril, joelho, pé).
 
+## Regras do André (27/12/2026)
+- Vídeo limpo: um assunto por cena, poucas etiquetas, legenda simples (branca, palavra-chave em amarelo).
+- Personagem só como figura, quando precisar. Não mexer a boca nem fazer parecer que a voz é dele.
+- Explicar simples e de forma geral. Não falar de estudo no vídeo; as fontes ficam só no arquivo.
+- Comparação do dia a dia ajuda (ex.: frear o carro na ladeira).
+
+## Ordem de produção
+1. Pré-treino que formiga (feito, v1)
+2. Como o músculo cresce
+3. Cãibra no abdômen
+4. 30 dias de academia por dentro
+5. A vista escureceu ao levantar da cama
+6. A vista escureceu ao puxar peso (outro motivo, outro vídeo)
+Depois: calo da barra e os demais.
+
 ## Temas (views do vídeo dele que inspirou, vistas no perfil em 27/12/2026)
 | Tema nosso | Inspiração | Views |
 |---|---|---|

@@ -25,10 +25,16 @@ def tempo(T,s,k):
 def fibra(T,y,r,t,i,x0=-60,x1=420):
     o=3*np.sin(t*.7+i*1.7); T.cap((x0,y+o*.3),(x1,y-o*.3),r,None,'fibra',0,22,i*7.3); 
     for q in range(3): T.elip((40+q*130+(i*47)%90,y-r*.35),8,2.6,'zdisco',0,-.45)
+def linhadist(T,P):
+    Q=np.array([T.p(*p) for p in P]); L=np.r_[0,np.cumsum(np.hypot(*np.diff(Q,axis=0).T))]; return Q,L
 def cobra(T,P,ra,rb,rampa,luz=0.):
-    n=len(P)-1
-    for i in range(n): a=i/n; b=(i+1)/n; T.cap(P[i],P[i+1],ra+(rb-ra)*a,ra+(rb-ra)*b,rampa,luz,contorno=True)
-    for i in range(n): a=i/n; b=(i+1)/n; T.cap(P[i],P[i+1],ra+(rb-ra)*a,ra+(rb-ra)*b,rampa,luz,contorno=False)
+    """tubo liso ao longo da linha P"""
+    z=T.cam[2]; Q,L=linhadist(T,P); rm=max(ra,rb)*z+3; x0,x1=int(max(0,Q[:,0].min()-rm)),int(min(GW,Q[:,0].max()+rm)); y0,y1=int(max(0,Q[:,1].min()-rm)),int(min(GH,Q[:,1].max()+rm))
+    if x1<=x0 or y1<=y0: return
+    X,Y=GX[y0:y1,x0:x1],GY[y0:y1,x0:x1]; b=np.full(X.shape,1e9,np.float32); ex=np.zeros_like(X); ey=np.zeros_like(X); tt=np.zeros_like(X)
+    for k in range(len(Q)-1):
+        d=Q[k+1]-Q[k]; l=np.hypot(*d)+1e-6; s=np.clip(((X-Q[k][0])*d[0]+(Y-Q[k][1])*d[1])/l,0,l); a=X-Q[k][0]-s*d[0]/l; c=Y-Q[k][1]-s*d[1]/l; D=np.hypot(a,c); m=D<b; b[m]=D[m]; ex[m]=a[m]; ey[m]=c[m]; tt[m]=((L[k]+s)/L[-1])[m]
+    r=(ra+(rb-ra)*tt)*z; u=b/r; h=-.02+.60*np.sqrt(np.clip(1-u*u,0,1))+.46*(-ey*.7-ex*.5)/r+luz; T._pinta(x0,y0,h,b<=r,rampa,(b>r)&(b<=r+1.2))
 def zlinha(T,x,y0,y1,amp,fase,g,luz=0.):
     n=18; P=[(x+amp*np.sin(i*.95+fase)+2.0*(1 if i%2 else -1),y0+(y1-y0)*i/n) for i in range(n+1)]; cobra(T,P,g,g,'zdisco',luz)
 def sarcomero(T,xa,xb,t,dano,tomb,forca,y0=290):
@@ -75,6 +81,7 @@ def interior(t,E,cam):
     for i,y in enumerate((-22,20,62,104,146)): fibra(T,y,18.5,t,i)
     for i,y in enumerate((506,548)): fibra(T,y,18.5,t,i+5)
     gordura(T,580,t); T.cap((-60,577),(420,577),4,None,'osso',.0,0,contorno=True)
+    if g('limpo'): T.c[:]=(T.c*(1-.55*g('limpo'))).astype(np.uint8)
     # janela aberta numa fibra
     a=T.p(-60,184); b=T.p(420,398); y0,y1=int(max(0,a[1])),int(min(GH,b[1]))
     if y1>y0: h=RUI[y0:y1,40:40+GW]*.35+.1; r=hx('19060f 220913 2b0c18 34101d'); T.c[y0:y1]=r[np.clip(np.floor(h*4+BAY[y0:y1]),0,3).astype(int)]
@@ -84,7 +91,7 @@ def interior(t,E,cam):
     xs=[180-M/2-W+tr,180-M/2+tr,180+M/2+tr,180+M/2+W+tr]; xs=[xs[0]-W]+xs+[xs[-1]+W]
     for i in range(5): sarcomero(T,xs[i],xs[i+1],t,dano if i==2 else 0,tomb if i==2 else 0,g('forca'))
     for i,x in enumerate(xs): ruim=i in(2,3); zlinha(T,x,196,386,(5.5*dano+5*tomb)*ruim,i*1.3+tomb*2,3.0+1.8*g('grosso'),.12*ruim*(dano>.1)+.12*g('grosso'))
-    vaso(T,452,t)
+    if not g('limpo') or g('defesa'): vaso(T,452,t)
     if g('brilho')>0:
         for q in range(18): k=(q/18+t*.9)%1; ang=q*2.4; rr=20+110*k; x,y=180+rr*np.cos(ang),290+rr*.75*np.sin(ang); T.elip((x,y),2.4*(1-k)+.6,2.4*(1-k)+.6,'actina',0,.4)
     nx=262; dor=g('dor'); base=nervo(T,nx,t,dor,g('vida'),g('pulso'))
@@ -105,7 +112,7 @@ def ventre(T,P,larg,lob,rampa,est=5.6,luz=0.,tend=(.12,.88)):
     if x1<=x0 or y1<=y0: return
     X,Y=GX[y0:y1,x0:x1],GY[y0:y1,x0:x1]; best=np.full(X.shape,1e9,np.float32); tt=np.zeros_like(X); sd=np.zeros_like(X)
     for k in range(len(Q)-1):
-        a,d=Q[k],Q[k+1]-Q[k]; l=np.hypot(*d)+1e-6; s=np.clip(((X-a[0])*d[0]+(Y-a[1])*d[1])/l,0,l); ex,ey=X-a[0]-s*d[0]/l,Y-a[1]-s*d[1]/l; D=np.hypot(ex,ey); m=D<best; best[m]=D[m]; tt[m]=((L[k]+s)/L[-1])[m]; sd[m]=(np.sign(ex*-d[1]+ey*d[0])*D)[m]
+        a,d=Q[k],Q[k+1]-Q[k]; l=np.hypot(*d)+1e-6; s=np.clip(((X-a[0])*d[0]+(Y-a[1])*d[1])/l,0,l); ex,ey=X-a[0]-s*d[0]/l,Y-a[1]-s*d[1]/l; D=np.hypot(ex,ey); m=D<best; best[m]=D[m]; tt[m]=((L[k]+s)/L[-1])[m]; sg_=np.sign(ex*-d[1]+ey*d[0]); sg_[sg_==0]=1; sd[m]=(sg_*D)[m]
     ks=np.linspace(0,1,41); w=np.interp(tt,ks,[larg(k) for k in ks])*z; u=sd/np.maximum(w,.8); m=np.abs(u)<=1; bd=(np.abs(sd)<=w+1.2)&~m; q=(u+1)/2*lob; fr=q-np.floor(q); lb=np.sin(np.pi*fr); e=(tt*L[-1]/z/est+np.floor(q)*.37)%1
     h=.02+.52*lb*np.sqrt(np.clip(1-u*u*.7,0,1))+.30*u+.10-.10*(e<.24)+luz; c=np.abs(tt-.5)*2; bo=np.interp(tt,[0,tend[0],tend[0]+.05,tend[1]-.05,tend[1],1],[1,1,0,0,1,1])+(np.abs(u)*.4-.2); T._pinta(x0,y0,h,m&(bo<.5),rampa,bd); T._pinta(x0,y0,h+.25,m&(bo>=.5),'osso',np.zeros_like(m)); sp=m&(bo<.5)&(fr<.09); T.c[y0:y1,x0:x1][sp]=R[rampa][1]
 def seta(T,x,y,dy,rp,k,t):
