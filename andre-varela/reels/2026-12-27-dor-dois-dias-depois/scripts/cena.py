@@ -2,7 +2,7 @@
 import cv2, numpy as np, json, os
 from PIL import Image, ImageDraw, ImageFont
 AQ=os.path.dirname(os.path.abspath(__file__)); R=os.path.join(AQ,'..'); PER=os.path.join(R,'..','..','personagem-2d','originais')
-W,H=1080,1920; FPS=30; N=1223; T=N/FPS
+W,H=1080,1920; FPS=30; DUR=52.13; N=int(DUR*FPS); T=N/FPS
 MONT='/usr/share/fonts/truetype/google-fonts/ofl/montserrat/Montserrat[wght].ttf'
 RED=(161,17,24); BR=(214,30,40)
 cl=lambda v,a=0.,b=1.:max(a,min(b,v)); seg=lambda t,a,b:cl((t-a)/(b-a)); sm=lambda k:k*k*(3-2*k); eo=lambda k:1-(1-k)**3
@@ -58,7 +58,7 @@ def texto(s,tam,cor=(255,255,255),caixa=None,peso=900,borda=9):
     return _c[k]
 # ---------- legenda (tempo de cada palavra vem da gravação)
 PAL=json.load(open(os.path.join(R,'audio','palavras.json')))
-FORTE='perna segunda quarta lado ácido lático hora dentro peso segura estica fibras machucados pequenos quase horas nervos sensíveis dias pior dói semana passa repete dor nota treino manda'.split()
+FORTE='perna segunda quarta lado ácido plano descida segredo agachamento segura estica dentro fibra pecinhas esticam lugar quase conserto substância nervos sensíveis volume alarme dias dói aprende menos dor melhor nota treino manda'.split()
 import re
 LEG=[];i=0
 G=[]
@@ -66,7 +66,7 @@ for j,w in enumerate(PAL):          # até 3 palavras por vez, quebrando na pont
     G.append(w); fim=w['text'][-1] in '.,:!?…'; curta=len(w['text'])<3 and not fim
     if fim or j==len(PAL)-1 or (not curta and (len(G)>=3 or sum(len(q['text']) for q in G)>=11)): LEG.append([G[0]['start'],0,[q['text'] for q in G]]); G=[]
 for a,b in zip(LEG,LEG[1:]): a[1]=b[0]
-LEG[-1][1]=T
+LEG[-1][1]=T; LEG[0][0]=0
 def legenda(f,t,y=345):
     for a,b,ws in LEG:
         if a<=t<b:
@@ -86,178 +86,176 @@ def legenda(f,t,y=345):
             return
 def rotulo(f,s,x,y,t,a,b,tam=50,cor=(255,255,255),caixa=(20,20,26)):
     if a<=t<b: cola(f,texto(s,tam,cor,caixa,800),x,y,back(seg(t,a,a+.2))*1.)
-# ---------- cenas
-_g=np.zeros((420,520,4),np.uint8); _g[:]=(255,40,30,0); _m=np.zeros((420,520),np.float32); cv2.ellipse(_m,(175,210),(62,120),6,0,360,1,-1); cv2.ellipse(_m,(345,210),(62,120),-6,0,360,1,-1); _g[:,:,3]=(cv2.GaussianBlur(_m,(0,0),30)*210).astype(np.uint8); BRILHO=_g
-PASSO=1.02; DX,DY=52,34      # tamanho do degrau em pixels grandes
-def escada(t,chip=None):
-    u=t/PASSO+.72; n=np.floor(u); k=u-n
-    e=sm(seg(k,.30,.72)); salto=np.sin(np.pi*seg(k,.30,.72))*13; bate=np.exp(-seg(k,.72,1)*5)*(k>=.72)+np.exp(-(k+.28)*4)*(k<.30)
-    p=BE.copy(); cam=e; bx,by=135,402           # pé do boneco fixo na tela; a escada anda
-    for j in range(-5,7):
-        x0=int(round(bx-DX/2+(j-cam)*DX)); y0=int(round(by+(j-cam)*DY)); x1=x0+DX
-        a,b=max(0,x0),min(270,x1)
-        if a<b and y0<480:
-            y=max(0,y0); p[y:,a:b]=(46,46,54); p[y:min(480,y0+3),a:b]=(176,178,188); p[y0+3:min(480,y0+6),a:b]=(96,98,108)
-            if 0<=x0<270: p[y:,x0:min(270,x0+2)]=(24,24,30)
-            for q in range(y0+12,480,9): p[q:q+1,a:b]=(38,38,45)
-    f=up(p); trem=np.sin(t*47)*7*bate; ox,oy=(np.sin(t*90)*9*bate*(k>=.72 or k<.1),abs(np.sin(t*70))*8*bate)
-    esc=.735; sq=DOR if bate>.12 or k<.30 else S['triste']
-    cola(f,sq,540+trem+30,by*4-768*esc+22-salto*4+oy,esc,-4*np.sin(np.pi*seg(k,.3,.72))+trem*.35)
-    if bate>.1:
-        a=bate; ov=f.astype(np.uint8); 
-        cola(f,BRILHO,540+trem,by*4-768*esc+22+175,1.15+.12*np.sin(t*30),0,a*.85)
-    ai=(k-.72)/.28 if k>=.72 else (k+.28)/.28
-    if 0<=ai<1.9: cola(f,texto('AI!',120,(255,255,255),BR),850,820-30*eo(cl(ai)),back(cl(ai*3)),9,1-seg(ai,1.4,1.9))
-    return cv2.warpAffine(f,np.float32([[1,0,ox],[0,1,oy]]),(W,H),borderMode=cv2.BORDER_REPLICATE) if bate>.05 else f
+# ---------- tempo de cada palavra
+_n=lambda x:re.sub(r'[.,:!?…]','',x).lower()
+def tw(p,k=1,fim=False):
+    L=[w for w in PAL if _n(w['text'])==p]; return L[k-1]['end' if fim else 'start']
+import pernas, corpo16 as C16, bits16 as B16
+from functools import lru_cache
+_g=np.zeros((420,520,4),np.uint8); _g[:]=(255,40,30,0); _m=np.zeros((420,520),np.float32); cv2.ellipse(_m,(175,210),(62,120),6,0,360,1,-1); cv2.ellipse(_m,(345,210),(62,120),-6,0,360,1,-1); _g[:,:,3]=(cv2.GaussianBlur(_m,(0,0),30)*190).astype(np.uint8); BRILHO=_g
+# ---------- escada: passo de verdade (um pé desce, apoia, dói; o outro acompanha)
+PASSO=1.3; FASE=.46; ESC=.70; DX,DY=232,104; SX,SY=DX/ESC,DY/ESC; CHAO=1590
+@lru_cache(96)
+def _pose(q,dor):
+    k=q/48; a=sm(seg(k,.10,.46)); b=sm(seg(k,.58,.92))
+    pd=(SX*a,SY*sm(seg(k,.26,.46))-62*np.sin(np.pi*seg(k,.10,.44))**.8); pe=(SX*b,SY*sm(seg(k,.72,.92))-46*np.sin(np.pi*seg(k,.58,.90))**.8)
+    af=26*np.exp(-seg(k,.46,1)*9)*(k>=.46); px=SX*(.55*sm(seg(k,.12,.48))+.45*sm(seg(k,.54,.90))); py=SY*sm(seg(k,.18,.50))+af
+    le=-.07*np.sin(np.pi*seg(k,.08,.46))+.05*np.sin(np.pi*seg(k,.46,.62))+.04*np.sin(np.pi*seg(k,.58,.92))
+    return pernas.pose(DOR if dor else S['triste'],np.array([px,py]),le,[pe,pd]),px/SX
+def escada(t):
+    u=t/PASSO+FASE; n=np.floor(u+1e-6); k=max(0,u-n); q=int(k*48)%48; h=(k-.46) if k>=.46 else None; bate=np.exp(-h*7) if h is not None else 0
+    s,cam=_pose(q,h is not None and h<.34); f=up(BE); by=CHAO; tr=np.sin(t*60)*6*bate; oy=14*bate*np.cos(h*40) if h else 0
+    for j in range(-6,8):
+        x0=int(540-DX/2+(j-cam)*DX); y0=int(by+(j-cam)*DY+oy); a,b=max(0,x0),min(W,x0+DX)
+        if a>=b or y0>=H: continue
+        y=max(0,y0); f[y:,a:b]=(46,46,54)
+        for g0,g1,c in((0,12,(178,180,190)),(12,24,(98,100,110))): f[max(0,y0+g0):max(0,y0+g1),a:b]=c
+        if x0>=0: f[y:,x0:x0+8]=(24,24,30)
+        for l in range(y0+56,H,44): f[max(0,l):l+4,a:b]=(38,38,45)
+    cx,cy=pernas.CW/2-pernas.MX,pernas.CH/2-pernas.MT
+    x,y=540+(cx-475)*ESC-cam*DX+tr,by+(cy-1512)*ESC-cam*DY+oy; cola(f,s,x,y,ESC)
+    if bate>.12: cola(f,BRILHO,540+tr,by-430*ESC*1.0-90+oy,1.05+.1*np.sin(t*30),0,min(1,bate*.9))
+    if h is not None and h<.42: cola(f,texto('AI!',120,(255,255,255),BR),850,850-30*eo(cl(h*3)),back(cl(h*9)),9,1-seg(h,.32,.42))
+    return f
 def chip(f,s,x,y,t,a):
     k=back(seg(t,a,a+.2))
-    if t<a: return
     c=np.zeros((210,230,4),np.uint8); c[:]=(236,236,240,255); c[:62]=RED+(255,); c[:5]=c[-5:]=c[:,:5]=c[:,-5:]=(12,12,16,255)
-    tx=texto(s,78,(16,16,20),(236,236,240)); q=c[:,:,:3].copy(); cola2(q,tx,115,136); c[:,:,:3]=q; cola(f,c,x,y,k,-5)
+    q=c[:,:,:3].copy(); cola2(q,texto(s,78,(16,16,20),(236,236,240)),115,136); c[:,:,:3]=q; cola(f,c,x,y,k,-5)
 def cola2(d,s,x,y):
     h,w=s.shape[:2]; x0,y0=x-w//2,y-h//2; a,b=max(0,-x0),max(0,-y0); s=s[b:b+d.shape[0]-max(0,y0),a:a+d.shape[1]-max(0,x0)]; x0,y0=max(0,x0),max(0,y0)
     h,w=s.shape[:2]; al=s[:,:,3:]/255.; q=d[y0:y0+h,x0:x0+w]; q[:]=(s[:,:,:3]*al+q*(1-al)).astype(np.uint8)
+# ---------- ácido lático e o teste da esteira (Schwane et al., 1983)
+T1,T2,T3=tw('e',2)-.05,tw('num')-.05,tw('o',3)-.06
 def acido(t):
-    g=np.zeros((480,270,3),np.uint8); g[:]=(20,24,22); g[(YY+XX+t*22).astype(int)%40<20]=(24,30,26); g=luz(g,135,250,130,170,(120,190,60),.32)
-    f=up(g); k=back(seg(t,3.97,4.25)); s=seg(t,6.2,7.75); x=540+900*s**1.6; e=5.2*k*(1-.45*s); y=1080-abs(np.sin(s*20))*46*(s>0)
-    cola(f,anim('acido',t),x,y,e,-8*np.sin(s*20)*(s>0))
-    if t>=5.42: rotulo(f,'NÃO FUI EU!',540,700,t,5.42,6.9,64,(16,16,20),(214,240,120))
-    if t>=5.84:                     # relógio de 1 hora
-        kk=back(seg(t,5.84,6.05)); c=np.zeros((260,260,4),np.uint8); cv2.circle(c,(130,130),122,(12,12,16,255),-1); cv2.circle(c,(130,130),108,(236,236,240,255),-1)
-        a=360*sm(seg(t,6.0,7.7)); cv2.ellipse(c,(130,130),(96,96),-90,0,a,BR+(255,),-1); cv2.line(c,(130,130),(int(130+84*np.sin(np.radians(a))),int(130-84*np.cos(np.radians(a)))),(12,12,16,255),12); cola(f,c,540,1470-0,kk*.9)
+    g=np.zeros((480,270,3),np.uint8); g[:]=(20,24,22); g[(YY+XX+t*22).astype(int)%40<20]=(24,30,26); f=up(luz(g,135,250,130,170,(120,190,60),.32))
+    cola(f,anim('acido',t),540,1060,5.2*back(seg(t,T1,T1+.25)),5*np.sin(t*9)); a=tw('lático')
+    if t>=a: rotulo(f,'NÃO FUI EU!',540,690,t,a,99,64,(16,16,20),(214,240,120))
     return f
-def mergulho(t):
-    k=seg(t,8.9,9.95); z=1+ (k**3)*13; fala=boca(t); f=up(BG); esc=.86
-    cola(f,FALA[fala],540,560+768*esc,esc)
-    alvo=(540+(395-512)*esc,560+940*esc)
-    if t>8.45:
-        a=seg(t,8.45,8.75); r=int(150-60*eo(a)); al=min(1,a*2)
-        c=np.zeros((340,340,4),np.uint8); cv2.circle(c,(170,170),r,(255,255,255,255),9); cv2.circle(c,(170,170),r-16,BR+(255,),7)
-        for dx,dy in((1,0),(-1,0),(0,1),(0,-1)): cv2.line(c,(170+dx*(r-26),170+dy*(r-26)),(170+dx*(r+16),170+dy*(r+16)),(255,255,255,255),9)
-        cola(f,c,*alvo,1,30*a,al)
-    if k>0:
-        M=np.float32([[z,0,540-alvo[0]*z+(alvo[0]-540)*(1-k)],[0,z,960-alvo[1]*z+(alvo[1]-960)*(1-k)]]); f=cv2.warpAffine(f,M,(W,H),flags=cv2.INTER_NEAREST,borderMode=cv2.BORDER_REPLICATE)
-        if k>.45:
-            r=int(1250*((k-.45)/.55)**1.5); m=np.zeros((480,270),np.uint8); cv2.circle(m,(135,240),r//4,1,-1); m=up(m)[:,:,None]; f=np.where(m,musculo(t),f)
-            cv2.circle(f,(540,960),r,(255,170,150),10)
+def quadros(p,n): return [arte(f'{p}{i:02d}') for i in range(n)]
+CORRE=quadros('corre',14); AGACHA=quadros('agacha',13)
+TS=[tw('subiu',1),tw('veio',1),tw('subiu',2),tw('veio',2),tw('correndo',2)]
+def barra(f,x,y,w,v,cor,nome,t,viva):
+    tx=texto(nome,40,(255,255,255),None,800,6); cola(f,tx,x+tx.shape[1]/2-10,y-40); cv2.rectangle(f,(x-6,y-6),(x+w+6,y+62),(8,8,12),-1); cv2.rectangle(f,(x,y),(x+w,y+56),(52,54,64),-1)
+    if v>0: cv2.rectangle(f,(x,y),(x+int(w*v),y+56),cor,-1); cv2.rectangle(f,(x,y+6),(x+int(w*v),y+14),tuple(min(255,c+60) for c in cor),-1)
+def esteira(t):
+    f=np.zeros((H,W,3),np.uint8); f[:]=(18,18,24)
+    for p,(y0,y1,nome,inc) in enumerate(((455,985,'NO PLANO',0),(1005,1535,'NA DESCIDA',11))):
+        viva=(t<TS[4]) if p==0 else (t>=TS[4]); q=f[y0:y1]; q[:]=(44,48,62) if p==0 else (62,34,40); q[::44]=(q[::44]*1.15).astype(np.uint8)
+        pq=parque(t,inc,177); q[:530,:520]=pq[:530,:520]
+        cv2.rectangle(q,(520,0),(W,q.shape[0]),(28,28,36),-1)
+        i=int(t*17)%len(CORRE); s=CORRE[i]; e=1.72; full=f; cola(full,s,262,y0+q.shape[0]-70-128*e+8,e,-inc*.35)
+        cola(f,texto(nome,46,(16,16,20),(236,236,240),800),760,y0+62)
+        lv=(eo(seg(t,TS[0],TS[0]+.7))*.92) if p==0 else .05*seg(t,TS[2],TS[2]+.5); dv=.0 if p==0 else eo(seg(t,TS[3],TS[3]+.5))*.95
+        barra(f,570,y0+215,390,lv,(150,205,50),'LÁTICO',t,viva); barra(f,570,y0+370,390,dv,BR,'DOR',t,viva)
+        a=TS[1] if p==0 else TS[2]; yy=y0+(398 if p==0 else 243)
+        if t>=a: cola(f,texto('ZERO' if p==0 else 'NÃO SUBIU',36,(255,255,255),None,800,5),765,yy,back(seg(t,a,a+.2)))
+        if not viva and (p==1 or t>=TS[4]): f[y0:y1]=(f[y0:y1]*(.40 if p else .60)).astype(np.uint8)
+        cv2.rectangle(f,(0,y0),(W-1,y1),(8,8,12),6)
     return f
+# ---------- agachamento e mergulho no músculo
+
+TA=tw('desce'); TM=tw('músculo',1)-.1
+def agacha(t):
+    f=up(BG); k=sm(seg(t,TA-.05,TM-.1)); i=int(round(k*(len(AGACHA)-1))); e=4.15; cola(f,AGACHA[i],560,1600-128*e+10,e)
+    if t>=tw('descida',2):
+        z=np.sin(t*12)*16; c=np.zeros((240,150,4),np.uint8); p=np.array([[75,232],[142,140],[100,140],[100,8],[50,8],[50,140],[8,140]]); cv2.fillPoly(c,[p],BR+(255,)); cv2.polylines(c,[p],True,(10,10,14,255),10); cola(f,c,170,1000+z,back(seg(t,tw('descida',2),tw('descida',2)+.2)))
+    m=seg(t,TM-.22,TM+.12)
+    if m>0:
+        r=int(1250*m**1.6); cx,cy=int(540*m+520*(1-m)),int(960*m+1230*(1-m)); mk=np.zeros((480,270),np.uint8); cv2.circle(mk,(cx//4,cy//4),r//4,1,-1); f=np.where(up(mk)[:,:,None],perna(t),f); cv2.circle(f,(cx,cy),r,(255,170,150),10)
+    return f
+# ---------- dentro da fibra: sarcômeros em fila (Proske e Morgan, 2001). A fibra NÃO se rompe.
+TF=tw('cada')-.05; TP=tw('puxão'); TX=tw('esticam'); TL=tw('lugar'); RUINS={(0,2),(1,5),(1,1),(2,3)}
+TN=tw('na',tuple(_n(w['text']) for w in PAL if _n(w['text'])=='na').__len__()-1)-.05 # "Na hora"
+TC=tw('começa'); TG=tw('substância'); TS2=tw('sensíveis'); TV=tw('volume'); TFIM=tw('por')-.06
+_h=np.hypot(*(np.mgrid[0:400,0:400]-200.)); HALO=(np.clip(1-_h/198,0,1)**1.1*190).astype(np.uint8)
+# ---------- gráfico ilustrativo
+_dd=np.linspace(0,7,281); _q=np.interp(np.linspace(-2,9,441),[-2,0,.4,1,1.6,2,2.6,3.2,4,5,6,7,9],[0,.0,.05,.42,.88,1.04,.97,.70,.40,.17,.05,.0,0]); _k=np.exp(-np.linspace(-2.5,2.5,41)**2); _cv=np.convolve(_q,_k/_k.sum(),'same')[80:361]
+curva=lambda d,a=1.:a*np.interp(d,_dd,_cv)
+TD=tw('dias'); TE=tw('até')-.06; TB=tw('a',4 if False else 1); TB=tw('parte')-.17; TAP=tw('o',[_n(w['text']) for w in PAL if w['start']<tw('aprende')].count('o'))-.05; TPR=tw('próxima')-.2; TME=tw('melhor'); TSE=tw('sentir')-.2; TNO=tw('nota')
+def grafico(t):
+    g=np.zeros((480,270,3),np.uint8); g[:]=(22,22,28); g[::16]=(30,30,37); g[:,::16]=(30,30,37); f=up(g); X=lambda d:150+d*112; Y=lambda v:1290-v*560
+    fx=seg(t,tw('um'),tw('três')+.2)
+    if fx>0: f[690:1290,int(X(1)):int(X(1)+(X(3)-X(1))*eo(fx))]=(74,18,26)
+    cv2.line(f,(150,1294),(950,1294),(200,202,212),8); cv2.line(f,(150,690),(150,1294),(200,202,212),8)
+    for d in range(1,8): cola(f,texto(str(d),50,(255,255,255),None,800,5),X(d),1345)
+    cola(f,texto('DIAS DEPOIS DO TREINO (DESENHO ILUSTRATIVO)',30,(200,202,212),None,700,4),550,1415); cola(f,texto('DOR',42,(255,255,255),RED,800),225,630)
+    D=float(np.interp(t,[TFIM,TE,TB,TB+.9],[0,2.3,2.3,7])) if t<TAP else 7; pts=np.array([[X(d),Y(curva(d))] for d in np.linspace(0,D,200)],int); cv2.polylines(f,[pts],False,(255,255,255),20); cv2.polylines(f,[pts],False,BR,12); v=curva(D); nx,ny=X(D),Y(v)
+    if t>=TPR:
+        D=7*sm(seg(t,TPR,tw('menos',1))); pts=np.array([[X(d),Y(curva(d,.42))] for d in np.linspace(0,D,200)],int)
+        for a in range(0,199,8): cv2.polylines(f,[pts[a:a+5]],False,(214,218,230),12)
+        rotulo(f,'PRÓXIMA VEZ',700,935,t,TPR+.3,99,48,(16,16,20),(214,218,230)); v=.2; nx,ny=X(D),Y(curva(D,.42))
+    cola(f,anim('grita',t,14) if v>.5 else anim('dorme',t,7),min(930,nx+30),ny-110+(np.sin(t*60)*8 if v>.5 else 0),2.2); return f
+def nota(t):
+    f=up(BG); joia=t>=tw('tá',3)-.05; sp=S['joinha'] if joia else FALA[boca(t)]; e=.86*(1+.03*np.sin(np.pi*seg(t,tw('tá',3)-.05,tw('tá',3)+.2))); cola(f,sp,385,640+768*.86,e)
+    a=tw('mais',3) if len([1 for w in PAL if _n(w['text'])=='mais'])>2 else tw('dor',3); k=back(seg(t,a,a+.25))
+    if t>=a:
+        c=np.zeros((470,430,4),np.uint8); c[:]=(240,238,228,255); c[:86]=(40,40,50,255); c[:7]=c[-7:]=c[:,:7]=c[:,-7:]=(12,12,16,255); q=c[:,:,:3].copy()
+        for yy in range(130,440,52): q[yy:yy+3,24:-24]=(198,204,214)
+        cola2(q,texto('BOLETIM',50,(255,255,255),(40,40,50),800),215,46); cola2(q,texto('DOR',96,(24,24,30),(240,238,228)),215,190); cola2(q,texto('10',120,BR,(240,238,228)),215,340); c[:,:,:3]=q; b=TNO-.15
+        if t>=b:
+            s=seg(t,b,b+.26); cv2.line(c,(60,120),(int(60+310*min(1,s*2)),int(120+300*min(1,s*2))),BR+(255,),30)
+            if s>.5: cv2.line(c,(370,120),(int(370-310*(s*2-1)),int(120+300*(s*2-1))),BR+(255,),30)
+        cola(f,c,800,860,k,6)
+    cola(f,texto('Proske 2001 · Nosaka 2002 · Koeda 2023',30,(236,236,240),(14,14,18),600),540,1500); cola(f,texto('Todas as fontes na legenda',30,(236,236,240),(14,14,18),600),540,1552); return f
 def boca(t):
     for w in PAL:
         if w['start']<=t<w['end']: return [1,2,1,0][int((t-w['start'])*11)%4]
     return 0
-def carne(t):
-    g=np.zeros((480,270,3),np.float32); g[:]=(58,14,22); n=np.sin(XX*.022+YY*.013+t*.7)+np.sin(YY*.03-XX*.012-t*.5); g+=n[:,:,None]*np.array((9,2,4)); return np.clip(np.floor(g/6)*6,0,255).astype(np.uint8)
-def musculo(t):        # o músculo segura o peso enquanto estica
-    p=carne(t); d=sm(seg(t,10.5,14.2)); topo,L=144,150+92*d; cx=135+ (np.sin(t*60)*1.0 if 12.2<t<14.4 else 0)
-    v=(YY-topo)/L; lar=(56-15*d)*np.clip(np.sin(np.pi*np.clip(v,0,1)),0,1)**.8+8; u=(XX-cx)/lar; m=(np.abs(u)<1)&(v>=0)&(v<=1)
-    q=u*3.5+3.5; i=np.floor(q); fr=q-i; per=7+5*d; tom=.60+.40*np.sin(np.pi*fr); st=((YY-topo)/(per*.62))%1
-    c=np.stack([206*tom,52*tom,58*tom],2); c[st<.3]*=.90; c[(fr<.07)]=(84,14,24); br=(fr>.28)&(fr<.40); c[br]=np.minimum(255,c[br]*1.16)
-    ten=(v<.10)|(v>.90); c[ten]=np.stack([226*tom,220*tom,206*tom],2)[ten]; p[m]=np.clip(c,0,255)[m]; bor=m&~cv2.erode(m.astype(np.uint8),np.ones((3,3))).astype(bool); p[bor]=(40,8,14)
-    p[topo-16:topo+3,60:210]=(228,220,198); p[topo-16:topo-13,60:210]=(250,246,232); p[topo:topo+3,60:210]=(168,156,132); p[topo-17,60:210]=p[topo+3,60:210]=(30,20,20)
-    yb=int(topo+L)
-    cv2.rectangle(p,(28,yb+6),(242,yb+11),(190,192,202),-1); cv2.rectangle(p,(28,yb+10),(242,yb+11),(110,112,122),-1); cv2.rectangle(p,(131,yb-3),(139,yb+8),(150,152,160),-1)
-    for x,r in((36,30),(46,38),(224,38),(234,30)):
-        cv2.rectangle(p,(x-5,yb+8-r),(x+5,yb+8+r),(14,14,18),-1); cv2.rectangle(p,(x-3,yb+10-r),(x+3,yb+6+r),(48,48,56),-1); cv2.rectangle(p,(x-3,yb+8-r//2),(x+3,yb+10-r//2),RED,-1)
-    f=up(p)
-    def seta(x,y,dy,cor,a,b):
-        if a<=t<b:
-            z=np.sin(t*14)*12; c=np.zeros((200,130,4),np.uint8); pts=np.array([[65,8],[122,84],[86,84],[86,192],[44,192],[44,84],[8,84]]); 
-            cv2.fillPoly(c,[pts],cor+(255,)); cv2.polylines(c,[pts],True,(10,10,14,255),9); cola(f,c,x,y+dy*z,back(seg(t,a,a+.2)),0 if dy<0 else 180)
-    seta(170,860,-1,(240,240,244),12.25,14.6); seta(910,860,-1,(240,240,244),12.25,14.6); 
-    seta(170,1130,1,BR,13.04,14.6); seta(910,1130,1,BR,13.04,14.6); 
+TZ=tw('agora')-.06
+# ---------- versão 16 bits das cenas de dentro
+def mist(a,b,k): return tuple(x+(y-x)*k for x,y in zip(a,b))
+def camera(t,K):
+    for (t0,a),(t1,b) in zip(K,K[1:]):
+        if t<t1: return mist(a,b,sm(seg(t,t0,t1)))
+    return K[-1][1]
+TOL=tw('olha')
+def perna(t):
+    d=sm(seg(t,TM+.15,tw('tempo',fim=True)-.05)); base=(180,330,1.); T,q,_,_=C16.perna16(t,d,base,0,0)
+    z=seg(t,TOL+.05,TF+.02)
+    if z>0: q=tuple(q); T,_,_,_=C16.perna16(t,d,mist(base,(q[0],q[1],9.),z**2.2),0,0)
+    else:
+        es=t>=tw('estica'); a=tw('segura'); T,_,_,_=C16.perna16(t,d,base,1,es,1 if es else .4)
+        C16.seta(T,52,300,-1,'ferro',seg(t,a,a+.25),t); C16.seta(T,310,300,1,'verm',seg(t,tw('peso'),tw('peso')+.25),t)
+        if t>=a: C16.etiqueta(T,'SEGURA',66,352,None,seg(t,a,a+.2))
+        if t>=tw('peso'): C16.etiqueta(T,'PESO',312,240,None,seg(t,tw('peso'),tw('peso')+.2))
+        if es: C16.etiqueta(T,'ESTICANDO',112,200,tuple(T.p(*q)),seg(t,tw('estica'),tw('estica')+.35),(255,226,120))
+    return T.up()
+TAPR=tw('aprende'); TT=tw('tipo')-.1
+CAM=[(TF,(180,290,.80)),(TF+.6,(180,290,1.)),(tw('pecinhas'),(180,290,1.05)),(tw('pecinhas')+.5,(180,290,1.42)),(TP,(180,290,1.42)),(TX+.4,(180,290,1.22)),(TL,(180,292,1.28)),(TN,(180,290,1.2)),(TN+.5,(214,232,1.12)),(TC,(190,290,1.06)),(TG,(180,300,1.1)),(TG+.8,(196,278,1.2)),(TS2+.1,(214,236,1.24)),(TS2+.3,(226,214,1.5)),(TT,(222,226,1.34)),(TFIM,(222,226,1.42))]
+def dentro(t):
+    ac=t>=TS2+.12; E=dict(tensao=sm(seg(t,TP,TP+.35))*(1-sm(seg(t,TL+.2,TL+.6))),dano=eo(seg(t,TX,TX+.75)),tomb=back(seg(t,TL-.3,TL+.15))*(t>TL-.3),forca=float(t<TX),defesa=seg(t,TC-.15,TC+1.7),ngf=seg(t,TG-.15,TG+1.3) if t>=TG-.15 else 0,vida=seg(t,TG+.9,TS2),dor=eo(seg(t,TS2+.12,TS2+.4)),pulso=float(ac))
+    T=C16.interior(t,E,camera(t,CAM)); P=T.p
+    def et(s,a,b,x,y,alvo,cor=(255,255,255)):
+        if a<=t<b: C16.etiqueta(T,s,x,y,alvo and P(*alvo),seg(t,a,a+.3),cor)
+    a=tw('pecinhas'); et('SARCÔMERO',a+.1,TP+.1,180,480,(180,353)); et('ESTICOU DEMAIS',TX+.25,TL-.25,180,480,(150,322),(255,226,120)); et('FORA DO LUGAR',TL,TN,180,480,(176,350),(255,226,120))
+    et('NERVO CALMO',TN+.35,TC-.1,120,470,(262,172)); et('CÉLULAS DE DEFESA',TC+.45,TG-.15,180,540,(178,372)); et('NGF',TG+.15,TS2-.1,80,470,(150,300),(222,170,255)); et('NERVO SENSÍVEL',TS2+.3,TT,170,470,(262,172),(255,170,120))
+    if TC<=t: C16.tempo(T,'HORAS DEPOIS',seg(t,TC,TC+.1))
+    if t>=TT:
+        n=int(np.interp(t,[TT,TV-.1,tw('alarme',fim=True)],[2,3,10])); c=T.c; cv2.rectangle(c,(62,470),(298,524),(10,4,8),-1); cv2.rectangle(c,(64,472),(296,522),(60,30,44),1)
+        for q in range(10): h=8+3*q; cor=((90,210,110) if q<4 else (250,196,40) if q<7 else (230,40,46)) if q<n else (52,40,52); cv2.rectangle(c,(112+q*18,514-h),(112+q*18+12,514),cor,-1); cv2.rectangle(c,(112+q*18,514-h),(112+q*18+12,514-h+2),tuple(min(255,v+50) for v in cor),-1)
+        cv2.fillPoly(c,[np.array([[72,490],[82,490],[96,478],[96,512],[82,500],[72,500]])],(240,240,244))
+    f=T.up()
+    if TS2+.12<=t<TS2+.25: f=cv2.addWeighted(f,.45,np.full_like(f,(255,90,70)),.55,0)
     return f
-FER=[(84,5,17.2),(182,7,17.45),(112,9,17.7)]
-def fibras(t,reparo=0.):
-    p=carne(t); est=1+.10*np.sin(t*5)*(t<17.2)+.12*seg(t,14.6,17.2); alt=36; o=YY+3*np.sin(XX*.02+t*.8); i=np.floor((o+8)/alt); fr=((o+8)/alt)%1
-    x=(XX-135)/est; tom=.44+.50*np.sin(np.pi*fr); st=((x+t*3)/13+(i%2)*.5+i*.13)%1; c=np.stack([208*tom,60*tom+6*(i%3),66*tom],2); c[st<.24]*=.80; hi=(fr>.26)&(fr<.36); c[hi]*=1.12
-    gap=(fr<.10)|(fr>.93); 
-    nu=(((x+i*47)%96-20)/8)**2+((fr-.80)/.09)**2<1; c[nu]=(96,44,120)
-    for fx,fi,ta in FER:
-        a=eo(seg(t,ta,ta+.35))*(1-reparo)
-        if a>0:
-            w=(5+2.5*np.sin(np.floor(fr*9)*2.3+fi))*a; dx=np.abs(XX-fx-14*(fr-.5)-4*np.sin(np.floor(fr*7)*3.1+fi*2)); h=(i==fi)&(dx<w); gap|=h; b=(i==fi)&(dx<w+3)&~h; c[b]=(255,176,150)
-    m=~gap; p[m]=np.clip(c,0,255)[m]; return p
-_h=np.hypot(*(np.mgrid[0:400,0:400]-200.)); HALO=(np.clip(1-_h/198,0,1)**1.1*190).astype(np.uint8)
-def nervo(t):
-    ac=t>=25.67; m=seg(t,21.9,25.6); rep=0
-    p=fibras(t); f=up(p)
-    if t>=17.2:
-        for fx,fi,ta in FER:
-            if ta<=t<ta+.5:
-                s=seg(t,ta,ta+.5)
-                for q in range(10): a=q*.628+fi; r=20+150*eo(s); cv2.rectangle(f,(int(fx*4+r*np.cos(a))-7,int((fi*36+10)*4+r*np.sin(a))-7),(int(fx*4+r*np.cos(a))+7,int((fi*36+10)*4+r*np.sin(a))+7),(255,232,170),-1)
-    if t>=18.94:
-        e=back(seg(t,18.94,19.25))*4.6; tr=(np.sin(t*70)*10 if ac else np.sin(t*40)*7*max(0,m-.45)); x,y=540+tr,1130
-        f[:]=(f*.62).astype(np.uint8); 
-        halo=np.zeros((400,400,4),np.uint8); halo[:,:,:3]=(230,40,30) if ac else (250,200,90); halo[:,:,3]=HALO; cola(f,halo,x-60,y-60,1.35+.08*np.sin(t*(20 if ac else 3)))
-        if t>=21.7:                                    # substâncias saindo das fibras até o nervo
-            for q in range(26):
-                a=((t-21.9)*.55+q/26)%1
-                if t-21.9<q/26*1.4: continue
-                sx=[80,1000][q%2]; sy=520+ (q*211)%1000; k=sm(a); xx=sx+(x-60-sx)*k; yy=sy+(y-60-sy)*k+30*np.sin(a*9+q); r=int(17*(1-.5*a)); cv2.circle(f,(int(xx),int(yy)),r+5,(30,8,40),-1); cv2.circle(f,(int(xx),int(yy)),r,(196,110,240),-1); cv2.circle(f,(int(xx-r*.3),int(yy-r*.3)),max(2,r//3),(240,210,255),-1)
-        sp=anim('grita',t,14) if ac else anim('dorme',t,7)
-        if not ac and m>0:                              # vai esquentando
-            sp=sp.copy(); k=m*.75; sp[:,:,:3]=np.clip(sp[:,:,:3]*np.array([1,1-.55*k,1-.5*k]),0,255).astype(np.uint8)
-        cola(f,sp,x,y,e*(1+.08*np.sin(t*22)*ac))
-        if t<21.9:
-            for q in range(3): a=((t-19)*.55+q/3)%1; cola(f,texto('Z',60+q*18),700+90*a,900-230*a,1,12*np.sin(t*3+q),min(1,3*a)*(1-a))
-        rotulo(f,'NERVO',300,1420,t,19.52,21.6,52)
-        if 21.9<=t<26.9:
-            h=['+6 HORAS','+12 HORAS','+24 HORAS'][min(2,int((t-21.9)/1.5))]; j=21.9+min(2,int((t-21.9)/1.5))*1.5; cola(f,texto(h,58,(16,16,20),(236,236,240)),540,590,back(seg(t,j,j+.18)))
-        if ac and t<25.85: f[:]=(f*.4+np.array([255,90,70])*.6).astype(np.uint8)
-    return f
-_dd=np.linspace(0,7,281); _q=np.interp(np.linspace(-2,9,441),[-2,0,.4,1,1.6,2,2.6,3.2,4,5,6,7,9],[0,.0,.05,.42,.88,1.04,.97,.70,.40,.17,.05,.0,0]); _k=np.exp(-np.linspace(-2.5,2.5,41)**2); _cv=np.convolve(_q,_k/_k.sum(),'same')[80:361]
-def curva(d,alt=1.): # forma ilustrativa: sobe no 1º dia, pico entre 1 e 3, some perto do 7º
-    return alt*np.interp(d,_dd,_cv)
-def grafico(t):
-    g=np.zeros((480,270,3),np.uint8); g[:]=(22,22,28); g[::16]=(30,30,37); g[:,::16]=(30,30,37); f=up(g)
-    X=lambda d:150+d*112; Y=lambda v:1290-v*560
-    fx=seg(t,27.45,28.0); 
-    if fx>0: f[690:1290,int(X(1)):int(X(1)+(X(3)-X(1))*eo(fx))]=(74,18,26)
-    cv2.line(f,(150,1294),(950,1294),(200,202,212),8); cv2.line(f,(150,690),(150,1294),(200,202,212),8)
-    for d in range(1,8): cola(f,texto(str(d),50,(236,236,240) if d>3 else (255,255,255),None,800,5),X(d),1345)
-    cola(f,texto('DIAS DEPOIS DO TREINO (DESENHO ILUSTRATIVO)',30,(200,202,212),None,700,4),550,1415); cola(f,texto('DOR',42,(255,255,255),RED,800),225,650)
-    D=float(np.interp(t,[26.88,27.45,29.2,29.9,31.18,33.0],[0,.5,2,2.1,2.1,7])); ds=np.linspace(0,D,200); pts=np.array([[X(d),Y(curva(d))] for d in ds],int); cv2.polylines(f,[pts],False,(255,255,255),20); cv2.polylines(f,[pts],False,BR,12)
-    if t>=33.6:
-        D2=7*sm(seg(t,33.87,35.7)); pts=np.array([[X(d),Y(curva(d,.42))] for d in np.linspace(0,D2,200)],int)
-        for a in range(0,199,8): cv2.polylines(f,[pts[a:a+5]],False,(214,218,230),12)
-        rotulo(f,'PRÓXIMA VEZ',700,935,t,34.6,36.1,48,(16,16,20),(214,218,230))
-        nx,ny=X(D2),Y(curva(D2,.42))
-    else: nx,ny=X(D),Y(curva(D))
-    v=curva(D) if t<33.6 else .2; sp=anim('grita',t,14) if v>.5 else anim('dorme',t,7)
-    cola(f,sp,min(930,nx+30),ny-110+(np.sin(t*60)*8 if v>.5 else 0),2.2)
-    rotulo(f,'O PICO',X(2),1235,t,28.0,33.4,46)
-    return f
-def nota(t):
-    f=up(BG); joia=t>=38.15; sp=S['joinha'] if joia else FALA[boca(t)]; e=.86*(1+.03*np.sin(np.pi*seg(t,38.15,38.4))); cola(f,sp,385,640+768*.86,e)
-    k=back(seg(t,36.75,37.0))
-    if k>0 and t>=36.75:
-        c=np.zeros((470,430,4),np.uint8); c[:]=(240,238,228,255); c[:86]=(40,40,50,255); c[:7]=c[-7:]=c[:,:7]=c[:,-7:]=(12,12,16,255); q=c[:,:,:3].copy()
-        for yy in range(130,440,52): q[yy:yy+3,24:-24]=(198,204,214)
-        cola2(q,texto('BOLETIM',50,(255,255,255),(40,40,50),800),215,44); cola2(q,texto('DOR',96,(24,24,30),(240,238,228)),215,190); cola2(q,texto('10',120,BR,(240,238,228)),215,340); c[:,:,:3]=q
-        if t>=37.14: 
-            s=seg(t,37.14,37.4); 
-            cv2.line(c,(60,120),(int(60+310*min(1,s*2)),int(120+300*min(1,s*2))),BR+(255,),30)
-            if s>.5: cv2.line(c,(370,120),(int(370-310*(s*2-1)),int(120+300*(s*2-1))),BR+(255,),30)
-        cola(f,c,800,860,k,6)
-    cola(f,texto('Fontes: Mizumura e Taguchi, 2016 · Damas et al., 2018',30,(236,236,240),(14,14,18),600),540,1530)
-    return f
-CORTES=[3.95,8.0,9.95,14.6,26.86,29.9,31.18,36.05,38.8]
+def aprende(t):
+    k=eo(seg(t,TAP+.1,TAP+.7)); T=C16.interior(t,dict(dano=1-k,tomb=1-k,forca=1.,grosso=k,brilho=float(t>TAPR-.1)),(180,290,1.2+.12*seg(t,TAP,TPR)))
+    C16.tempo(T,'DIAS DEPOIS',1)
+    if t>=TAPR: C16.etiqueta(T,'MAIS PROTEGIDO',180,480,T.p(180+56,340),seg(t,TAPR,TAPR+.3),(170,255,190))
+    return T.up()
+B16.R['mato']=B16.hx('10301c 1c4a28 2c6a34 46903e 72b44c a4d468'); B16.R['nuvem']=B16.hx('6a90a8 9cc0d0 c4dfe4 e4f2f0 ffffff')
+_ceu=B16.hx('3c6c9c 5288b0 70a8c4 94c4d2 bcdeda'); _asf=B16.hx('24242c 32323c 42424e 565664'); _ra=np.random.default_rng(2).uniform(0,1,(640,1400)).astype(np.float32)
+def parque(t,inc,h,w=174):
+    T=B16.Tela(); q=T.c; y=B16.GY; q[:]=_ceu[np.clip(np.floor(y/110*5+B16.BAY),0,4).astype(int)]; o=t*110
+    for i in range(3): T.elip(((i*90-o*.08)%260-30,24+i*13),17,6,'nuvem',0,.1); T.elip(((i*90-o*.08)%260-20,20+i*13),10,6,'nuvem',0,.15)
+    ta=np.tan(np.radians(inc)); hz=h-24+(87-B16.GX)*ta
+    for c,am,dy,l in((.25,30,34,-.15),(.6,22,16,.05)):
+        for i in range(8): x=(i*38+o*c)%304-50; T.elip((x,h-24+(87-x)*ta-dy+am*.7),am,am*.8,'mato',0,l)
+    m=y>=hz; n=_ra[:640,(np.arange(360)-int(o))%1400]; q[m]=_asf[np.clip(np.floor(n*2.2+1.2+B16.BAY),0,3).astype(int)][m]; q[(y>=hz)&(y<hz+3)]=(214,216,222); f=((B16.GX-o)%60<26)&(y>=hz+12)&(y<hz+15); q[f]=(240,206,90)
+    return cv2.resize(q[:h,:w],None,fx=3,fy=3,interpolation=cv2.INTER_NEAREST)
+ROT=[(0,escada),(T1,acido),(T2,esteira),(T3,agacha),(TM+.12,perna),(TF,dentro),(TFIM,grafico),(TE,lambda t:escada(t-TE)),(TB,grafico),(TAP,aprende),(TPR,grafico),(TSE,nota),(TZ,lambda t:escada(t-T))]
+SEMFLASH=(0,TM+.12,TF)
 def quadro(n):
-    t=n/FPS
-    if t<3.95: f=escada(t)
-    elif t<8.0: f=acido(t)
-    elif t<9.95: f=mergulho(t)
-    elif t<14.6: f=musculo(t)
-    elif t<26.86: f=nervo(t)
-    elif t<29.9: f=grafico(t)
-    elif t<31.18: f=escada(t-29.9)
-    elif t<36.05: f=grafico(t)
-    elif t<38.8: f=nota(t)
-    else: f=escada(t-T)
-    if t<3.95:
-        if t<1.95: chip(f,'SEG',225,720,t,.88)
-        else: chip(f,'QUA',225,720,t,1.95)
-    for c in CORTES:
-        if 0<=t-c<.07 and c not in(9.95,): f=(f*.55+np.array([255,255,255])*.45).astype(np.uint8)
+    t=n/FPS; a,fn=[r for r in ROT if r[0]<=t+1e-9][-1]; f=fn(t)
+    if t<T1: chip(f,'SEG' if t<tw('quarta') else 'QUA',225,760,t,tw('segunda') if t<tw('quarta') else tw('quarta')) if t>=tw('segunda') else None
+    if a not in SEMFLASH and t-a<.07: f=(f*.55+np.array([255,255,255])*.45).astype(np.uint8)
     legenda(f,t); return f
