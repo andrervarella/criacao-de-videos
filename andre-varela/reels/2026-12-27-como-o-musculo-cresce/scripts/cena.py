@@ -1,15 +1,16 @@
 # Reel "como o músculo cresce". A voz é do narrador; o personagem é só figura.
 from base import *
 import obra as O, corpo16 as C16, pele16 as P16
-SU_=[arte(f'supino{i}') for i in range(6)]   # Diabito no supino, sprites oficiais do Diabito Fit Arcade
+import sys; sys.path.insert(0,os.path.join(PER,'..','em-alta')); import rosca_barra
+RO=[q[:,:,[2,1,0,3]].copy() for q in rosca_barra.quadros(15)]; EB=1.12   # rosca com barra: personagem-2d/em-alta/rosca_barra.py
 d=dep
 RA=tw('rasga'); B0=tw('não')-.06; C0=tw('assim',fim=True)+.12; D0=dep('a',tw('difícil'))-.08; PX=tw('puxada'); SE=tw('sente'); E0=tw('tipo')-.18; AP=tw('apertar'); BO=tw('botão'); PE=tw('pesado'); RE=tw('reforçar')
 F0=tw('só')-.05; G0=tw('obra')-.16; G1=tw('um',3) if False else dep('um',G0); G2=tw('dois'); H0=tw('corpo')-.18; CO=tw('comeu'); I0=tw('chega')-.18; J0=tw('montando')-.15; GR=tw('grossa'); K0=tw('só',2)-.05; ESP=tw('espelho'); SEM=tw('semanas')
 L0=tw('comeu',2)-.06; M0=tw('devagar',fim=True)+.12; QA=tw('quase'); SU=tw('subir'); P2=dep('peso',SU); R2=tw('repetição'); N0=tw('então')-.06; V0=dep('e',R2)-.06; VL=tw('volume'); UM=dep('uma',VL); EX=dep('só',UM)-.05; SO=tw('sofrer'); Z0=tw('agora')-.06
 def frase(t):   # fase da rosca: sobe e desce com calma
-    k=.5-.5*np.cos(t*2.5); return min(5,int(round(k*5)))
-def rosca(t,treme=0.,k=1.):   # supino do Diabito: corpo parado, pegada fixa, só a barra desce e sobe
-    f=academia(.6*k+.1); cola(f,SU_[frase(t)],474+treme*3*np.sin(t*60),1010,1.9); return f
+    k=.5-.5*np.cos(t*2.5); return min(14,int(round(k*14)))
+def rosca(t,treme=0.,k=1.):   # de lado, cotovelo parado, punho sempre supinado
+    f=academia(.6*k+.1); cola(f,RO[frase(t)],499+treme*3*np.sin(t*60),1925-550*EB,EB); return f
 def raio(f,P,k,g=1.):
     P=np.array(P,int); n=max(2,int(len(P)*k)); cv2.polylines(f,[P[:n]],False,(20,4,8),int(34*g)); cv2.polylines(f,[P[:n]],False,(226,34,44),int(18*g)); cv2.polylines(f,[P[:n]],False,(255,190,170),int(5*g))
 def gancho(t): return rosca(t+.2)
@@ -83,7 +84,7 @@ TEC=[(B0+.05,C0+1.3,'MICROLESÃO MUSCULAR','não é o motor do crescimento'),(D0
 def quadro(n):
     t=n/FPS; f=[r for r in ROT if r[0]<=t+1e-9][-1][1](t)
     if RA-.05<=t<B0:   # o "rasgo" do mito, em cima do braço
-        e=1.9; X=lambda x,y:(int(474+(x-310)*e),int(1010+(y-200)*e)); raio(f,[X(352,188),X(372,206),X(350,222),X(374,240),X(354,262)],seg(t,RA-.05,RA+.15),.8)
+        X=lambda x,y:(int(499+(x-130-285)*EB),int(1925-550*EB+(y-550)*EB)); raio(f,[X(520,500),X(560,528),X(528,552),X(566,578),X(534,608)],seg(t,RA-.05,RA+.15),.8)
     tecnico(f,t,TEC)
     if not N0<=t<Z0: legenda(f,t)
     return f

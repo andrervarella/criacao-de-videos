@@ -1,4 +1,4 @@
-# Como o músculo cresce (Reel, v3, 27/12/2026)
+# Como o músculo cresce (Reel, v4, 27/12/2026)
 
 ## Legenda do post
 Você acha que o músculo cresce porque rasga no treino? 🤔
@@ -30,4 +30,4 @@ Manda pra quem acha que treino bom é o que deixa sem andar.
 **Limites:** não existe número único de séries, por isso o vídeo não dá um; a lesão ainda pode ter algum papel, por isso o texto diz "não é bem assim", e não "não tem nada a ver". O tamanho do crescimento no desenho é ilustrativo: o ganho real em 8 a 12 semanas é modesto (cerca de 1 a 2 kg de massa magra em média, PMC12927080). Não falar dose de proteína no vídeo.
 
 ## Como refazer
-`python3 scripts/monta.py`, com `audio/narracao-v2.mp3` (narrador da AV Games, ElevenLabs OCLTqlGop8p9wJb0KguF, eleven_v4, pt-BR, com marcações de entonação). Cenários em `scripts/obra.py`. Diabito no supino (`arte/supino*`, ver `personagem-diabito/LEIA.md`), pedreiro (`arte/bate*`, `arte/sono*`), prato e música: PixelLab.
+`python3 scripts/monta.py`, com `audio/narracao-v2.mp3` (narrador da AV Games, ElevenLabs OCLTqlGop8p9wJb0KguF, eleven_v4, pt-BR, com marcações de entonação). Cenários em `scripts/obra.py`. André na rosca com barra, de lado (`personagem-2d/em-alta/rosca_barra.py`), pedreiro (`arte/bate*`, `arte/sono*`), prato e música: PixelLab.
