@@ -13,10 +13,11 @@
 - Explicar simples e de forma geral. Não falar de estudo no vídeo; as fontes ficam só no arquivo.
 - **Base científica forte sempre.** Ordem de busca: meta-análise e revisão sistemática; posição de entidade (ISSN, ACSM, sociedades médicas); revisão; estudo isolado só quando não houver melhor, e anotado como tal. Ver também o que dizem profissionais de saúde reconhecidos. Guardar tudo no `LEGENDA-E-FONTES.md` do vídeo, com os limites. Só depois traduzir para a linguagem popular do público do perfil.
 - **Voz:** narrador da AV Games, com entonação trabalhada para o assunto (ver `metodo/VOZ-E-LINGUAGEM.md`).
+- **Duas camadas de explicação:** a voz fala simples e a tela mostra o nome técnico. Faixa escura embaixo, à esquerda, sempre no mesmo lugar: termo em amarelo e uma linha curta em branco (ex.: CONTRAÇÃO EXCÊNTRICA / gera força enquanto alonga). Um termo por vez, 2 s ou mais, fora dos botões do Instagram, e só termo que a fonte sustenta. Função `tecnico` em `scripts/base.py`, lista `TEC` em `cena.py`.
 - Comparação do dia a dia ajuda (ex.: frear o carro na ladeira).
 
 ## Ordem de produção
-1. Pré-treino que formiga (feito, v2)
+1. Pré-treino que formiga (feito, v3)
 2. Como o músculo cresce
 3. Cãibra no abdômen
 4. 30 dias de academia por dentro

@@ -55,9 +55,9 @@ def acido(t):
         c=np.zeros((400,400,4),np.uint8); cv2.circle(c,(200,200),190,(12,12,16,255),-1); cv2.circle(c,(200,200),170,(236,236,240,255),-1); an=360*sm(seg(t,a,C0-.2)); cv2.ellipse(c,(200,200),(150,150),-90,0,an,BR+(255,),-1); q=np.radians(an); cv2.line(c,(200,200),(int(200+132*np.sin(q)),int(200-132*np.cos(q))),(12,12,16,255),18); cola(f,c,540,1040,back(seg(t,a,a+.2)))
     return f
 def agacha(t):
-    f=academia(.75); k=sm(seg(t,D0+.45,D1-.05)); e=4.15; cola(f,AG[int(round(k*12))],560,1600-128*e+10,e); return f
+    f=academia(.75); k=sm(seg(t,D0+.45,D1-.05)); e=4.15; cola(f,AG[int(round(k*12))],560,1455-128*e+10,e); return f
 def perna(t):
-    d=sm(seg(t,D1+.1,CA-.35)); T,_,_,_=C16.perna16(t,d,(180,330,1.),1,t>=ES,.6); P16liso(T)
+    d=sm(seg(t,D1+.1,CA-.35)); T,_,_,_=C16.perna16(t,d,(180,353,.72),1,t>=ES,.6); P16liso(T)
     if t>=SG: C16.seta(T,52,300,-1,'ferro',seg(t,SG,SG+.25),t)
     if t>=dep('peso',D1): C16.seta(T,312,300,1,'verm',seg(t,dep('peso',D1),dep('peso',D1)+.25),t)
     return T.up()
@@ -82,13 +82,11 @@ CAM=[(E0,(180,290,2.2)),(E0+.7,(180,290,1.12)),(PE,(180,290,1.12)),(PE+.7,(180,2
 def dentro(t):
     ac=t>=SN+.1; E=dict(limpo=.75 if not (QN<t<G0+.3 or t>NE-.2) else .35,tensao=sm(seg(t,E0+.8,E0+1.2))*(1-sm(seg(t,LU+.2,LU+.6))),dano=eo(seg(t,PE-.1,PE+.7)),tomb=back(seg(t,LU-.3,LU+.15))*(t>LU-.3),forca=float(t<PE),defesa=seg(t,AR-.3,AR+1.9),vida=seg(t,NE-.1,NE+.3),dor=eo(seg(t,SN+.1,SN+.4)),pulso=float(ac))
     T=C16.interior(t,E,camera(t,CAM))
-    if LU<=t<QN-.3: C16.etiqueta(T,'FORA DO LUGAR',180,490,T.p(176,350),seg(t,LU,LU+.3),(255,226,120))
-    if NE<=t<SN: C16.etiqueta(T,'NERVO',258,470,T.p(262,172),seg(t,NE,NE+.3),(255,226,120))
     a=tw('alguém')-.1
     if t>=a:
-        n=int(np.interp(t,[a,VO-.1,tw('alarme',fim=True)],[2,3,10])); c=T.c; cv2.rectangle(c,(62,470),(298,524),(14,6,12),-1)
-        for q in range(10): h=8+3*q; cor=((90,210,110) if q<4 else (250,196,40) if q<7 else (230,40,46)) if q<n else (52,40,52); cv2.rectangle(c,(112+q*18,514-h),(112+q*18+12,514),cor,-1)
-        cv2.fillPoly(c,[np.array([[72,490],[82,490],[96,478],[96,512],[82,500],[72,500]])],(240,240,244))
+        n=int(np.interp(t,[a,VO-.1,tw('alarme',fim=True)],[2,3,10])); c=T.c; cv2.rectangle(c,(62,424),(298,478),(14,6,12),-1)
+        for q in range(10): h=8+3*q; cor=((90,210,110) if q<4 else (250,196,40) if q<7 else (230,40,46)) if q<n else (52,40,52); cv2.rectangle(c,(112+q*18,468-h),(112+q*18+12,468),cor,-1)
+        cv2.fillPoly(c,[np.array([[72,444],[82,444],[96,432],[96,466],[82,454],[72,454]])],(240,240,244))
     return T.up()
 _dd=np.linspace(0,7,281); _q=np.interp(np.linspace(-2,9,441),[-2,0,.4,1,1.6,2,2.6,3.2,4,5,6,7,9],[0,.0,.05,.42,.88,1.04,.97,.70,.40,.17,.05,.0,0]); _k=np.exp(-np.linspace(-2.5,2.5,41)**2); _cv=np.convolve(_q,_k/_k.sum(),'same')[80:361]
 curva=lambda d,a=1.:a*np.interp(d,_dd,_cv)
@@ -106,8 +104,12 @@ def aprende(t):
     k=eo(seg(t,M0+.15,M0+.8)); return C16.interior(t,dict(limpo=.75,dano=1-k,tomb=1-k,forca=1.,grosso=k,brilho=float(t>AP-.1)),(180,290,1.2+.10*seg(t,M0,N0))).up()
 def fecho(t): f=academia(.42); diferente(f,'MAIS DOR','TREINO MELHOR',760,t,O0+.1,ME-.45); return f
 ROT=[(0,escada),(B0,acido),(C0,lambda t:agacha(D0)),(D0,agacha),(D1,perna),(CA,carro),(E0,dentro),(H0,grafico),(K0,lambda t:escada(t-K0)),(L0,grafico),(M0,aprende),(N0,grafico),(O0,fecho),(Z0,lambda t:escada(t-T))]
+EN=dep('entre',CH)-.1
+TEC=[(VAI,C0,'REMOÇÃO DO LACTATO','volta ao repouso em cerca de 1 hora'),(D1,E0,'CONTRAÇÃO EXCÊNTRICA','gera força enquanto alonga'),(PE-.1,AR-.35,'MICROLESÃO MUSCULAR','desorganização dos sarcômeros'),(AR-.35,NE-.1,'RESPOSTA INFLAMATÓRIA','células de defesa e reparo'),(NE-.1,H0,'SENSIBILIZAÇÃO PERIFÉRICA','nervos da dor ficam mais reativos'),
+ (H0+.1,EN,'DMIT','dor muscular de início tardio'),(EN,K0,'PICO DA DOR','24 a 72 horas depois'),(M0,O0,'EFEITO DA CARGA REPETIDA','o músculo se adapta e se protege'),(O0+.1,Z0,'HIPERTROFIA','a dor não serve de medida')]
 def quadro(n):
     t=n/FPS; f=[r for r in ROT if r[0]<=t+1e-9][-1][1](t)
     if t<B0 and t>=tw('segunda'): q=t<tw('quarta'); chip(f,'SEG' if q else 'QUA',225,760,t,tw('segunda') if q else tw('quarta'))
+    tecnico(f,t,TEC)
     if not O0<=t<Z0: legenda(f,t)
     return f

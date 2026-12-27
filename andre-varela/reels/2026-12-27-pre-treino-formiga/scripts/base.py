@@ -119,3 +119,16 @@ def xis(f,x,y,t,t0,g=230):
 
 norm=lambda x:re.sub(r'[.,:!?…]','',x).lower()
 def dep(p,t0): return next(w['start'] for w in PAL if norm(w['text'])==p and w['start']>t0)   # 1ª vez da palavra depois de t0
+
+# ---------- faixa técnica: a voz explica simples, a tela dá o nome técnico (termo + poucas palavras)
+_t={}
+def placa(a,b):
+    if (a,b) not in _t:
+        fa,fb=fonte(50,900),fonte(41,700); la,lb=fa.getlength(a),fb.getlength(b); w=int(max(la,lb))+78; assert w<=880,(a,b,w)
+        im=Image.new('RGBA',(w,136),(14,14,18,255)); d=ImageDraw.Draw(im); d.rectangle([0,0,11,135],fill=AMAR+(255,)); d.text((40,40),a,font=fa,fill=AMAR+(255,),anchor='lm'); d.text((40,96),b,font=fb,fill=(255,255,255,255),anchor='lm'); _t[a,b]=np.array(im)
+    return _t[a,b]
+def tecnico(f,t,L,y=1544):
+    for t0,t1,a,b in L:
+        if t0<=t<t1:
+            p=placa(a,b); k=eo(seg(t,t0,t0+.25)); w=max(12,int(p.shape[1]*k)); cola(f,p[:,:w].copy(),70+w/2,y,1)
+def encolhe(f,k,cy): return cv2.warpAffine(f,np.float32([[k,0,540*(1-k)],[0,k,cy*(1-k)]]),(W,H),flags=cv2.INTER_NEAREST,borderMode=cv2.BORDER_REPLICATE)
