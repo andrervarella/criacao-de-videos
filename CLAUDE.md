@@ -12,6 +12,7 @@
 8. **Commits:** mensagem em português dizendo o que entrou; pode enviar direto na `main`.
 9. **Ferramentas gratuitas de vídeo:** HyperFrames, FFmpeg, Whisper e yt-dlp estão em `ferramentas/FERRAMENTAS-VIDEO.md` (quando usar, comandos e regras). Legenda automática: vídeo numa pasta `para-legendar/`. Render HyperFrames: projeto numa pasta `hyperframes/<projeto>/`.
 10. **Anti-óbvio:** ao criar comercial, carrossel, post ou layout, avalie se cabe aplicar `metodo/ANTI-OBVIO.md` (a IA decide) e consulte `metodo/JOGADAS-USADAS.md`.
+11. **Linguagem (recomendação):** antes de escrever legenda, roteiro ou narração, consulte `metodo/VOZ-E-LINGUAGEM.md` (jeito do André e público de cada perfil).
 
 ## Sugestões opcionais de aprendizado
 

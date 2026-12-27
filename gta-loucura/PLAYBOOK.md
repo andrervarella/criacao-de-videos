@@ -14,6 +14,7 @@
 - **Funciona menos:** corte de streamer publicado em série. De todos, só um passou de 400 views. Fazer corte só quando for muito forte, em vez de um por dia.
 - **Academia dentro do jogo:** deu alguns dos melhores resultados, mas outros vídeos parecidos ficaram perto de 150 views. O tema sozinho não garante.
 - **Próximo teste:** gameplay do André com reação dele, no lugar de mais um corte.
+- **Linguagem (recomendação):** zoeira rápida e solta, para quem joga GTA e quer rir. Ver [`VOZ-E-LINGUAGEM.md`](../metodo/VOZ-E-LINGUAGEM.md).
 
 ## 1. Como o André quer trabalhar
 

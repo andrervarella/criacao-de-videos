@@ -14,6 +14,7 @@
 - **Funciona menos:** carrossel só técnico, principalmente a série "como fulano prescreve o treino". Usar com menos frequência e partir de uma dúvida real de aluno.
 - **Clipe animado de ciência:** o da hipertrofia foi bem; os de gordura e creatina ainda eram recentes na medição. Conferir de novo antes de concluir.
 - **Próximo teste:** "Pedi meu treino ao ChatGPT", com um aluno lendo e o André corrigindo (aluno só com autorização).
+- **Linguagem (recomendação):** falar com possível aluno que não entende de treino, não com professor de educação física. Simples, solto e didático. Ver [`VOZ-E-LINGUAGEM.md`](../metodo/VOZ-E-LINGUAGEM.md).
 
 ## 1. Posicionamento
 

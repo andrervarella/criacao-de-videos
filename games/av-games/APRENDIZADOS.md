@@ -13,3 +13,5 @@
 - **Próximo teste:** um personagem por vídeo, com uma situação que lembre a vida de quem assiste.
 
 Continua valendo: não cortar fala no meio. Se a cena precisar, o vídeo fica maior.
+
+- **Linguagem (recomendação):** falar como amigo que joga junto, sem papo de empresa. Ver [`VOZ-E-LINGUAGEM.md`](../../metodo/VOZ-E-LINGUAGEM.md).
