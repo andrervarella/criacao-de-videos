@@ -11,6 +11,7 @@
 7. **Cortes para Reels:** prefira poucos trechos, cada um com contexto e desfecho engraçado ou impactante; 30s é o ideal e até 60s se precisar. Sem spoiler de história. Crédito ao streamer na tela.
 8. **Commits:** mensagem em português dizendo o que entrou; pode enviar direto na `main`.
 9. **Ferramentas gratuitas de vídeo:** HyperFrames, FFmpeg, Whisper e yt-dlp estão em `ferramentas/FERRAMENTAS-VIDEO.md` (quando usar, comandos e regras). Legenda automática: vídeo numa pasta `para-legendar/`. Render HyperFrames: projeto numa pasta `hyperframes/<projeto>/`.
+10. **Anti-óbvio:** ao criar comercial, carrossel, post ou layout, avalie se cabe aplicar `metodo/ANTI-OBVIO.md` (a IA decide) e consulte `metodo/JOGADAS-USADAS.md`.
 
 ## Sugestões opcionais de aprendizado
 
