@@ -1,9 +1,9 @@
 # Roteiro: cãibra no meio do abdominal (Estilo 2)
-Status: roteiro pronto, cenas ainda não geradas. Referência de estrutura: Reel DhWjH_1hnlQ (cãibra na panturrilha correndo). A nossa acontece durante o abdominal.
+Status: vídeo v1 pronto em `reels/2026-12-27-caibra-no-abdominal/`, aguardando o André assistir. Referência de estrutura: Reel DhWjH_1hnlQ (cãibra na panturrilha correndo). A nossa acontece durante o abdominal.
 
 ## Personagem
 Vovô fortão de topete branco, óculos escorregando, macaquinho de luta de zebra roxa e polainas rosa. O bigodudo saiu: bigode e faixa na cabeça lembravam demais o corredor do Reel de referência.
-Imagem gerada no vidIQ em 27/12/2026, ainda não conferida por Claude (endereço bloqueado no ambiente).
+Imagem final: `personagens-virais/vovo-topete-caibra-1152x2048.jpeg` (short no lugar do macaquinho, de lado e banguela).
 
 ## Narração e cenas
 | # | Narrador | Imagem | Faixa técnica |
