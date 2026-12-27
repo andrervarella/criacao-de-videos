@@ -21,7 +21,7 @@
 
 ## Ordem de produção
 1. Pré-treino que formiga (feito, v4)
-2. Como o músculo cresce
+2. Como o músculo cresce (feito, v1; mascote "pedreiro" pode voltar em outros vídeos)
 3. Cãibra no abdômen
 4. 30 dias de academia por dentro
 5. A vista escureceu ao levantar da cama
