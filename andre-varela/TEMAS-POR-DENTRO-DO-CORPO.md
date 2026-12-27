@@ -17,11 +17,12 @@
 - **Mascotes animados podem ficar** (o nervo que dorme e grita no gráfico, a gota de mala): o André gosta. Limpo não é vazio.
 - **Exercício com o peso certo:** se a fala é de treino com carga, o personagem aparece com barra ou halter. Agachamento com barra pronto em `arte/barra00-12.png`.
 - **Termo certo:** lactato. "Ácido lático" só quando for citar o mito popular.
+- **Formato da explicação:** seguir `ESTUDO-8BIT-SCIENCES.md` (mergulho no corpo, uma fatia de tecido viva, células trabalhando).
 - Comparação do dia a dia ajuda (ex.: frear o carro na ladeira).
 
 ## Ordem de produção
-1. Pré-treino que formiga (feito, v4)
-2. Como o músculo cresce (feito, v1; mascote "pedreiro" pode voltar em outros vídeos)
+1. Pré-treino que formiga (feito, v5)
+2. Como o músculo cresce (feito, v2; mascote "pedreiro" pode voltar em outros vídeos)
 3. Cãibra no abdômen
 4. 30 dias de academia por dentro
 5. A vista escureceu ao levantar da cama

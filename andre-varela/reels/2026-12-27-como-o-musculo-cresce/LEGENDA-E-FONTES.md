@@ -1,4 +1,4 @@
-# Como o músculo cresce (Reel, v1, 27/12/2026)
+# Como o músculo cresce (Reel, v2, 27/12/2026)
 
 ## Legenda do post
 Você acha que o músculo cresce porque rasga no treino? 🤔

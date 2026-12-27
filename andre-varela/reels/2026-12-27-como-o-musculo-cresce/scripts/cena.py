@@ -1,15 +1,15 @@
 # Reel "como o músculo cresce". A voz é do narrador; o personagem é só figura.
 from base import *
 import obra as O, corpo16 as C16, pele16 as P16
-RO=[arte(f'rosca{i:02d}') for i in range(3,13)]
+RO=[arte(f'rosca{i}') for i in range(8)]   # 1024x1024: corpo do desenho original, só o braço muda
 d=dep
 RA=tw('rasga'); B0=tw('não')-.06; C0=tw('assim',fim=True)+.12; D0=dep('a',tw('difícil'))-.08; PX=tw('puxada'); SE=tw('sente'); E0=tw('tipo')-.18; AP=tw('apertar'); BO=tw('botão'); PE=tw('pesado'); RE=tw('reforçar')
 F0=tw('só')-.05; G0=tw('obra')-.16; G1=tw('um',3) if False else dep('um',G0); G2=tw('dois'); H0=tw('corpo')-.18; CO=tw('comeu'); I0=tw('chega')-.18; J0=tw('montando')-.15; GR=tw('grossa'); K0=tw('só',2)-.05; ESP=tw('espelho'); SEM=tw('semanas')
 L0=tw('comeu',2)-.06; M0=tw('devagar',fim=True)+.12; QA=tw('quase'); SU=tw('subir'); P2=dep('peso',SU); R2=tw('repetição'); N0=tw('então')-.06; SO=tw('sofrer'); Z0=tw('agora')-.06
 def frase(t):   # fase da rosca: sobe e desce com calma
-    k=.5-.5*np.cos(t*2.5); return min(9,int(round(sm(k)*9)))
+    k=.5-.5*np.cos(t*2.5); return min(7,int(round(sm(k)*7)))
 def rosca(t,esc=4.7,y=None,treme=0.,k=1.):
-    f=academia(.6*k+.1); e=esc; cola(f,RO[frase(t)],600+treme*4*np.sin(t*60),(1920-128*e+30) if y is None else y,e); return f
+    f=academia(.6*k+.1); e=esc; cola(f,RO[frase(t)],600+treme*4*np.sin(t*60),(1920-128*e+30) if y is None else y,e/4); return f
 def raio(f,P,k,g=1.):
     P=np.array(P,int); n=max(2,int(len(P)*k)); cv2.polylines(f,[P[:n]],False,(20,4,8),int(34*g)); cv2.polylines(f,[P[:n]],False,(226,34,44),int(18*g)); cv2.polylines(f,[P[:n]],False,(255,190,170),int(5*g))
 def gancho(t): return rosca(t+.2)

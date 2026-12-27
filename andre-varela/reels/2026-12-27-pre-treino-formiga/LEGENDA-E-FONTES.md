@@ -1,4 +1,11 @@
-# O pré-treino que formiga (Reel, v4, 27/12/2026)
+# O pré-treino que formiga (Reel, v5, 27/12/2026)
+
+## Legenda curta (pedida em 27/12)
+Seu rosto formigou? Não é o pré-treino batendo. 😅
+
+Marca quem fica se coçando antes do supino 👇
+
+#pretreino #betaalanina #musculação #treino #academia
 
 ## Legenda do post
 Tomou o pré-treino e o rosto começou a formigar? 😅

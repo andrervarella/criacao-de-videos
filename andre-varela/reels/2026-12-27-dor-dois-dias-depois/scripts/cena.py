@@ -2,7 +2,7 @@
 from base import *
 import pernas, corpo16 as C16, bits16 as B16
 from functools import lru_cache
-ANI={n:[arte(f'{n}{i}') for i in range(9)] for n in('acido','dorme','grita')}; AG=[arte(f'barra{i:02d}') for i in range(13)]; DOR=rosto('triste','dor',(290,80),150,140,86,78)
+ANI={n:[arte(f'{n}{i}') for i in range(9)] for n in('acido','dorme','grita')}; AG=[arte(f'barra{i}') for i in range(7)]; DOR=rosto('triste','dor',(290,80),150,140,86,78)
 B16.R['mato']=B16.hx('10301c 1c4a28 2c6a34 46903e 72b44c a4d468'); B16.R['nuvem']=B16.hx('6a90a8 9cc0d0 c4dfe4 e4f2f0 ffffff'); B16.R['lata']=B16.hx('0c1838 1c3a7c 2858b0 3c7cd8 6ca8f0 b0d4ff')
 _g=np.zeros((420,520,4),np.uint8); _g[:]=(255,40,30,0); _m=np.zeros((420,520),np.float32); cv2.ellipse(_m,(175,210),(62,120),6,0,360,1,-1); cv2.ellipse(_m,(345,210),(62,120),-6,0,360,1,-1); _g[:,:,3]=(cv2.GaussianBlur(_m,(0,0),30)*190).astype(np.uint8); BRILHO=_g
 # ---------- escada: passo de verdade (um pé desce, apoia, dói; o outro acompanha)
@@ -55,7 +55,7 @@ def acido(t):
         c=np.zeros((400,400,4),np.uint8); cv2.circle(c,(200,200),190,(12,12,16,255),-1); cv2.circle(c,(200,200),170,(236,236,240,255),-1); an=360*sm(seg(t,a,C0-.2)); cv2.ellipse(c,(200,200),(150,150),-90,0,an,BR+(255,),-1); q=np.radians(an); cv2.line(c,(200,200),(int(200+132*np.sin(q)),int(200-132*np.cos(q))),(12,12,16,255),18); cola(f,c,540,1040,back(seg(t,a,a+.2)))
     return f
 def agacha(t):
-    f=academia(.75); k=sm(seg(t,D0+.45,D1-.05)); e=3.9; cola(f,AG[int(round(k*12))],540,1500-128*e+10,e); return f
+    f=academia(.75); k=sm(seg(t,D0+.45,D1-.05)); e=3.9; cola(f,AG[int(round(k*6))],540,1500-128*e+10,e/2); return f
 def perna(t):
     d=sm(seg(t,D1+.1,CA-.35)); T,_,_,_=C16.perna16(t,d,(180,353,.72),1,t>=ES,.6); P16liso(T)
     if t>=SG: C16.seta(T,52,300,-1,'ferro',seg(t,SG,SG+.25),t)
