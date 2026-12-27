@@ -18,7 +18,7 @@
 - **Exercício com o peso certo:** se a fala é de treino com carga, o personagem aparece com barra ou halter. Agachamento com barra pronto em `arte/barra00-12.png`.
 - **Termo certo:** lactato. "Ácido lático" só quando for citar o mito popular.
 - **Personagem:** Diabito (`personagem-diabito/LEIA.md`); o André desenhado nos vídeos da beta-alanina e do músculo (o Diabito no supino não agradou, 27/12/2026).
-- **Formato da explicação:** seguir `ESTUDO-8BIT-SCIENCES.md` (mergulho no corpo, uma fatia de tecido viva, células trabalhando).
+- **Formato da explicação:** seguir `ESTUDO-8BIT-SCIENCES.md` e `ESTUDO-OUTRAS-REFERENCIAS.md` (mergulho no corpo, uma fatia de tecido viva, células trabalhando).
 - Comparação do dia a dia ajuda (ex.: frear o carro na ladeira).
 
 ## Ordem de produção
