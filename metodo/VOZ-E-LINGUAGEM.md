@@ -77,7 +77,26 @@ As frases da marca ("O básico executado com excelência...") e as falas já apr
 ## Narração
 
 - Escrever para o ouvido: frase curta, número por extenso, uma respirada entre as ideias.
-- A voz clonada do André, se for criada, é para os vídeos dele. Personagem e narrador já aprovados não mudam.
+- Personagem e narrador já aprovados não mudam.
+
+### Voz clonada do André (aprovada por ele em 27/12/2026)
+
+- **Onde está:** voz "ANDRE VARELA" na conta dele do ElevenLabs. A gravação original não entra em repositório.
+- **Modelo:** `eleven_multilingual_v2`. No teste ficou com o tom igual ao real (113 Hz contra 114 Hz). O `eleven_v4` saiu bem mais agudo (155 Hz).
+- **Como gravar:** duas versões, medir o tom, ficar com a mais próxima da voz real (mediana perto de 114 Hz) e conferir a transcrição. O André ouve antes de publicar.
+- **Uso:** só em conteúdo dele. Fala com opinião, promessa ou recomendação nova em nome dele precisa do ok antes de ir ao ar.
+
+A IA ajusta entonação e linguagem conforme o assunto e o público:
+
+| Situação | Linguagem | Entonação |
+|---|---|---|
+| Dica de treino, Reels, aluno | Bem perto do jeito dele: "tá descendo a escada de lado?", "olha só", "a gente" | Solta, de conversa |
+| Games e GTA | Amigo que joga junto | Animada, mais rápida |
+| Apresentação da consultoria, proposta | Simples e mais cuidada, sem gíria | Calma e firme |
+| Palestra, empresa parceira, material técnico | Mais formal, com o termo técnico explicado | Pausada |
+| Dor, lesão, assunto delicado | Clara e acolhedora, sem piada | Calma |
+
+A entonação vem do texto: frase curta e ponto final acalmam; pergunta e exclamação animam e deixam a voz mais aguda. Usar com medida.
 
 ---
 
