@@ -1,4 +1,4 @@
-# O pré-treino que formiga (Reel, v1, 27/12/2026)
+# O pré-treino que formiga (Reel, v2, 27/12/2026)
 
 ## Legenda do post
 Tomou o pré-treino e o rosto começou a formigar? 😅
@@ -24,5 +24,5 @@ Manda pra quem fica se coçando no meio do supino.
 Limites: o formigamento também aparece em braços e tronco. Não falar dose no vídeo. Sem marca de suplemento.
 
 ## Como refazer
-`python3 scripts/monta.py`, com `audio/narracao.mp3` (voz Will Brian, ElevenLabs 6TTixGON25Rq6y6JrW7V, eleven_v4, pt-BR, 6% mais rápida). Desenhos do corpo em `scripts/pele16.py`.
+`python3 scripts/monta.py`, com `audio/narracao-v2.mp3` (narrador da AV Games, ElevenLabs OCLTqlGop8p9wJb0KguF, eleven_v4, pt-BR, com marcações de entonação por trecho). Desenhos do corpo em `scripts/pele16.py`.
 Personagem com copo e se coçando: PixelLab a partir do desenho original.

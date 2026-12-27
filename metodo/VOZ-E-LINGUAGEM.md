@@ -81,7 +81,7 @@ As frases da marca ("O básico executado com excelência...") e as falas já apr
 
 ### Voz clonada do André (aprovada por ele em 27/12/2026)
 
-> **Atualização (27/12/2026):** na narração da série "Por dentro do corpo", o André ouviu a voz clonada e não gostou. Nessa série usar **Will Brian** (ElevenLabs `6TTixGON25Rq6y6JrW7V`, eleven_v4, pt-BR). Não usar a clonada em narração nova sem ele pedir.
+> **Atualização (27/12/2026):** na narração da série "Por dentro do corpo", o André ouviu a voz clonada e não gostou. Decisão dele no mesmo dia: usar o **narrador da AV Games** ("Narrador da locadora", ElevenLabs `OCLTqlGop8p9wJb0KguF`, eleven_v4, pt-BR), com a entonação trabalhada para o assunto: `[curious]` na pergunta, `[explaining, conversational]` na explicação, `[calm]`, `[serious]` no alerta, `[friendly]` no fim. Depois de gravar, conferir com um reconhecedor independente se nenhuma marcação foi falada (o do ElevenLabs repete o texto enviado). Não usar a clonada em narração nova sem ele pedir.
 
 - **Onde está:** voz "ANDRE VARELA" na conta dele do ElevenLabs. A gravação original não entra em repositório.
 - **Modelo:** `eleven_multilingual_v2`. No teste ficou com o tom igual ao real (113 Hz contra 114 Hz). O `eleven_v4` saiu bem mais agudo (155 Hz).

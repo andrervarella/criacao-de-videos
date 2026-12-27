@@ -11,16 +11,19 @@
 - Vídeo limpo: um assunto por cena, poucas etiquetas, legenda simples (branca, palavra-chave em amarelo).
 - Personagem só como figura, quando precisar. Não mexer a boca nem fazer parecer que a voz é dele.
 - Explicar simples e de forma geral. Não falar de estudo no vídeo; as fontes ficam só no arquivo.
+- **Base científica forte sempre.** Ordem de busca: meta-análise e revisão sistemática; posição de entidade (ISSN, ACSM, sociedades médicas); revisão; estudo isolado só quando não houver melhor, e anotado como tal. Ver também o que dizem profissionais de saúde reconhecidos. Guardar tudo no `LEGENDA-E-FONTES.md` do vídeo, com os limites. Só depois traduzir para a linguagem popular do público do perfil.
+- **Voz:** narrador da AV Games, com entonação trabalhada para o assunto (ver `metodo/VOZ-E-LINGUAGEM.md`).
 - Comparação do dia a dia ajuda (ex.: frear o carro na ladeira).
 
 ## Ordem de produção
-1. Pré-treino que formiga (feito, v1)
+1. Pré-treino que formiga (feito, v2)
 2. Como o músculo cresce
 3. Cãibra no abdômen
 4. 30 dias de academia por dentro
 5. A vista escureceu ao levantar da cama
 6. A vista escureceu ao puxar peso (outro motivo, outro vídeo)
-Depois: calo da barra e os demais.
+7. Bolha ou calo na barra (estudado, roteiro abaixo)
+Depois: os demais.
 
 ## Temas (views do vídeo dele que inspirou, vistas no perfil em 27/12/2026)
 | Tema nosso | Inspiração | Views |
@@ -36,3 +39,21 @@ Depois: calo da barra e os demais.
 | 30 dias de academia por dentro | Push-ups 30 days | 1,3 mi |
 | Treinou e vai tirar sangue | (busca no Google Brasil) | 34,3 mil buscas |
 Cada tema precisa de pesquisa em estudo antes do roteiro.
+
+
+## Pauta 7: bolha ou calo na barra
+**Referência enviada pelo André:** instagram.com/reel/DhVWH6LOaWQ (24 s, em inglês). Mão agarra a barra, corte mostra osso e pele, a pele racha por dentro, entra líquido e vira bolha; depois a camada de fora engrossa e vira calo; termina avisando que o calo não impede bolha.
+**O que aproveitar:** pergunta no 1º segundo, um corte da mão que mostra osso mexendo e pele parada, final com ressalva. **O que fazer diferente:** desenho nosso, comparação do dia a dia, o que fazer com a bolha e com o calo (o Reel dele não diz).
+
+| Fato | Fonte | Força |
+|---|---|---|
+| A bolha não nasce da pele esfregando: a pele gruda, o osso mexe, e isso repetido rasga a camada do meio | Revisões no J Athl Train, 2024 (PMC10783477 e PMC10783476) | Revisão; feita sobre pés |
+| O espaço enche de líquido; em 24 h a base já está se refazendo, em 5 dias há camada nova | Knapik et al., 1995, PubMed 8570998 | Revisão |
+| Calo é resposta normal: a pele produz mais células por fora e solta menos | Freeman, 2002, Am Fam Physician; Manual MSD (2025) | Revisão clínica; quase tudo sobre pés |
+| Calo na palma de quem faz barra é descrito na literatura | Hoyt et al., 2023, PMC9981353 | Relato de caso com revisão |
+| Bolha: não estourar, cobrir, esperar; costuma sarar em 1 a 2 semanas | Academia Americana de Dermatologia (aad.org) | Orientação de entidade |
+
+**Limites:** não achei meta-análise sobre calo de treino; a melhor evidência é de pé, não de mão. Falar "costuma", não prometer. A frase "calo reduz a pressão na mão (J Hand Ther 2016)" circula em blog e não foi confirmada: não usar.
+
+**Roteiro (rascunho, para o André aprovar):**
+Fez barra e a mão ficou assim? Isso é bolha ou é calo? Olha por dentro. Quando você segura a barra, a pele gruda nela. Só que o osso continua mexendo. A pele estica pra lá e pra cá, igual tapete preso com alguém pisando em cima. Se for demais, de uma vez, ela abre por dentro. Aí entra líquido no espaço, e pronto: bolha. Agora, se for aos poucos, a pele aprende. Ela vai empilhando camada por fora e fica mais grossa. Isso é o calo. Ele protege, mas não é armadura: se exagerar, dá bolha até embaixo dele. Deu bolha? Não estoura. Cobre e dá um tempo da barra. Se ficar vermelho, quente ou com pus, procura um médico. Agora, manda pra quem...
