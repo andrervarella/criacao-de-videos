@@ -9,6 +9,6 @@ if __name__=='__main__':
     ps=list(ProcessPoolExecutor(2).map(parte,(0,1))); open('/tmp/l.txt','w').write(''.join(f"file '{p}'\n" for p in ps))
     subprocess.run([sys.executable,AQ+'/som.py'],check=True)
     I=subprocess.run(['ffmpeg','-hide_banner','-i','/tmp/mix.wav','-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr.split('Summary')[1].split('I:')[1].split('LUFS')[0]
-    o=AQ+'/../'+json.load(open(AQ+'/../config.json'))['saida']+'-1080x1920.mp4'; e=['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i','/tmp/l.txt']; v=['-c:v','libx264','-preset','slow','-b:v','4500k','-maxrate','9M','-bufsize','12M','-pix_fmt','yuv420p','-passlogfile','/tmp/pl']
+    o=AQ+'/../'+json.load(open(AQ+'/../config.json'))['saida']+'-1080x1920.mp4'; e=['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i','/tmp/l.txt']; v=['-c:v','libx264','-preset','slow','-b:v','4300k','-maxrate','9M','-bufsize','12M','-pix_fmt','yuv420p','-passlogfile','/tmp/pl']
     subprocess.run(e+v+['-pass','1','-an','-f','null','-'],check=True)
     subprocess.run(e+['-i','/tmp/mix.wav']+v+['-pass','2','-af',f'volume={-14-float(I)}dB,alimiter=limit=0.84:level=false','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',o],check=True)

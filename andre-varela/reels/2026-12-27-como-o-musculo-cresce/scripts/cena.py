@@ -1,15 +1,15 @@
 # Reel "como o músculo cresce". A voz é do narrador; o personagem é só figura.
 from base import *
 import obra as O, corpo16 as C16, pele16 as P16
-RO=[arte(f'rosca{i}') for i in range(8)]   # 1024x1024: corpo do desenho original, só o braço muda
+SU_=[arte(f'supino{i}') for i in range(6)]   # Diabito no supino, sprites oficiais do Diabito Fit Arcade
 d=dep
 RA=tw('rasga'); B0=tw('não')-.06; C0=tw('assim',fim=True)+.12; D0=dep('a',tw('difícil'))-.08; PX=tw('puxada'); SE=tw('sente'); E0=tw('tipo')-.18; AP=tw('apertar'); BO=tw('botão'); PE=tw('pesado'); RE=tw('reforçar')
 F0=tw('só')-.05; G0=tw('obra')-.16; G1=tw('um',3) if False else dep('um',G0); G2=tw('dois'); H0=tw('corpo')-.18; CO=tw('comeu'); I0=tw('chega')-.18; J0=tw('montando')-.15; GR=tw('grossa'); K0=tw('só',2)-.05; ESP=tw('espelho'); SEM=tw('semanas')
-L0=tw('comeu',2)-.06; M0=tw('devagar',fim=True)+.12; QA=tw('quase'); SU=tw('subir'); P2=dep('peso',SU); R2=tw('repetição'); N0=tw('então')-.06; SO=tw('sofrer'); Z0=tw('agora')-.06
+L0=tw('comeu',2)-.06; M0=tw('devagar',fim=True)+.12; QA=tw('quase'); SU=tw('subir'); P2=dep('peso',SU); R2=tw('repetição'); N0=tw('então')-.06; V0=dep('e',R2)-.06; VL=tw('volume'); UM=dep('uma',VL); EX=dep('só',UM)-.05; SO=tw('sofrer'); Z0=tw('agora')-.06
 def frase(t):   # fase da rosca: sobe e desce com calma
-    k=.5-.5*np.cos(t*2.5); return min(7,int(round(sm(k)*7)))
-def rosca(t,esc=4.7,y=None,treme=0.,k=1.):
-    f=academia(.6*k+.1); e=esc; cola(f,RO[frase(t)],600+treme*4*np.sin(t*60),(1920-128*e+30) if y is None else y,e/4); return f
+    k=.5-.5*np.cos(t*2.5); return min(5,int(round(k*5)))
+def rosca(t,treme=0.,k=1.):   # supino do Diabito: corpo parado, pegada fixa, só a barra desce e sobe
+    f=academia(.6*k+.1); cola(f,SU_[frase(t)],474+treme*3*np.sin(t*60),1010,1.9); return f
 def raio(f,P,k,g=1.):
     P=np.array(P,int); n=max(2,int(len(P)*k)); cv2.polylines(f,[P[:n]],False,(20,4,8),int(34*g)); cv2.polylines(f,[P[:n]],False,(226,34,44),int(18*g)); cv2.polylines(f,[P[:n]],False,(255,190,170),int(5*g))
 def gancho(t): return rosca(t+.2)
@@ -59,6 +59,15 @@ def facil(t):
     g=t>=P2-.25; q=seg(t,P2-.25,P2+.02); pulo=0.
     if t>=R2-.15: pulo=46*abs(np.sin((t-R2+.15)*9))
     pz=230*(1-q*q)*g+pulo; ap=.18*(not g)+eo(seg(t,P2,P2+.15)); ap*=1-.35*(pulo>18); on=float(t>P2+.02)*(.6+.4*np.sin(t*12)); return O.botao(t,ap,pz,on,1.25 if g else .62).up()
+def volume(t):
+    """cada série soma fios; as primeiras rendem mais, as extras quase nada"""
+    ts=[VL-.1+q*(tw('semana')-VL)/3 for q in range(3)]+[UM+.1]+[EX+.55+q*.42 for q in range(4)]; g=[5,4,3,2.4,.5,.3,.2,.1]
+    n=13+sum(v*eo(seg(t,a,a+.5)) for a,v in zip(ts,g)); T,r=O.corte(t,n,180,268)
+    for q,a in enumerate(ts):
+        k=back(seg(t,a,a+.22)); x=180+(q-3.5)*39
+        T.elip((x,424),5,5,'ferro',0,-.2)
+        if k>.05: T.elip((x,424),16*k,16*k,'ferro',0,-.15); T.elip((x,424),12*k,12*k,'verm' if q<3 else 'actina' if q==3 else 'ferro',0,.08); T.elip((x,424),4*k,4*k,'ferro',0,.3)
+    f=T.up(); chip(f,'SÉRIES NA SEMANA' if t<UM else '+1 SÉRIE' if t<EX else 'QUASE NÃO SOMA',540,1392,t,V0+.1 if t<UM else UM+.1 if t<EX else dep('quase',EX)-.1 ,RED) if not EX<=t<dep('quase',EX)-.1 else None; return f
 def fecho(t):
     f=academia(.42)
     if t<tw('puxar')-.1:
@@ -68,13 +77,13 @@ def fecho(t):
     for i,(s,a) in enumerate((('PUXAR FIRME',tw('puxar')),('COMER',tw('comer')),('DORMIR',tw('dormir')),('REPETIR',tw('repetir')))):
         if t>=a-.05: cola(f,texto(s,104,AMAR if i==3 else (255,255,255)),540,690+i*175,back(seg(t,a-.05,a+.15)))
     return f
-ROT=[(0,gancho),(B0,mito),(C0,forca),(D0,fibra),(E0,botao),(F0,treino),(G0,obra),(H0,prato),(I0,sangue),(J0,monta),(K0,semanas),(L0,cansado),(M0,facil),(N0,fecho),(Z0,lambda t:gancho(t-T))]
+ROT=[(0,gancho),(B0,mito),(C0,forca),(D0,fibra),(E0,botao),(F0,treino),(G0,obra),(H0,prato),(I0,sangue),(J0,monta),(K0,semanas),(L0,cansado),(M0,facil),(V0,volume),(N0,fecho),(Z0,lambda t:gancho(t-T))]
 TEC=[(B0+.05,C0+1.3,'MICROLESÃO MUSCULAR','não é o motor do crescimento'),(D0+.1,E0,'TENSÃO MECÂNICA','principal estímulo para crescer'),(BO,F0,'VIA mTORC1','liga a produção de proteína'),(G0+.1,H0,'SÍNTESE PROTEICA','no músculo, alta por 24 a 48 horas'),(H0+.15,I0+.05,'PROTEÍNA','a digestão quebra em aminoácidos'),(I0+.05,J0,'AMINOÁCIDOS','as peças para montar proteína nova'),
- (J0,K0,'HIPERTROFIA MIOFIBRILAR','mais miofibrilas dentro da fibra'),(K0+.2,L0,'HIPERTROFIA','visível após semanas de treino'),(L0+.1,M0,'RECUPERAÇÃO','proteína e sono sustentam a síntese'),(SU-.1,N0,'SOBRECARGA PROGRESSIVA','mais peso ou mais repetições')]
+ (J0,K0,'HIPERTROFIA MIOFIBRILAR','mais miofibrilas dentro da fibra'),(K0+.2,L0,'HIPERTROFIA','visível após semanas de treino'),(L0+.1,M0,'RECUPERAÇÃO','proteína e sono sustentam a síntese'),(SU-.1,V0,'SOBRECARGA PROGRESSIVA','mais peso ou mais repetições'),(V0+.1,EX,'VOLUME DE TREINO','séries por semana em cada músculo'),(EX,N0,'RETORNO DECRESCENTE','cada série extra soma menos')]
 def quadro(n):
     t=n/FPS; f=[r for r in ROT if r[0]<=t+1e-9][-1][1](t)
     if RA-.05<=t<B0:   # o "rasgo" do mito, em cima do braço
-        e=4.7; X=lambda x,y:(int(600+(x-128)*e),int(1920-128*e+30+(y-128)*e)); raio(f,[X(55,132),X(66,140),X(54,148),X(67,156),X(56,166)],seg(t,RA-.05,RA+.15),.8)
+        e=1.9; X=lambda x,y:(int(474+(x-310)*e),int(1010+(y-200)*e)); raio(f,[X(352,188),X(372,206),X(350,222),X(374,240),X(354,262)],seg(t,RA-.05,RA+.15),.8)
     tecnico(f,t,TEC)
     if not N0<=t<Z0: legenda(f,t)
     return f

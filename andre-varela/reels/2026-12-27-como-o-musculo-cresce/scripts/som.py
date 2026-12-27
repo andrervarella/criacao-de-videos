@@ -25,7 +25,7 @@ poe(sopro(.4),C.G0-.1,1.4); martelos(C.G0+.2,C.H0); pop(C.G1-.05); pop(C.G2-.05)
 martelos(C.J0,C.K0-.2); [bolha(C.J0+.3+i*.16,.12) for i in range(17)]; [poe(tom(q,q,.35,4),C.GR+i*.06,.2) for i,q in enumerate((523,784,1046))]
 [poe(tom(480+q*50,520+q*50,.1,4),tw('cada')+q*(C.SEM+.1-tw('cada'))/8,.24) for q in range(8)]
 poe(tom(420,190,.9,1.4),C.L0+.1,.16); poe(tom(380,170,1.,1.4),C.L0+1.3,.16); martelos(C.L0+.4,C.M0,.95); ferro(C.QA,.18)
-ferro(C.P2+.02); [ferro(C.R2-.15+(q+1)*np.pi/9,.38) for q in range(int((C.N0-C.R2)/(np.pi/9)))]; risco(C.SO+.3); [pop(tw(x)-.05) for x in('puxar','comer','dormir','repetir')]
+ferro(C.P2+.02); [ferro(C.R2-.15+(q+1)*np.pi/9,.38) for q in range(int((C.V0-C.R2)/(np.pi/9)))]; [ferro(x,.34) for x in [C.VL-.1+q*(tw('semana')-C.VL)/3 for q in range(3)]+[C.UM+.1]]; [ferro(C.EX+.55+q*.42,.16) for q in range(4)]; poe(tom(420,260,.5,2),dep('quase',C.EX),.14); risco(C.SO+.3); [pop(tw(x)-.05) for x in('puxar','comer','dormir','repetir')]
 fx/=max(1,abs(fx).max())
 voz=le(A+'/'+CFG['narr']); voz=np.pad(voz,(0,max(0,n-len(voz))))[:n]
 m0=le(A+'/musica.mp3'); BPM=CFG.get('bpm',108); cp=int(int((len(m0)/SR-.1)/(240/BPM))*240/BPM*SR); cf=int(.05*SR); m0=m0[:cp+cf]; mus=np.zeros(n+cp+2*cf); g=np.ones(len(m0)); g[:cf]=np.linspace(0,1,cf); g[-cf:]=np.linspace(1,0,cf)

@@ -1,33 +1,27 @@
 # Reel "dor dois dias depois", versão 4: limpo, simples, personagem só como figura.
 from base import *
-import pernas, corpo16 as C16, bits16 as B16
-from functools import lru_cache
-ANI={n:[arte(f'{n}{i}') for i in range(9)] for n in('acido','dorme','grita')}; AG=[arte(f'barra{i}') for i in range(7)]; DOR=rosto('triste','dor',(290,80),150,140,86,78)
+import corpo16 as C16, bits16 as B16
+ANI={n:[arte(f'{n}{i}') for i in range(9)] for n in('acido','dorme','grita')}; AG=[arte(f'agacha{i}') for i in range(8)]; PA=[arte(f'panico{i}') for i in range(8)]; ED=1.85   # Diabito: sprites oficiais do Diabito Fit Arcade
 B16.R['mato']=B16.hx('10301c 1c4a28 2c6a34 46903e 72b44c a4d468'); B16.R['nuvem']=B16.hx('6a90a8 9cc0d0 c4dfe4 e4f2f0 ffffff'); B16.R['lata']=B16.hx('0c1838 1c3a7c 2858b0 3c7cd8 6ca8f0 b0d4ff')
-_g=np.zeros((420,520,4),np.uint8); _g[:]=(255,40,30,0); _m=np.zeros((420,520),np.float32); cv2.ellipse(_m,(175,210),(62,120),6,0,360,1,-1); cv2.ellipse(_m,(345,210),(62,120),-6,0,360,1,-1); _g[:,:,3]=(cv2.GaussianBlur(_m,(0,0),30)*190).astype(np.uint8); BRILHO=_g
+_g=np.zeros((420,520,4),np.uint8); _g[:]=(255,40,30,0); _m=np.zeros((420,520),np.float32); cv2.ellipse(_m,(175,210),(62,120),6,0,360,1,-1); cv2.ellipse(_m,(345,210),(62,120),-6,0,360,1,-1); _g[:,:,3]=(cv2.GaussianBlur(_m,(0,0),30)*190).astype(np.uint8); BR1=np.zeros((420,300,4),np.uint8); BR1[:]=(255,40,30,0); _m=np.zeros((420,300),np.float32); cv2.ellipse(_m,(150,210),(52,105),0,0,360,1,-1); BR1[:,:,3]=(cv2.GaussianBlur(_m,(0,0),28)*190).astype(np.uint8)
 # ---------- escada: passo de verdade (um pé desce, apoia, dói; o outro acompanha)
 PASSO=1.3; FASE=.46; ESC=.70; DX,DY=232,104; SX,SY=DX/ESC,DY/ESC; CHAO=1590
-@lru_cache(96)
-def _pose(q,dor):
-    k=q/48; a=sm(seg(k,.10,.46)); b=sm(seg(k,.58,.92))
-    pd=(SX*a,SY*sm(seg(k,.26,.46))-62*np.sin(np.pi*seg(k,.10,.44))**.8); pe=(SX*b,SY*sm(seg(k,.72,.92))-46*np.sin(np.pi*seg(k,.58,.90))**.8)
-    af=26*np.exp(-seg(k,.46,1)*9)*(k>=.46); px=SX*(.55*sm(seg(k,.12,.48))+.45*sm(seg(k,.54,.90))); py=SY*sm(seg(k,.18,.50))+af
-    le=-.07*np.sin(np.pi*seg(k,.08,.46))+.05*np.sin(np.pi*seg(k,.46,.62))+.04*np.sin(np.pi*seg(k,.58,.92))
-    return pernas.pose(DOR if dor else S['triste'],np.array([px,py]),le,[pe,pd]),px/SX
-def escada(t):
-    u=t/PASSO+FASE; n=np.floor(u+1e-6); k=max(0,u-n); q=int(k*48)%48; h=(k-.46) if k>=.46 else None; bate=np.exp(-h*7) if h is not None else 0
-    s,cam=_pose(q,h is not None and h<.34); f=up(BE); by=CHAO; tr=np.sin(t*60)*6*bate; oy=14*bate*np.cos(h*40) if h else 0
+PE_E={0:302,2:227,4:239,6:273}   # x do pé que apoia em cada quadro
+def escada(t):   # Diabito desce em passos: levanta a perna, apoia no degrau de baixo, dói
+    u=t/PASSO+FASE; n=int(np.floor(u+1e-6)); k=max(0,u-n); cam=sm(seg(k,.10,.46)); dy=sm(seg(k,.24,.46)); h=(k-.46) if k>=.46 else None; bate=np.exp(-h*7) if h is not None else 0
+    a,b,ar=(0,4,2) if n%2==0 else (4,0,6); q=b if k>=.46 else a if k<.12 else ar; q=q+1 if q in(0,4) and h is not None and int(h*12)%2 and h>.3 else q
+    ox=lambda i:-(PE_E[i-i%2]-256)*ED; kk=sm(seg(k,.12,.46)); f=up(BE); by=CHAO; tr=np.sin(t*60)*6*bate; oy=14*bate*np.cos(h*40) if h else 0
     for j in range(-6,8):
-        x0=int(540-DX/2+(j-cam)*DX); y0=int(by+(j-cam)*DY+oy); a,b=max(0,x0),min(W,x0+DX)
-        if a>=b or y0>=H: continue
-        y=max(0,y0); f[y:,a:b]=(46,46,54)
-        for g0,g1,c in((0,12,(178,180,190)),(12,24,(98,100,110))): f[max(0,y0+g0):max(0,y0+g1),a:b]=c
+        x0=int(540-DX/2+(j-cam)*DX); y0=int(by+(j-cam)*DY+oy); a_,b_=max(0,x0),min(W,x0+DX)
+        if a_>=b_ or y0>=H: continue
+        y=max(0,y0); f[y:,a_:b_]=(46,46,54)
+        for g0,g1,c in((0,12,(178,180,190)),(12,24,(98,100,110))): f[max(0,y0+g0):max(0,y0+g1),a_:b_]=c
         if x0>=0: f[y:,x0:x0+8]=(24,24,30)
-        for l in range(y0+56,H,44): f[max(0,l):l+4,a:b]=(38,38,45)
-    cx,cy=pernas.CW/2-pernas.MX,pernas.CH/2-pernas.MT
-    x,y=540+(cx-475)*ESC-cam*DX+tr,by+(cy-1512)*ESC-cam*DY+oy; cola(f,s,x,y,ESC)
-    if bate>.12: cola(f,BRILHO,540+tr,by-430*ESC*1.0-90+oy,1.05+.1*np.sin(t*30),0,min(1,bate*.9))
-    if h is not None and h<.42: cola(f,texto('AI!',120,(255,255,255),BR),850,850-30*eo(cl(h*3)),back(cl(h*9)),9,1-seg(h,.32,.42))
+        for l in range(y0+56,H,44): f[max(0,l):l+4,a_:b_]=(38,38,45)
+    pe=by+(dy-cam)*DY-70*np.sin(np.pi*seg(k,.12,.46))**.8+oy; x=540+ox(a)*(1-kk)+ox(b)*kk+tr; am=1-.05*bate
+    s=PA[q]; hh=int(512*ED*am); sp=cv2.resize(s,(int(512*ED),hh),interpolation=cv2.INTER_NEAREST); cola(f,sp,x,pe+6-478*ED*am+hh/2,1)
+    if bate>.12: cola(f,BR1,540+tr,pe-150*ED,.8+.08*np.sin(t*30),0,min(1,bate*.8))
+    if h is not None and h<.42: cola(f,texto('AI!',120,(255,255,255),BR),860,790-30*eo(cl(h*3)),back(cl(h*9)),9,1-seg(h,.32,.42))
     return f
 def chip(f,s,x,y,t,a):
     k=back(seg(t,a,a+.2))
@@ -55,7 +49,7 @@ def acido(t):
         c=np.zeros((400,400,4),np.uint8); cv2.circle(c,(200,200),190,(12,12,16,255),-1); cv2.circle(c,(200,200),170,(236,236,240,255),-1); an=360*sm(seg(t,a,C0-.2)); cv2.ellipse(c,(200,200),(150,150),-90,0,an,BR+(255,),-1); q=np.radians(an); cv2.line(c,(200,200),(int(200+132*np.sin(q)),int(200-132*np.cos(q))),(12,12,16,255),18); cola(f,c,540,1040,back(seg(t,a,a+.2)))
     return f
 def agacha(t):
-    f=academia(.75); k=sm(seg(t,D0+.45,D1-.05)); e=3.9; cola(f,AG[int(round(k*6))],540,1500-128*e+10,e/2); return f
+    f=academia(.75); k=sm(seg(t,D0+.45,D1-.05)); cola(f,AG[int(round(k*7))],540,1490-222*1.95,1.95); return f
 def perna(t):
     d=sm(seg(t,D1+.1,CA-.35)); T,_,_,_=C16.perna16(t,d,(180,353,.72),1,t>=ES,.6); P16liso(T)
     if t>=SG: C16.seta(T,52,300,-1,'ferro',seg(t,SG,SG+.25),t)
