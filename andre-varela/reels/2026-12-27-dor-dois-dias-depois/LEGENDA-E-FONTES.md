@@ -30,6 +30,6 @@ Manda pra quem sumiu depois do treino de perna.
 **Limites, para responder comentário:** o mecanismo exato ainda é discutido. O estudo do NGF em humanos é pequeno e mostra associação, não prova. Há pesquisa apontando também a fáscia, a capa do músculo (Wilke e Behringer, 2021, PubMed 34502387). A curva do vídeo é desenho ilustrativo.
 
 ## Como refazer
-`python3 scripts/monta.py`. Precisa de `audio/narracao-v5.mp3` (ElevenLabs, voz Will Brian 6TTixGON25Rq6y6JrW7V, eleven_v4, pt-BR, 6% mais rápida; pausas em `scripts/aperta_pausas.py`).
+`python3 scripts/monta.py`. Precisa de `audio/narracao-v5.mp3` (ElevenLabs, narrador da AV Games OCLTqlGop8p9wJb0KguF, eleven_v4, pt-BR, com marcações de entonação; pausas em `scripts/aperta_pausas.py`).
 Dentro do corpo: `scripts/bits16.py` (motor) e `scripts/corpo16.py` (desenhos). Escada: `scripts/pernas.py`. Agachamento: PixelLab a partir do desenho original. O carro na ladeira é feito em código.
 Fontes de letra: Montserrat e Silkscreen (OFL). Música: PixelLab, instrumental.
