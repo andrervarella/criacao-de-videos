@@ -2,7 +2,7 @@
 from base import *
 import pernas, corpo16 as C16, bits16 as B16
 from functools import lru_cache
-ANI={'acido':[arte(f'acido{i}') for i in range(9)]}; AG=[arte(f'agacha{i:02d}') for i in range(13)]; DOR=rosto('triste','dor',(290,80),150,140,86,78)
+ANI={n:[arte(f'{n}{i}') for i in range(9)] for n in('acido','dorme','grita')}; AG=[arte(f'barra{i:02d}') for i in range(13)]; DOR=rosto('triste','dor',(290,80),150,140,86,78)
 B16.R['mato']=B16.hx('10301c 1c4a28 2c6a34 46903e 72b44c a4d468'); B16.R['nuvem']=B16.hx('6a90a8 9cc0d0 c4dfe4 e4f2f0 ffffff'); B16.R['lata']=B16.hx('0c1838 1c3a7c 2858b0 3c7cd8 6ca8f0 b0d4ff')
 _g=np.zeros((420,520,4),np.uint8); _g[:]=(255,40,30,0); _m=np.zeros((420,520),np.float32); cv2.ellipse(_m,(175,210),(62,120),6,0,360,1,-1); cv2.ellipse(_m,(345,210),(62,120),-6,0,360,1,-1); _g[:,:,3]=(cv2.GaussianBlur(_m,(0,0),30)*190).astype(np.uint8); BRILHO=_g
 # ---------- escada: passo de verdade (um pé desce, apoia, dói; o outro acompanha)
@@ -49,13 +49,13 @@ AR=tw('arrumar'); G0=dep('depois',QN)-.35; NE=tw('nervos'); SN=tw('sensíveis');
 def acido(t):
     T=B16.Tela(); r=B16.hx('0e1a12 142418'); T.c[:]=r[np.clip(np.floor(B16.GY/640*1.5+B16.BAY*.8+.2),0,1).astype(int)]; f=T.up()
     k=back(seg(t,B0,B0+.25)); s=seg(t,VAI,HO+.2); cola(f,ANI['acido'][int(t*9)%9],540+950*s**1.7,1040-abs(np.sin(s*22))*46*(s>0),5.4*k*(1-.35*s),-8*np.sin(s*22)*(s>0))
-    if t<VAI-.05: xis(f,540,1040,t,NA+.05,250)
+    if t<dep('o',NA)-.05: xis(f,540,1040,t,NA+.05,250)
     a=dep('uma',B0)-.05
     if t>=a:
         c=np.zeros((400,400,4),np.uint8); cv2.circle(c,(200,200),190,(12,12,16,255),-1); cv2.circle(c,(200,200),170,(236,236,240,255),-1); an=360*sm(seg(t,a,C0-.2)); cv2.ellipse(c,(200,200),(150,150),-90,0,an,BR+(255,),-1); q=np.radians(an); cv2.line(c,(200,200),(int(200+132*np.sin(q)),int(200-132*np.cos(q))),(12,12,16,255),18); cola(f,c,540,1040,back(seg(t,a,a+.2)))
     return f
 def agacha(t):
-    f=academia(.75); k=sm(seg(t,D0+.45,D1-.05)); e=4.15; cola(f,AG[int(round(k*12))],560,1455-128*e+10,e); return f
+    f=academia(.75); k=sm(seg(t,D0+.45,D1-.05)); e=3.9; cola(f,AG[int(round(k*12))],540,1500-128*e+10,e); return f
 def perna(t):
     d=sm(seg(t,D1+.1,CA-.35)); T,_,_,_=C16.perna16(t,d,(180,353,.72),1,t>=ES,.6); P16liso(T)
     if t>=SG: C16.seta(T,52,300,-1,'ferro',seg(t,SG,SG+.25),t)
@@ -98,14 +98,15 @@ def grafico(t):
     cola(f,texto('DIAS DEPOIS DO TREINO',40,(200,202,212),None,700,4),550,1428); cola(f,texto('DOR',50,BR,None,900,6),200,640)
     D=float(np.interp(t,[H0,CH,K0,L0,L0+2.6],[.15,.45,2.2,2.2,7])) if t<M0 else 7; pts=np.array([[X(d),Y(curva(d))] for d in np.linspace(0,D,200)],int); cv2.polylines(f,[pts],False,BR,16); nx,ny=X(D),Y(curva(D))
     if t>=N0:
-        D=7*sm(seg(t,N0+.1,tw('menos',3) if len([1 for w in PAL if norm(w['text'])=='menos'])>2 else tw('menos'))); pts=np.array([[X(d),Y(curva(d,.42))] for d in np.linspace(0,D,200)],int); cv2.polylines(f,[pts],False,AMAR,16); nx,ny=X(D),Y(curva(D,.42)); cola(f,texto('PRÓXIMA VEZ',50,AMAR,None,900,6),740,960,back(seg(t,N0+.3,N0+.5)))
-    cv2.circle(f,(int(nx),int(ny)),24,(255,255,255),-1); return f
+        D=7*sm(seg(t,N0+.1,tw('menos',3) if len([1 for w in PAL if norm(w['text'])=='menos'])>2 else tw('menos'))); pts=np.array([[X(d),Y(curva(d,.42))] for d in np.linspace(0,D,200)],int); cv2.polylines(f,[pts],False,AMAR,16); nx,ny=X(D),Y(curva(D,.42)); cola(f,texto('PRÓXIMA VEZ',50,AMAR,None,900,6),790,740,back(seg(t,N0+.3,N0+.5)))
+    cv2.circle(f,(int(nx),int(ny)),24,(255,255,255),-1); g=(1290-ny)/560>.5   # o nervo acompanha a dor: dorme quando ela é baixa, grita no pico
+    cola(f,ANI['grita' if g else 'dorme'][int(t*(14 if g else 7))%9],min(930,nx+30),ny-130+(np.sin(t*60)*8 if g else 0),2.2); return f
 def aprende(t):
     k=eo(seg(t,M0+.15,M0+.8)); return C16.interior(t,dict(limpo=.75,dano=1-k,tomb=1-k,forca=1.,grosso=k,brilho=float(t>AP-.1)),(180,290,1.2+.10*seg(t,M0,N0))).up()
 def fecho(t): f=academia(.42); diferente(f,'MAIS DOR','TREINO MELHOR',760,t,O0+.1,ME-.45); return f
 ROT=[(0,escada),(B0,acido),(C0,lambda t:agacha(D0)),(D0,agacha),(D1,perna),(CA,carro),(E0,dentro),(H0,grafico),(K0,lambda t:escada(t-K0)),(L0,grafico),(M0,aprende),(N0,grafico),(O0,fecho),(Z0,lambda t:escada(t-T))]
 EN=dep('entre',CH)-.1
-TEC=[(VAI,C0,'REMOÇÃO DO LACTATO','volta ao repouso em cerca de 1 hora'),(D1,E0,'CONTRAÇÃO EXCÊNTRICA','gera força enquanto alonga'),(PE-.1,AR-.35,'MICROLESÃO MUSCULAR','desorganização dos sarcômeros'),(AR-.35,NE-.1,'RESPOSTA INFLAMATÓRIA','células de defesa e reparo'),(NE-.1,H0,'SENSIBILIZAÇÃO PERIFÉRICA','nervos da dor ficam mais reativos'),
+TEC=[(tw('lactato')-.1,C0,'LACTATO','volta ao repouso em cerca de 1 hora'),(D1,E0,'CONTRAÇÃO EXCÊNTRICA','gera força enquanto alonga'),(PE-.1,AR-.35,'MICROLESÃO MUSCULAR','desorganização dos sarcômeros'),(AR-.35,NE-.1,'RESPOSTA INFLAMATÓRIA','células de defesa e reparo'),(NE-.1,H0,'SENSIBILIZAÇÃO PERIFÉRICA','nervos da dor ficam mais reativos'),
  (H0+.1,EN,'DMIT','dor muscular de início tardio'),(EN,K0,'PICO DA DOR','24 a 72 horas depois'),(M0,O0,'EFEITO DA CARGA REPETIDA','o músculo se adapta e se protege'),(O0+.1,Z0,'HIPERTROFIA','a dor não serve de medida')]
 def quadro(n):
     t=n/FPS; f=[r for r in ROT if r[0]<=t+1e-9][-1][1](t)

@@ -2,7 +2,7 @@
 from base import *
 import pele16 as P16, corpo16 as C16
 from pele16 import Tela
-COPO=arte('copo'); COCA=[arte(f'coca{i:02d}') for i in range(21)]; AG=[arte(f'agacha{i:02d}') for i in range(13)]
+COPO=arte('copo'); COCA=[arte(f'coca{i:02d}') for i in range(21)]; AG=[arte(f'barra{i:02d}') for i in range(13)]
 def frac(img,al): return img
 tT=T
 A1=tw('rosto')-.05; B0=tw('calma')-.06; C0=tw('quem')-.08; Cb=tw('beta-alanina'); D0=tw('você')-.05; D1=tw('cai')-.1; E0=tw('chega')-.05; NV=tw('nervinhos'); EN=tw('encosta'); MA=tw('mandam'); CE=tw('cérebro')-.15; SE=tw('sente'); F0=tw('ou')-.05; CI=tw('circulação'); F1=dep('e',CI)-.05; AC=tw('acordando'); F2=dep('é',AC)-.05; DQ=tw('daqui'); G0=tw('efeito')-.18; TO=tw('tomando')-.08; GU=tw('guardando'); SM=tw('semanas'); AJ=tw('te')-.05; H0=tw('então')-.06; H1=tw('funcionou'); H2=tw('se')-.12; FR=tw('fraco'); I0=tw('falta')-.42; Z0=tw('agora')-.06
@@ -36,7 +36,7 @@ def cerebro(t): return P16.cerebro(t,1,float(t>=SE+.1)).up()
 def nao_sangue(t): f=P16.sangue(t).up(); xis(f,540,1000,t,CI+.35); return f
 def nao_musculo(t): f=P16.reserva(t,0).up(); xis(f,540,990,t,AC+.2); return f
 def treino(t):
-    f=academia(.75); a=t-(G0 if t<TO else AJ); i=int(round((.5-.5*np.cos(a*3.4))*12)); e=4.15; cola(f,AG[i],560,1455-128*e+10,e); return f
+    f=academia(.75); a=t-(G0 if t<TO else AJ); i=int(round((.5-.5*np.cos(a*3.4))*12)); e=3.9; cola(f,AG[i],540,1455-128*e+10,e); return f
 def reserva(t):
     T=P16.reserva(t,.12+.88*sm(seg(t,GU-.2,AJ-.1))); a=tw('semanas')-.45
     return encolhe(T.up(),.86,430)

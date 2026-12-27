@@ -1,4 +1,4 @@
-# O pré-treino que formiga (Reel, v3, 27/12/2026)
+# O pré-treino que formiga (Reel, v4, 27/12/2026)
 
 ## Legenda do post
 Tomou o pré-treino e o rosto começou a formigar? 😅
