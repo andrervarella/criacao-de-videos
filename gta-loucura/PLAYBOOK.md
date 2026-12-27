@@ -6,6 +6,15 @@
 
 ---
 
+## 0. Aprendizados com os números reais (27/12/2026)
+
+> Ler antes de criar. É orientação, não regra: pedido do André continua ganhando. Números em [`metodo/BASE-VENCEDORA.md`](../metodo/BASE-VENCEDORA.md).
+
+- **Funciona mais:** o próprio André na frente da câmera, tentando ou reagindo a algo do jogo, com uma pergunta na tela. Foi o recorde da página.
+- **Funciona menos:** corte de streamer publicado em série. De todos, só um passou de 400 views. Fazer corte só quando for muito forte, em vez de um por dia.
+- **Academia dentro do jogo:** deu alguns dos melhores resultados, mas outros vídeos parecidos ficaram perto de 150 views. O tema sozinho não garante.
+- **Próximo teste:** gameplay do André com reação dele, no lugar de mais um corte.
+
 ## 1. Como o André quer trabalhar
 
 - **Autonomia:** a IA decide e executa (pesquisa, edição, legenda, hashtags, horário). Pergunta só quando precisar de algo dele: dinheiro, login, ou uma escolha de gosto. Quando perguntar, explica o porquê em 1 ou 2 linhas.

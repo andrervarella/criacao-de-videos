@@ -6,6 +6,15 @@
 
 ---
 
+## 0. Aprendizados com os números reais (27/12/2026)
+
+> Ler antes de criar. É orientação, não regra: pedido do André e peça já combinada continuam ganhando. Números em [`metodo/BASE-VENCEDORA.md`](../metodo/BASE-VENCEDORA.md).
+
+- **Funciona mais:** o André com gente de verdade, ensinando, corrigindo ou em situação do dia a dia. Preferir collab com quem aparece no vídeo.
+- **Funciona menos:** carrossel só técnico, principalmente a série "como fulano prescreve o treino". Usar com menos frequência e partir de uma dúvida real de aluno.
+- **Clipe animado de ciência:** o da hipertrofia foi bem; os de gordura e creatina ainda eram recentes na medição. Conferir de novo antes de concluir.
+- **Próximo teste:** "Pedi meu treino ao ChatGPT", com um aluno lendo e o André corrigindo (aluno só com autorização).
+
 ## 1. Posicionamento
 
 - **Quem fala:** profissional de educação física, mais de 15 anos de experiência, consultoria esportiva online e personal presencial, preparação de atletas de fisiculturismo.
