@@ -3,6 +3,7 @@ Pedido do André: combinar o nosso esquema (narração, faixa técnica, ciência
 
 ## Estilo 2
 - Personagem original e exagerado, de perto (uns 70% da tela), careta, roupa colorida. Nunca copiar o corredor do Reel nem personagem conhecido.
+- Regra do André (27/12): todo personagem novo nasce bem caricato, figurão, e sempre diferente dos anteriores (corpo, idade, cabelo, roupa e cenário). Não repetir bigode com faixa na cabeça: lembra o corredor de referência.
 - Pixel art de alta definição, contorno escuro, luz dramática de uma cor só (pôr do sol, neon) e cenário detalhado, mais escuro que o personagem.
 - Pergunta grande na tela desde o começo; mira no ponto do corpo; mergulho; uma fatia de tecido; relógio; volta com o corpo mudado; loop.
 - Nosso diferencial: narrador em português e faixa com o termo técnico.
@@ -23,3 +24,5 @@ Pedido do André: combinar o nosso esquema (narração, faixa técnica, ciência
 
 ## Cãibra: base
 Miller et al., 2022, J Athl Train, PMC8775277 (revisão): vários fatores, não uma causa só; alongar com calma é o tratamento na hora; "beba mais água" para todo mundo não é a melhor prevenção.
+
+Roteiro e checagem: `ROTEIRO-CAIBRA-ABDOMINAL.md`.
