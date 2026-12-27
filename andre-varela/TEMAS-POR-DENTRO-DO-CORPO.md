@@ -21,7 +21,7 @@
 - Comparação do dia a dia ajuda (ex.: frear o carro na ladeira).
 
 ## Ordem de produção
-1. Pré-treino que formiga (feito, v5)
+1. Pré-treino que formiga (feito, v6)
 2. Como o músculo cresce (feito, v2; mascote "pedreiro" pode voltar em outros vídeos)
 3. Cãibra no abdômen
 4. 30 dias de academia por dentro

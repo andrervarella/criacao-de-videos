@@ -7,6 +7,10 @@ def liso(T,cor=('140a12','1c0e18')):   # fundo calmo
 def mol(T,x,y,s=1.,a=0.,luz=0.):       # beta-alanina: três bolinhas
     c,k=np.cos(a),np.sin(a)
     for q in(-1,1,0): T.elip((x+q*6.5*s*c,y+q*6.5*s*k+(0 if q else -2*s)),4.6*s,4.6*s,'beta',0,.05+luz)
+def hist(T,x,y,s=1.,a=0.,luz=0.):      # histidina: anel de cinco (roxa)
+    for q in range(5): b=a+q*1.2566; T.elip((x+7.5*s*np.cos(b),y+7.5*s*np.sin(b)),4.3*s,4.3*s,'ngf',0,.05+luz)
+def carno(T,x,y,s=1.,a=0.,luz=0.):     # carnosina: beta-alanina + histidina ligadas
+    c,k=np.cos(a),np.sin(a); T.cap((x-6*s*c,y-6*s*k),(x+8*s*c,y+8*s*k),2.2*s,None,'actina',.1); mol(T,x-12*s*c,y-12*s*k,s,a,luz); hist(T,x+13*s*c,y+13*s*k,s,a+.6,luz)
 def copo(t,k):
     T=Tela((180,330,1.)); liso(T); cx=180
     T.cap((cx,236),(cx,440),88,76,'plast',-.12); q=np.clip(GY,236,436); d=np.hypot(GX-cx,GY-q); w=76-(q-236)/200*12
@@ -14,10 +18,11 @@ def copo(t,k):
     T.cap((cx-74,206),(cx+74,206),22,None,'ferro',-.2); T.cap((cx-30,176),(cx+34,176),13,None,'ferro',-.1)
     for q in range(9): a=q*1.9; mol(T,cx+52*np.sin(a+t*.8)*(1-.1*(q%3)),300+(q*47)%180+7*np.sin(t*2+q),.6+1.1*eo(k),a+t)
     return T
-def sangue(t,cam=(180,320,1.)):
+def sangue(t,cam=(180,320,1.),alvo=0.):
     T=Tela(cam); liso(T,('180610','20090f')); T.cap((-200,320),(700,320),150,None,'vaso',-.02); T.cap((-200,320),(700,320),124,None,np.array([hx('25040e')[0]]+list(hx('3a0814 44101a 4e1420 581824')),np.uint8),-.1,contorno=False)
     for q in range(12): x=(q*61+t*120)%640-130; y=320+88*np.sin(q*2.4); T.elip((x,y),30,21,'sangue',.3*np.sin(q+t),0,.30)
     for q in range(9): x=(q*83+40+t*150)%640-130; mol(T,x,320+76*np.sin(q*1.7+1.2)+6*np.sin(t*3+q),1.5,q+t)
+    if alvo: mol(T,180,318+5*np.sin(t*2.2),3.4,.25*np.sin(t*1.7)); etiqueta(T,'BETA-ALANINA',180,432,(180,340+5*np.sin(t*2.2)),alvo,(168,248,224))
     return T
 _pc=[(i*38-30+(l%2)*19,214+l*27) for l in range(5) for i in range(13)]
 def pele(t,E,cam):
@@ -45,6 +50,29 @@ def pele(t,E,cam):
         for x,y in PT:
             for s in(-1,0,1): a=-1.57+s*.9; Q=[(x,y-6)]; [Q.append((Q[-1][0]+9*np.cos(a+gg.uniform(-.6,.6)),Q[-1][1]+9*np.sin(a+gg.uniform(-.6,.6)))) for _ in range(3)]; T.poli(Q,(255,232,140),2)
     return T
+def sintese(t,E,cam):
+    """do sangue para dentro da fibra: entra (0-1), junta (0-1), vira (0-1)"""
+    T=Tela(cam); liso(T,('180610','20090f')); g=lambda k:E.get(k,0.)
+    ye=T.p(0,318)[1]; m=GY>ye; h=.30+.35*RUI[:GH,:GW]; rr=hx('2b0a14 3a101c 4a1624 581c2a'); T.c[m]=rr[np.clip(np.floor(h*3+B.BAY),0,3).astype(int)][m]   # interior da fibra
+    for i,y in enumerate((520,560,600,640,680)): fibra(T,y,18.5,t,i)
+    T.cap((-60,212),(420,212),50,None,'vaso',-.02); T.cap((-60,212),(420,212),39,None,np.array([hx('25040e')[0]]+list(hx('3a0814 44101a 4e1420 581824')),np.uint8),-.1,contorno=False)
+    for q in range(8): x=(q*61+t*70)%480-60; y=212+22*np.sin(q*2.4); T.elip((x,y),14,10,'sangue',.3*np.sin(q+t),0,.30)
+    for q in range(6): x=(q*83+40+t*82)%480-60; mol(T,x,212+24*np.sin(q*1.7+1.2),.9,q+t)
+    for x0,x1 in((-60,140),(220,420)): T.cap((x0,312),(x1,312),9,None,'fibra',.16,22,3)         # membrana com a porta aberta
+    for sx in(-1,1): T.cap((180+sx*34,292),(180+sx*34,334),9,None,'mito',.05)
+    e=ss(g('entra')); j=ss(g('junta')); v=g('vira'); hx0=262+3*np.sin(t*2)
+    for q in range(1,4):                                                                          # outras seguem pela porta
+        k=ss(np.clip(g('segue')*1.5-q*.17,0,1)); 
+        if 0<k<1: mol(T,180+(-1)**q*150*max(0,k-.42)**1.2,225+(345-225)*min(1,k/.42)+(480-345)*max(0,(k-.42)/.58),1.0,q+t*2)
+    if v<.02:
+        x=180-(70*np.clip((e-.62)/.38,0,1))+34*j; y=228+(410-228)*e+3*np.sin(t*2.4)*(1-j); mol(T,x,y,1.3+1.3*e,.25*np.sin(t*2)*(1-j))
+        if g('hist')>0: k=back_(g('hist')); hist(T,hx0-46*j,410-3*np.sin(t*2.1)*(1-j),2.4*k,.6+t*.3*(1-j))
+    else:
+        s=2.6+.35*np.sin(np.pi*min(1,v*1.4)); carno(T,180,410+3*np.sin(t*2),s,0,.22*(1-v))
+        if v<1:
+            for q in range(14): a=q*.449; rr=40+80*eo(v); T.elip((180+rr*np.cos(a),410+rr*.8*np.sin(a)),4*(1-v)+.5,4*(1-v)+.5,'actina',0,.4)
+    return T
+back_=lambda k:max(.05,1+2.9*(k-1)**3+1.9*(k-1)**2)
 def curva4(P,n=8):   # curva suave passando pelos pontos
     P=[np.array(p,float) for p in P]; P=[P[0]]+P+[P[-1]]; o=[]
     for i in range(1,len(P)-2):
@@ -64,7 +92,7 @@ def reserva(t,k):
     T=Tela((180,330,1.)); liso(T); n=int(round(k*42)); P=[(180,150),(120,250),(120,420),(180,520)]
     w=lambda q:100*np.sin(np.pi*np.clip(q,.02,.98))**.75+8; ventre(T,[(180+.01*i,170+i*18) for i in range(20)],w,8,'fibra',est=8,tend=(.10,.90))
     for q in range(n):
-        l,c=divmod(q,6); y=428-l*31; x=180+(c-2.5)*27+(l%2)*8; e=min(1,(k*42-q)); mol(T,x,y-(1-e)*60,1.0,q*.9+.15*np.sin(t*2+q),.05)
+        l,c=divmod(q,6); y=428-l*31; x=180+(c-2.5)*27+(l%2)*8; e=min(1,(k*42-q)); carno(T,x,y-(1-e)*60,.62,q*.9+.15*np.sin(t*2+q),.05)
     return T
 if __name__=='__main__':
     c=[copo(1,1),sangue(1),pele(1,{},(180,350,1)),pele(1.4,{'chega':1},(180,300,1.3)),pele(2,{'chega':1,'dor':1},(180,300,1.3)),cerebro(1,1,0),cerebro(1.3,1,1),reserva(1,.7)]

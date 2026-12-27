@@ -20,7 +20,7 @@ poe(sopro(.4),C.A1-.1,1.6); formiga(C.A1+.35,C.B0); [poe(tom(q,q,.3,5),C.B0+i*.0
 bolha(C.C0); [bolha(C.Cb+i*.09,.2) for i in range(5)]; poe(sopro(.5),C.D0,1.8); poe(tom(90,60,.4,4),C.D1+.05,.5)
 poe(sopro(.6),C.E0-.2,1.8); pop(C.NV); [bolha(C.EN-.4+i*.1,.18) for i in range(6)]; zap(C.EN+.45); [poe(tom(420+q*50,900+q*50,.09,4),C.MA+q*.2,.2) for q in range(8)]
 zap(C.SE+.1); formiga(C.SE+.1,C.F0-.1); risco(C.CI+.35); risco(C.AC+.2); poe(tom(700,220,.9,1.2),C.DQ+.05,.16)
-[poe(ruido(.12),C.G0+.5+i*.92,.4) for i in range(2)]; [bolha(C.GU-.2+i*.13,.13) for i in range(18)]; [poe(ruido(.12),C.AJ+.6+i*.92,.4) for i in range(3)]
+[poe(ruido(.12),C.G0+.5+i*.92,.4) for i in range(2)]; poe(sopro(.6),C.SG-.1,1.6); [bolha(C.ET+i*.16,.2) for i in range(4)]; pop(C.HI-.1); [poe(tom(q,q,.35,5),C.VC+i*.07,.24) for i,q in enumerate((523,784,1047))]; [bolha(C.GU-.2+i*.13,.13) for i in range(18)]; [poe(ruido(.12),C.AJ+.6+i*.92,.4) for i in range(3)]
 [pop(x) for x in(tw('formigar',2),C.H1-.1,tw('formigou',2)-.2,C.FR-.15)]; [poe(tom(330,300,.18,4,1),tw(x),.25) for x in('falta','inchaço','placas')]; [poe(tom(880,880,.14,3,1),tw('busca')+i*.2,.2) for i in range(2)]
 fx/=max(1,abs(fx).max())
 voz=le(A+'/'+CFG['narr']); voz=np.pad(voz,(0,max(0,n-len(voz))))[:n]
