@@ -16,7 +16,7 @@ def obra(t):
 def degrau(t): return c('escada',1.55+(t-UM)*1.3,1.5,.55,.72)
 def dispara(t): k=t-DI; return c('obra',5.3+k*1.2,1.25,.72,.42,round(np.sin(k*60)*2)*6,round(np.cos(k*47)*2)*6)
 def dias(t): return escuro(c('escada',4.6+(t-PI)*.45,1.05),.34)
-def feliz(t): return c('feliz',(t-FE)*1.0,dy=234)
+def feliz(t): return c('feliz',(t-FE)*1.0,dy=234,ceu=True)
 def melhor(t): return c('agacha',5.+(t-MD)*.5,1.1,.55,.5)
 def alerta(t): return escuro(c('escada',5.6+(t-AG)*.35,1.1),.32)
 def fim(t): return c('escada',5.5+(t-FM)*.95,1.12,.5,.45)

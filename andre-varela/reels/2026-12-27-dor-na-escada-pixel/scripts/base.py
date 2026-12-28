@@ -61,9 +61,9 @@ def clipe(n,t):   # quadro do clipe no instante t, na proporção do Reel
             L.append(q[:,:,::-1].copy())
         _v[n]=L
     L=_v[n]; return L[max(0,min(len(L)-1,int(t*24+1e-6)))]
-def tela(q,z=1.,cx=.5,cy=.5,dx=0,dy=0):   # enche a tela; z = zoom em volta de (cx,cy)
+def tela(q,z=1.,cx=.5,cy=.5,dx=0,dy=0,ceu=False):   # enche a tela; z = zoom em volta de (cx,cy)
     h,w=q.shape[:2]; e=max(W/w,H/h)*z; X=min(max(cx*w*e-W/2,0),w*e-W)-dx; Y=min(max(cy*h*e-H/2,0),h*e-H)-dy
-    return cv2.warpAffine(q,np.float32([[e,0,-X],[0,e,-Y]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT_101)
+    return cv2.warpAffine(q,np.float32([[e,0,-X],[0,e,-Y]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT_101 if ceu else cv2.BORDER_REPLICATE)
 def escuro(f,k): return cv2.convertScaleAbs(f,alpha=k)
 
 import sys; sys.path.insert(0,AQ+'/../../..'); import pixelar as _p
