@@ -42,3 +42,6 @@ E manda pra quem sempre fala: só mais uma!
 Contra a teoria: um estudo com cãibra provocada por eletricidade no pé (PubMed 20131142) viu o limite subir depois do cansaço. Por isso a narração diz "a explicação mais aceita", e não "está provado".
 Limites: a revisão não fala da barriga; os estudos são de coxa, panturrilha e pé. A comparação com o carro é nossa.
 Faixa técnica: CÃIBRA; NEURÔNIO MOTOR; FUSO MUSCULAR; ÓRGÃO DE GOLGI; ALONGAMENTO ESTÁTICO.
+
+## Pixel (pedido do André, 27/12): mais pixelado
+Todo quadro passa por `pixelar.py`: grade única de 180x320 (cada pixel vira um bloco de 6x6) e paleta fixa de 40 cores por cena, para não piscar. Guia: `personagens-virais/caibra/vovo-v2-pixelado-1080x1920.png`. Animar a 12 quadros por segundo, como sprite. Letra em fonte de pixel, na mesma grade. Legenda da fala continua legível no celular.
