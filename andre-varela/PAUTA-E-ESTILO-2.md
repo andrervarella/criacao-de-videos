@@ -26,3 +26,11 @@ Pedido do André: combinar o nosso esquema (narração, faixa técnica, ciência
 Miller et al., 2022, J Athl Train, PMC8775277 (revisão): vários fatores, não uma causa só; alongar com calma é o tratamento na hora; "beba mais água" para todo mundo não é a melhor prevenção.
 
 Roteiro e checagem: `ROTEIRO-CAIBRA-ABDOMINAL.md`.
+
+## Padrão aprovado (27/12/2026)
+Depois da cãibra pixelada, o André pediu para refazer a dor na escada "no estilo desse último". Este é o padrão da série:
+- Pixel de verdade por `pixelar.py` (180x320, 40 cores por cena), 12 quadros por segundo, letra Jersey 10.
+- Uma comparação do dia a dia segura a explicação inteira (carro sem freio, geladeira na escada) e aparece em cena.
+- Figurão novo por vídeo. Já usados: vovô de topete branco; grandalhão careca de perna fina.
+- O que a IA errar na fisiologia é refeito por código.
+- Moldes: `reels/2026-12-27-caibra-no-abdominal-v2` e `reels/2026-12-27-dor-na-escada-pixel`.
