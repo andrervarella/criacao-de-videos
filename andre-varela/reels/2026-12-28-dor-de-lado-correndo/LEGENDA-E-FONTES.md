@@ -2,7 +2,7 @@
 Público: corrida de rua e Hyrox. Personagem: corredor ruivo com a logo da FTW. Checagem completa em `../../ROTEIRO-DOR-DE-LADO.md`.
 
 ## Legenda do post
-Correndo de boa e, do nada, aquela facada do lado da barriga. Já passou por isso? 😅
+Sabe aquela dor do lado da barriga, que parece uma facada bem no meio da corrida? 😅
 
 Não parece ser cãibra. Mediram o músculo na hora da dor e ele estava quieto.
 
@@ -25,3 +25,5 @@ A de `audio/palavras.json`. Depois da checagem entraram dois trechos: "isso aind
 `python3 scripts/monta.py`. Barriga por dentro, camadas, nervo e irritação por código em `scripts/dentro.py`; corrida, trenó, respiração e prato no MiniMax H3, a partir dos quadros em `../../personagens-virais/dor-de-lado/`.
 Tamanho das camadas são ilustrativos. O traço "quieto" do músculo é ilustração do resultado, não o gráfico do estudo.
 Gasto: 228 créditos do vidIQ (mais 12 do teste do personagem) e cerca de 1.017 do ElevenLabs.
+
+Versão 2 (28/12, pedido do André): abertura regravada para começar pela dor, no lugar de "Quilômetro cinco, você tá voando". Mais 102 créditos do ElevenLabs.

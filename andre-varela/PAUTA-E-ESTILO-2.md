@@ -46,3 +46,6 @@ Depois da cãibra pixelada, o André pediu para refazer a dor na escada "no esti
 Caminho: adrenalina sobe e insulina baixa; enzimas (ATGL e HSL) quebram a gota de gordura em ácidos graxos e glicerol; o ácido graxo viaja no sangue de carona na albumina; entra no músculo e na mitocôndria (CPT1) e vira energia, CO2 e água. Fontes: PMC7767423, PubMed 24577718, PMC2887286.
 Destino: 84% da massa sai como CO2 pela respiração e 16% como água; 10 kg de gordura pedem 29 kg de oxigênio (Meerman e Brown, BMJ 2014, PubMed 25516540; é cálculo).
 Cuidados: soltar gordura da célula não é o mesmo que emagrecer; no fim do dia manda o gasto maior que o consumo. Respirar mais rápido parado não emagrece. A célula murcha, não some.
+
+## Gancho (pedido do André, 28/12/2026)
+A primeira frase já é o problema que a pessoa sente ("Sabe aquela dor do lado da barriga..."), para ela se reconhecer. A primeira imagem mostra a mesma coisa. Situação, lugar ou público (km 5, Hyrox) só depois.

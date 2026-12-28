@@ -1,10 +1,11 @@
 from base import *; from dentro import *
 def D(p,a=0): return dep(p,a)
-OU=D('ou',1); VO=D('voltou',OU); AI=D('aí',VO); FA=D('facada',AI); QE=D('que',FA); MU=D('muita',QE); CB=D('cãibra',MU); MD=D('mediram',CB); NT=D('não',MD); EX=D('a',NT+.5); FO=D('forrada',EX); FI=D('fininha',FO); OR=D('os',FI); EN=D('e',OR); LI=D('líquido',EN); ES=D('escorregar',LI); QU=D('quando',ES); BA=D('balança',QU); SE=D('se',BA); BC=D('barriga',SE); TI=D('é',BC); RA=D('ralando',TI); DT=D('de',RA); IR=D('irrita',DT); AP=D('dá',IR); PV=D('só',AP); EXI=D('existem',PV); CO=D('coluna',EXI); EA=D('essa',CO); TG=D('tem',EA); OM=D('ombro',TG); PQ=D('porque',OM); NH=D('na',PQ+1); PR=D('para',NH); EP=D('encher',PR); BI=D('biquinho',EP); IN=D('inclinar',BI); CT=D('contraída',IN); AN=D('antes',CT); DH=D('duas',AN); BE=D('bebida',DH); PI=D('piorar',BE); AG=D('agora',PI); PA=D('parou',AG); NP=D('não',PA); PE=D('peito',NP); FL=D('falta',PE); PC=D('procura',FL); FM=D('e',PC); BT=D('ainda',FM)
+FA=D('facada'); PG=D('pega',FA); HX=D('hyrox',PG); VO=D('volta',HX); QE=D('que',VO); MU=D('muita',QE); CB=D('cãibra',MU); MD=D('mediram',CB); NT=D('não',MD); EX=D('a',NT+.5); FO=D('forrada',EX); FI=D('fininha',FO); OR=D('os',FI); EN=D('e',OR); LI=D('líquido',EN); ES=D('escorregar',LI); QU=D('quando',ES); BA=D('balança',QU); SE=D('se',BA); BC=D('barriga',SE); TI=D('é',BC); RA=D('ralando',TI); DT=D('de',RA); IR=D('irrita',DT); AP=D('dá',IR); PV=D('só',AP); EXI=D('existem',PV); CO=D('coluna',EXI); EA=D('essa',CO); TG=D('tem',EA); OM=D('ombro',TG); PQ=D('porque',OM); NH=D('na',PQ+1); PR=D('para',NH); EP=D('encher',PR); BI=D('biquinho',EP); IN=D('inclinar',BI); CT=D('contraída',IN); AN=D('antes',CT); DH=D('duas',AN); BE=D('bebida',DH); PI=D('piorar',BE); AG=D('agora',PI); PA=D('parou',AG); NP=D('não',PA); PE=D('peito',NP); FL=D('falta',PE); PC=D('procura',FL); FM=D('e',PC); BT=D('ainda',FM)
 c=lambda n,t,*a,**k:tela(clipe(n,t),*a,**k)
-def orla(t): return c('corre',.1+t*.95,1.,.5,.5,0,210,True)
-def pista(t): return c('treno',.2+(t-OU)*1.1,1.05,.5,.5,0,120,True)
-def dorr(t): return c('corre',3.3+(t-VO)*(1.5 if t<FA+.5 else 1.)+(.33*(FA+.5-VO) if t>=FA+.5 else 0),1.+.05*sm(seg(t,FA,FA+.2)),.5,.5,0,120,True)
+def lado(t): return c('corre',5.35+t*.62,1.62-.1*sm(seg(t,0,.3)),.46,.3,0,270,True)   # abre já na dor: mão na barriga e careta
+def dorr(t): return c('corre',5.3+(t-FA)*.9,1.+.05*sm(seg(t,FA,FA+.2)),.5,.5,0,210,True)
+def pista(t): return c('treno',.2+(t-HX)*1.1,1.05,.5,.5,0,120,True)
+def volta(t): return c('corre',5.6+(t-VO)*1.,1.05,.5,.5,0,120,True)
 def quedor(t): return c('corre',6.6+(t-QE)*1.1,1.6+.1*sm(seg(t,QE,MU)),.5,.3,0,230,True)
 def caibra(t): return escuro(torso(t),.42)
 def forra(t):
@@ -35,10 +36,10 @@ def bebida(t): return c('prato',4.3+(t-BE)*.75,1.55,.72,.45,0,200,True)
 def alerta(t): return escuro(c('respira',.5+(t-AG)*.4,1.1),.3)
 def dupla(t): return c('prato',2.2+(t-FM)*1.2,1.1,.5,.55)
 def fim(t): return c('corre',.1+(t-BT)*.95,1.,.5,.5,0,210,True)
-ROT=[(0,orla),(OU,pista),(VO,dorr),(QE,quedor),(MU,caibra),(EX,forra),(FI-.55,pele),(OR,duas),(QU,balanca),(SE-.07,cheia),(TI,camisa),(DT,irrita),(AP,dedo),(PV,prova),(TG,ombro),(NH,parar),(EP,sopra),(IN,inclina),(AN,prato),(BE-.15,bebida),(AG,alerta),(FM,dupla),(BT,fim)]
-PALETA=dict(orla='o',dorr='o',quedor='o',camisa='o',dedo='o',fim='o',parar='o',sopra='o',inclina='o',pista='p',prato='c',bebida='c',dupla='c',forra='t',balanca='t',cheia='t',ombro='t',pele='m',duas='m',irrita='m',caibra='d',prova='d',alerta='d')
+ROT=[(0,lado),(FA-.35,dorr),(HX-.2,pista),(VO,volta),(QE,quedor),(MU,caibra),(EX,forra),(FI-.55,pele),(OR,duas),(QU,balanca),(SE-.07,cheia),(TI,camisa),(DT,irrita),(AP,dedo),(PV,prova),(TG,ombro),(NH,parar),(EP,sopra),(IN,inclina),(AN,prato),(BE-.15,bebida),(AG,alerta),(FM,dupla),(BT,fim)]
+PALETA=dict(lado='o',volta='o',dorr='o',quedor='o',camisa='o',dedo='o',fim='o',parar='o',sopra='o',inclina='o',pista='p',prato='c',bebida='c',dupla='c',forra='t',balanca='t',cheia='t',ombro='t',pele='m',duas='m',irrita='m',caibra='d',prova='d',alerta='d')
 AM={'o':lambda:[c('corre',0),c('corre',7),c('respira',2),INC],'p':lambda:[c('treno',1),c('treno',4)],'c':lambda:[c('prato',1),c('prato',5)],'t':lambda:[torso(0),ombro(PQ+1),cheia(TI-.1),AMO[:,:270].repeat(2,1)],'m':lambda:[camadas(0),irrita(IR+.3),AMO[:,:270].repeat(2,1)],'d':lambda:[caibra(0),alerta(AG+1)]}
-TEC=[(FA+.4,MU,'DOR ABDOMINAL','TRANSITÓRIA DO EXERCÍCIO'),(MD,EX,'ELETROMIOGRAFIA','mede o sinal do músculo'),(FI+.1,OR,'PERITÔNIO PARIETAL','a pele que forra a barriga'),(OR+.6,EN,'PERITÔNIO VISCERAL','a capa dos órgãos'),(LI,QU,'LÍQUIDO PERITONEAL','deixa tudo escorregar'),(PQ,NH,'NERVO FRÊNICO','do pescoço ao diafragma')]
+TEC=[(VO+.2,MU,'DOR ABDOMINAL','TRANSITÓRIA DO EXERCÍCIO'),(MD,EX,'ELETROMIOGRAFIA','mede o sinal do músculo'),(FI+.1,OR,'PERITÔNIO PARIETAL','a pele que forra a barriga'),(OR+.6,EN,'PERITÔNIO VISCERAL','a capa dos órgãos'),(LI,QU,'LÍQUIDO PERITONEAL','deixa tudo escorregar'),(PQ,NH,'NERVO FRÊNICO','do pescoço ao diafragma')]
 def chip(f,s,x,y,cor,t,t0,k=9):
     if t>=t0: cola(f,texto(s,k,(255,255,255) if cor!=AMAR else (20,12,30),cor),x,y+(-12 if t-t0<.06 else 0))
 VM=(196,30,44); RX=(120,60,200); ESC=(20,12,30)
@@ -47,8 +48,8 @@ def quadro(n):
     if nome=='cheia' and t<BC: p='c'
     if j and t-ROT[j][0]<.08: f=cv2.addWeighted(f,1,np.full_like(f,255),.25,0)
     f=pixel(f,p,AM[p]).copy(); t=n0/FPS
-    if nome=='orla': chip(f,'KM 5',540,1500,RX,t,0,11)
-    if nome=='pista': chip(f,'NO HYROX',540,1560,VM,t,OU,10)
+    if nome=='pista': chip(f,'NO HYROX',540,1560,VM,t,HX-.2,10)
+    if nome=='dorr' and t>=PG: chip(f,'NA RUA',540,1560,RX,t,PG,10)
     if nome=='dorr' and t>=FA: [cola(f,texto('AI!',12,AMAR if int(t*14)%2 else (255,255,255)),820,760)] if t<FA+.6 else 0
     if nome=='caibra':
         chip(f,'CÃIBRA?',540,700,RX,t,CB-.3,12)
@@ -85,6 +86,6 @@ def quadro(n):
     if nome=='dupla': chip(f,'MARCA A DUPLA',540,1500,RX,t,FM+.2,9)
     if nome=='fim': chip(f,'QUER BATER TEMPO',540,1540,VM,t,BT+.2,8)
     tecnico(f,t,TEC)
-    if t<AI: cola(f,texto('POR QUE DÓI',9),540,230); cola(f,texto('DO LADO CORRENDO?',8,AMAR),540,362)
+    if t<PG: cola(f,texto('POR QUE DÓI',9),540,230); cola(f,texto('DO LADO CORRENDO?',8,AMAR),540,362)
     else: legenda(f,t,1290 if nome=='ombro' else 330)
     return f

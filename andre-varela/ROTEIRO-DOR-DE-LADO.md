@@ -1,7 +1,9 @@
 # Dor de lado correndo (28/12/2026)
 Escolhido pelo André. Vídeo pronto em `reels/2026-12-28-dor-de-lado-correndo`. Personagem (pedido do André, 28/12): corredor caricato de camiseta branca com a logo da FTW, em `personagens-virais/dor-de-lado/`. Barba ruiva ao vento, boné virado, protetor no nariz, cinto de gel, short azul, meião rosa. A logo entra por código em toda imagem de partida (`scripts/logo-ftw-camiseta.py`); conferir se ela não deforma no movimento. Padrão: `PAUTA-E-ESTILO-2.md`.
 
-## Narração (cerca de 70 segundos)
+**Abertura que vale (versão 2):** Sabe aquela dor do lado da barriga, que parece uma facada, bem no meio da corrida? Pega na rua e pega no Hyrox, quando você larga o trenó e volta a correr. Que dor é essa?
+
+## Narração, primeira versão (a final está em `audio/palavras.json` do vídeo)
 Você tá correndo de boa. Aí vem aquela facada do lado da barriga, bem embaixo da costela.
 
 Que dor é essa?

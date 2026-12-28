@@ -13,7 +13,7 @@ def corrida(a,b,g=.4,v=2.9): [pisa(t,g) for t in np.arange(a,b,1/v)]
 def arrasta(d): t=tt(d); return np.convolve(rg.standard_normal(len(t)),np.ones(30)/30,'same')*(1+.6*np.sin(2*np.pi*3*t))*np.sin(np.pi*t/d)**.5*2.2
 for a in [r[0] for r in ROT[1:]]: poe(sopro(.35),a-.15,1.1)
 blip=lambda t,f,g=.12: poe(tom(f,f*1.05,.07,4),t,g)
-corrida(.05,OU,.42); poe(arrasta(VO-OU),OU,.55); corrida(OU+.1,VO,.3,2.2); corrida(VO,FA+.4,.42); [pisa(FA+.6+i*.5,.3) for i in range(5)]; corrida(BT,T-.1,.42); corrida(TI,DT,.22)
+poe(tom(1500,180,.22,4),.02,.3); poe(ruido(.16,6,2),.02,.7); [pisa(.25+i*.5,.3) for i in range(int(FA/.5))]; corrida(FA+.3,HX-.2,.36,2.2); poe(arrasta(VO-HX+.2),HX-.2,.55); corrida(HX,VO,.3,2.2); corrida(VO,QE,.36,2.2); corrida(BT,T-.1,.42); corrida(TI,DT,.22)
 poe(tom(1500,180,.22,4),FA,.34); poe(ruido(.16,6,2),FA,.9); poe(tom(330,180,.4,3),FA+.05,.16); poe(tom(300,520,.3,3),QE,.12)
 [blip(CB-.3+i*.08,500+i*90) for i in range(3)]; [blip(MD+i*.3,980,.07) for i in range(6)]; poe(tom(260,120,.3,4),NT,.2)
 [blip(FO+i*.07,420+i*55,.09) for i in range(10)]; [blip(D('cheia',FI)+i*.13,900+(i%3)*150,.08) for i in range(5)]; [poe(tom(500+i*120,380+i*120,.2,3,0),ES+i*.28,.16) for i in range(3)]
