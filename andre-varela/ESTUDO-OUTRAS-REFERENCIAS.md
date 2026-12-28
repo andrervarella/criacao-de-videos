@@ -32,3 +32,9 @@ Todos precisam de pesquisa própria antes do roteiro.
 
 ## Cãibra no abdômen: roteiro visual atualizado
 Personagem no abdominal, trava e põe a mão na barriga; raio-X acende o músculo; mergulho; nervo dispara e a fibra não solta; **rebobina**; ele alonga, o nervo acalma, a fibra solta; volta aliviado. Avisar que a causa ainda é discutida.
+
+## Enviado pelo André: DhQRvRzAjFu (anúncio "8BITVERSO", 30 s)
+Vende vídeos 8-bit prontos (roteiro, arte, som e capa) a partir de R$ 14,70. Diz que o formato faz de 2 a 5 milhões de views e está só começando no Brasil: é promessa de venda, sem prova no vídeo.
+- **Não usar o pacote:** o mesmo vídeo vai para vários perfis, sem checagem científica e sem a cara do André.
+- **O que aproveitar:** capa própria para cada Reel (agora faz parte da entrega); temas em que algo de fora mexe com o corpo (os exemplos deles são mordida, unha de gato, bicho-de-pé); marcar o tempo na tela ("NA HORA", "2 DIAS DEPOIS"), que já fizemos na dor na escada.
+- Capa: `scripts/capa-estilo-pixel.py`, com título dentro da área que aparece na grade do perfil.

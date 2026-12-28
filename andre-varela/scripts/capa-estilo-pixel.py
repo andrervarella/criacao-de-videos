@@ -1,0 +1,7 @@
+import sys; sys.path.insert(0,sys.argv[1]+'/scripts'); from cena import *
+k=sys.argv[2]
+if k=='caibra': f=pixel(c1(4.95,1.12,.45,.55,dy=150),'v',AM['v']).copy(); L=[('POR QUE A',10,(255,255,255)),('BARRIGA TRAVA?',10,AMAR)]; s='CÃIBRA NO ABDOMINAL'
+else: f=pixel(c('escada',4.4,1.08,.5,.45,dy=170,ceu=True),'e',AM['e']).copy(); L=[('POR QUE SÓ DÓI',10,(255,255,255)),('2 DIAS DEPOIS?',10,AMAR)]; s='DOR NA ESCADA'
+for i,(t,z,cor) in enumerate(L): cola(f,texto(t,z,cor),540,350+i*150)
+cola(f,texto(s,7,(255,255,255),(196,30,44)),540,1560)
+cv2.imwrite(sys.argv[1]+'/arte/capa-1080x1920.png',f[:,:,::-1]); cv2.imwrite(f'/tmp/capa-{k}.png',f[:,:,::-1])
