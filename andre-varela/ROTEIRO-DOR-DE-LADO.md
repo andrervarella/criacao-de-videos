@@ -1,5 +1,5 @@
 # Dor de lado correndo (28/12/2026)
-Escolhido pelo André. Roteiro esperando o OK dele. Personagem: Diabito pixelado oficial. Padrão: `PAUTA-E-ESTILO-2.md`.
+Escolhido pelo André. Roteiro esperando o OK dele. Personagem (pedido do André, 28/12): corredor caricato de camiseta branca com a logo da FTW, em `personagens-virais/dor-de-lado/`. Barba ruiva ao vento, boné virado, protetor no nariz, cinto de gel, short azul, meião rosa. A logo entra por código em toda imagem de partida (`scripts/logo-ftw-camiseta.py`); conferir se ela não deforma no movimento. Padrão: `PAUTA-E-ESTILO-2.md`.
 
 ## Narração (cerca de 70 segundos)
 Você tá correndo de boa. Aí vem aquela facada do lado da barriga, bem embaixo da costela.
@@ -25,14 +25,14 @@ Agora, se você parou e a dor não passa, ou se vem dor no peito ou falta de ar 
 E manda pra quem almoça e já quer sair correndo!
 
 ## Cenas
-1. Diabito correndo no calçadão, orgulhoso; a facada pega, ele agarra o lado da barriga e faz careta.
+1. Corredor passando no calçadão, orgulhoso; a facada pega, ele agarra o lado da barriga e faz careta.
 2. Mergulho na barriga em corte: as duas camadas, o líquido no meio e os nervos.
 3. Órgãos balançando no ritmo da passada; prato cheio faz o estômago crescer e encostar mais.
 4. Camiseta ralando na pele, e a mesma imagem nas camadas; o nervo acende.
 5. Linha do nervo subindo até a ponta do ombro.
-6. Diabito parado, respirando, com a mão no lugar.
+6. Corredor parado, respirando, com a mão no lugar.
 7. Relógio de 2 horas ao lado do prato; garrafa de bebida doce.
-8. Diabito correndo feliz e fim em loop com a primeira cena.
+8. Corredor correndo feliz e fim em loop com a primeira cena.
 Faixa técnica: DOR ABDOMINAL TRANSITÓRIA DO EXERCÍCIO; PERITÔNIO PARIETAL; PERITÔNIO VISCERAL; NERVO FRÊNICO; A MAIS ACEITA HOJE, mas ainda não provada.
 
 ## Checagem
