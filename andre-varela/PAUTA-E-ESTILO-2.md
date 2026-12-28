@@ -41,3 +41,8 @@ Depois da cãibra pixelada, o André pediu para refazer a dor na escada "no esti
 - Exagero em rosto, cabelo, roupa e careta. Corpo proporcional: nada de tronco enorme com perna fina.
 - Diabito nos vídeos da série: usar `personagem-diabito/pixel-oficial/` como referência. Primeiro vídeo: `reels/2026-12-28-dor-na-escada-diabito`, esperando a aprovação do André.
 - Página dos vídeos: um vídeo carregado por vez, versão leve 720x1280 para assistir e a original só no botão de baixar. Com cinco pesados juntos, a cãibra não abriu no celular do André (28/12).
+
+## Como a gordura é queimada: base conferida (28/12/2026)
+Caminho: adrenalina sobe e insulina baixa; enzimas (ATGL e HSL) quebram a gota de gordura em ácidos graxos e glicerol; o ácido graxo viaja no sangue de carona na albumina; entra no músculo e na mitocôndria (CPT1) e vira energia, CO2 e água. Fontes: PMC7767423, PubMed 24577718, PMC2887286.
+Destino: 84% da massa sai como CO2 pela respiração e 16% como água; 10 kg de gordura pedem 29 kg de oxigênio (Meerman e Brown, BMJ 2014, PubMed 25516540; é cálculo).
+Cuidados: soltar gordura da célula não é o mesmo que emagrecer; no fim do dia manda o gasto maior que o consumo. Respirar mais rápido parado não emagrece. A célula murcha, não some.
