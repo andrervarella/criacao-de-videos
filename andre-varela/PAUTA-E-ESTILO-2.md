@@ -31,6 +31,9 @@ Roteiro e checagem: `ROTEIRO-CAIBRA-ABDOMINAL.md`.
 Depois da cãibra pixelada, o André pediu para refazer a dor na escada "no estilo desse último". Este é o padrão da série:
 - Pixel de verdade por `pixelar.py` (180x320, 40 cores por cena), 12 quadros por segundo, letra Jersey 10.
 - Uma comparação do dia a dia segura a explicação inteira (carro sem freio, geladeira na escada) e aparece em cena.
-- Figurão novo por vídeo. Já usados: vovô de topete branco; grandalhão careca de perna fina.
+- Figurão novo por vídeo. Já usados: vovô de topete branco; grandalhão careca de perna fina; diva da academia de coque loiro.
 - O que a IA errar na fisiologia é refeito por código.
-- Moldes: `reels/2026-12-27-caibra-no-abdominal-v2` e `reels/2026-12-27-dor-na-escada-pixel`.
+- Moldes: `reels/2026-12-27-caibra-no-abdominal-v2` e `reels/2026-12-27-dor-na-escada-pixel-v2`.
+- Dentro do corpo, só coisa do corpo. Células, enzimas e fibras podem ser personagenzinhos com função de limpar, reparar e construir. Nada de cimento, tijolo ou ferramenta no meio do músculo.
+- Exagero em rosto, cabelo, roupa e careta. Corpo proporcional: nada de tronco enorme com perna fina.
+- Diabito nos vídeos da série: usar `personagem-diabito/pixel-oficial/` como referência. Em teste.
