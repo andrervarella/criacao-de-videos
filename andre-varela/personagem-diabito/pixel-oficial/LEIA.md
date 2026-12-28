@@ -4,3 +4,5 @@ Usar estas vistas em vídeo e imagem no estilo pixelado. Não redesenhar.
 - Corpo: tronco e braços grandes, pernas curtas e grossas com panturrilha redonda.
 - `perfil-esquerda-rabo-solto`: o rabo está separado do corpo. Preferir `perfil-esquerda`.
 - `prancha`: frente, três quartos e costas juntas, para mandar de referência.
+- Erros que a geração costuma cometer com ele: rabo a mais e presas a mais. Conferir sempre e corrigir antes de animar.
+- Cenas prontas em `../cenas/`; poses do agachamento em `../../reels/2026-12-28-dor-na-escada-diabito/arte/`.

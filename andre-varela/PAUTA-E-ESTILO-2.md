@@ -36,4 +36,4 @@ Depois da cãibra pixelada, o André pediu para refazer a dor na escada "no esti
 - Moldes: `reels/2026-12-27-caibra-no-abdominal-v2` e `reels/2026-12-27-dor-na-escada-pixel-v2`.
 - Dentro do corpo, só coisa do corpo. Células, enzimas e fibras podem ser personagenzinhos com função de limpar, reparar e construir. Nada de cimento, tijolo ou ferramenta no meio do músculo.
 - Exagero em rosto, cabelo, roupa e careta. Corpo proporcional: nada de tronco enorme com perna fina.
-- Diabito nos vídeos da série: usar `personagem-diabito/pixel-oficial/` como referência. Em teste.
+- Diabito nos vídeos da série: usar `personagem-diabito/pixel-oficial/` como referência. Primeiro vídeo: `reels/2026-12-28-dor-na-escada-diabito`, esperando a aprovação do André.
