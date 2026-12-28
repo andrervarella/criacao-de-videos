@@ -46,5 +46,5 @@ Base principal: Morton e Callister, 2015, Sports Medicine, PMC4281377 (revisão)
 | Ponta do ombro | 14% a 23% dos atletas em dois levantamentos | Boa |
 | Parar é o que mais funciona | Cerca de 600 pessoas; respirar fundo 40%, apertar 31%, evidência fraca | Boa para parar, fraca para o resto |
 | Duas horas depois de comer, bebida doce piora | Revisão: pelo menos 2 h, talvez 3 a 4 h para quem tem sempre; bebida muito concentrada provocou mais | Boa |
-| Sinais de alerta | A revisão não traz lista; é orientação geral de segurança, conferir em fonte médica antes de gravar | A conferir |
+| Sinais de alerta | Dor no peito e falta de ar fora do normal no exercício pedem parar e procurar atendimento: Cleveland Clinic (chest pain after exercise) e UF Health. "Dor que não passa ao parar" vem da própria revisão, que pede avaliação para dor persistente | Alta |
 A comparação com a camiseta é nossa.
