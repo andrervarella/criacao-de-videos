@@ -1,5 +1,7 @@
 # Cãibra no abdominal, versão 2 (27/12/2026)
-Pedido do André depois de ver a v1: mais no estilo dos Reels enviados, explicação mais contextualizada, linguagem simples e popular, base científica de alta confiança. Status: imagem de estilo e roteiro prontos; cenas aguardando o ok.
+Vídeo pronto em `reels/2026-12-27-caibra-no-abdominal-v2/`, aguardando o André assistir.
+
+Pedido do André depois de ver a v1: mais no estilo dos Reels enviados, explicação mais contextualizada, linguagem simples e popular, base científica de alta confiança. 
 
 ## O que muda no visual
 - v1 era escura, com ruga e textura demais. A referência usa cor chapada em poucos tons, contorno limpo, pixel aparente, luz de fim de tarde, figura com volume.
