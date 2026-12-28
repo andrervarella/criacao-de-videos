@@ -22,7 +22,8 @@ Pedido do André: combinar o nosso esquema (narração, faixa técnica, ciência
 | Dor de lado correndo | Melhor explicação: irritação da membrana que forra a barriga | Morton e Callister, 2015, PMC4281377 (revisão) | Ainda não provado: dizer "é a mais aceita" |
 | Parou de treinar: o músculo some? | 10 semanas parado; em 5 semanas de volta, recuperou o nível de antes | Halonen et al., 2024, PubMed 39364857 | Um estudo, com iniciantes |
 
-Dor de lado: roteiro em `ROTEIRO-DOR-DE-LADO.md`, escolhido pelo André em 28/12.
+Dor de lado: feito em `reels/2026-12-28-dor-de-lado-correndo`, esperando a aprovação do André.
+Próxima pauta pedida pelo André (28/12): **como a gordura é queimada**, no nosso estilo, com cenas de célula e fisiologia inspiradas num vídeo que ele citou (link ainda não chegou). Conferir a ciência antes de escrever.
 
 ## Cãibra: base
 Miller et al., 2022, J Athl Train, PMC8775277 (revisão): vários fatores, não uma causa só; alongar com calma é o tratamento na hora; "beba mais água" para todo mundo não é a melhor prevenção.

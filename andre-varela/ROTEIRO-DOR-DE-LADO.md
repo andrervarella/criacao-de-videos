@@ -1,5 +1,5 @@
 # Dor de lado correndo (28/12/2026)
-Escolhido pelo André. Roteiro esperando o OK dele. Personagem (pedido do André, 28/12): corredor caricato de camiseta branca com a logo da FTW, em `personagens-virais/dor-de-lado/`. Barba ruiva ao vento, boné virado, protetor no nariz, cinto de gel, short azul, meião rosa. A logo entra por código em toda imagem de partida (`scripts/logo-ftw-camiseta.py`); conferir se ela não deforma no movimento. Padrão: `PAUTA-E-ESTILO-2.md`.
+Escolhido pelo André. Vídeo pronto em `reels/2026-12-28-dor-de-lado-correndo`. Personagem (pedido do André, 28/12): corredor caricato de camiseta branca com a logo da FTW, em `personagens-virais/dor-de-lado/`. Barba ruiva ao vento, boné virado, protetor no nariz, cinto de gel, short azul, meião rosa. A logo entra por código em toda imagem de partida (`scripts/logo-ftw-camiseta.py`); conferir se ela não deforma no movimento. Padrão: `PAUTA-E-ESTILO-2.md`.
 
 ## Narração (cerca de 70 segundos)
 Você tá correndo de boa. Aí vem aquela facada do lado da barriga, bem embaixo da costela.
