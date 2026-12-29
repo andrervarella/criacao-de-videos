@@ -1,55 +1,39 @@
 # Vista escureceu: ao levantar e ao puxar peso (28/12/2026)
-Escolhido pelo André. Roteiro esperando o OK dele. Junta os dois temas da pauta num vídeo só. Padrão: `PAUTA-E-ESTILO-2.md` (gancho começa pelo problema).
+Escolhido pelo André. Vídeo pronto em `reels/2026-12-28-vista-escureceu`. Personagem: nerd do terra (sem logo, a pedido dele). Descartados: dorminhoco, roqueiro oitentista e tia da hidro (as artes dos dois últimos ficam em `personagens-virais/vista-escureceu/` para outro vídeo).
 
-## Narração (cerca de 75 segundos)
-Levantou rápido da cama e a vista escureceu? Ou largou o peso e viu tudo preto?
-
+## Narração final
+Largou o peso e viu tudo preto? Ou levantou rápido da cama e a vista escureceu?
 Na maioria das vezes, passa em menos de meio minuto. Mas o que acontece ali?
-
 É a pressão. É tipo chuveiro quando alguém dá descarga: a água perde força na hora.
-
-Você levanta, os músculos da perna trabalham e os vasos dali se abrem. Sobra menos força pra empurrar o sangue até a cabeça. O pior momento vem ali pelos dez segundos.
-
-E a vista é uma das primeiras a sentir: perde a cor, fecha dos lados e apaga.
-
+Quando você levanta, os músculos da perna trabalham e os vasos dali se abrem. Sobra menos força pra empurrar o sangue até a cabeça. O pior momento vem ali pelos dez segundos.
+E por que a vista apaga primeiro? Porque o olho é cheio por dentro, igual uma bola. O sangue precisa vencer essa pressão pra entrar. Se ele chega fraco, a imagem perde a cor, fecha dos lados e apaga.
 Aí o corpo percebe. O coração acelera, os vasos apertam e a pressão volta.
-
 E no peso? Você prende o ar, faz força, e a pressão vai lá em cima. Quando solta tudo, ela despenca. Em pé, cai mais ainda.
-
 Na hora, larga o peso com segurança e senta ou deita. O maior perigo é cair.
+Antes de levantar, mexe as pernas por uns trinta segundos. Levantou? Contrai coxa e bumbum. No treino, solta o ar enquanto sobe o peso, e nada de ficar bufando rápido antes da série.
+Agora, se você desmaiou, ainda mais no meio do esforço, ou se veio dor no peito, falta de ar ou coração disparado, procura atendimento. Se apagou um olho só, também.
+E manda pra quem larga o peso e sai procurando a parede!
 
-Antes de levantar, mexe as pernas por uns trinta segundos. Levantou? Contrai coxa e bumbum, e espera um pouco pra andar. No treino, não fica prendendo o ar à toa.
+## Checagem profunda
+Lidas: as revisões PMC8103784 e PMC8160070 e o estudo PMC3966248 (por leitura assistida, não palavra por palavra). As demais, pelo resumo ou trecho disponível.
 
-Agora, se você desmaiou, se foi no meio do esforço, se veio dor no peito, falta de ar ou coração disparado, ou se apagou um olho só, procura atendimento.
+| Fala | O que mostra | Fonte | Confiança |
+|---|---|---|---|
+| Passa em menos de meio minuto | Pontos pretos ou tontura aos 7 a 10 s; somem em 20 a 30 s; quase todo jovem já sentiu | PMC8103784 (2021); van Wijnen 2016, PMC5104795 | Alta |
+| Os músculos trabalham e os vasos da perna abrem | Resistência dos vasos cai uns 36% aos 7 s; ao sair do agachamento, a abertura dos vasos da perna explicou a queda (17 jovens) | PMC8103784; 10.1152/ajpheart.00571.2011 | Alta |
+| Pior aos dez segundos | Ponto mais baixo entre 8 e 11 s | PMC8103784 | Alta |
+| O olho apaga antes por ter pressão por dentro | A pressão do olho é maior que a do crânio, então o sangue falta ali primeiro. Quase tudo vem de aviação (força G). Um estudo de 2016 (PMC5306326) discute outros fatores | PMC5306326; JMVH v. 6 n. 3; PubMed 19587129 (ordem dos sintomas) | Boa para a ordem; boa a média para o motivo |
+| Coração acelera e vasos apertam | Reflexo começa em 2 a 3 s, máximo perto de 10 s, volta em uns 20 s | PMC8103784 | Alta |
+| No peso sobe muito e despenca ao soltar | Pico de 480/350 em uma pessoa no leg press; no teste em pé prendendo o ar, queda depois de soltar: 2 de 10 desmaiaram e 3 quase | MacDougall 1985, PubMed 3980383; PMC8160070; PMC3966248 | Boa |
+| Em pé cai mais | Deitado ou sentado a queda é menor | PMC8160070 | Boa |
+| Senta ou deita | Primeira medida nos primeiros socorros | AHA e Cruz Vermelha 2019, PubMed 31722559 | Alta |
+| Mexer as pernas 30 s | Queda menor e menos sintoma; 24 mulheres jovens com o problema, levantando da cadeira | Sheikh 2022, Heart Rhythm | Média |
+| Contrair coxa e bumbum | Pressão mínima 13 a 19 mmHg mais alta ao sair do agachamento | Krediet 2007, Clinical Science | Boa |
+| Soltar o ar subindo | Pico médio de 311/284 prendendo e 198/175 soltando (10 atletas, leg press). Prova que sobe menos, não que evita o apagão | Narloch e Brandstater 1995, PubMed 7741618 | Média, dica de prudência |
+| Não bufar rápido antes | Baixa o gás carbônico, fecha os vasos do cérebro e pode aumentar o risco | Compton 1973, Lancet; Romero e Cooke 2007; PMC8160070 | Média |
+| Alertas | Desmaio no esforço, dor no peito, falta de ar e palpitação antes são alto risco | Diretriz ESC 2018, PMC7400488 | Alta |
+| Um olho só | Pede avaliação completa | RACGP 2021 | Alta |
 
-E manda pra quem levanta da cama no susto!
-
-## Personagem
-O dorminhoco foi recusado pelo André (28/12). Três artes para ele escolher em `personagens-virais/vista-escureceu/`: roqueiro oitentista, tia da hidro e nerd do terra. As cenas abaixo serão ajustadas ao escolhido.
-
-## Cenas
-1. Pula da cama com o despertador; a tela fecha nas bordas e perde a cor.
-2. Larga a barra do terra e a tela apaga de novo.
-3. Chuveiro perdendo força quando alguém dá descarga.
-4. Corpo por dentro: vasos da perna abrindo, coluna de sangue baixando na cabeça; relógio até 10 s.
-5. Fundo do olho: a imagem perde cor, vira túnel e escurece.
-6. Sensor no pescoço avisa, coração acelera, vasos apertam, a coluna sobe.
-7. Barra pesada: medidor de pressão dispara e despenca quando ele solta o ar.
-8. Senta no banco. Mexe as pernas na beira da cama. Levanta contraindo coxa e bumbum.
-9. Alertas. Volta para a cama, em loop.
-Faixa técnica: HIPOTENSÃO ORTOSTÁTICA INICIAL; VASODILATAÇÃO; RETINA; BARORREFLEXO; MANOBRA DE VALSALVA.
-
-## Checagem
-| Fala | Base | Confiança |
-|---|---|---|
-| Vista escura ao levantar passa em menos de meio minuto | Pontos pretos ou tontura por volta de 7 a 10 s, somem em 20 a 30 s; quase todo mundo já sentiu. PMC8103784 (revisão, 2021) | Alta |
-| Vasos da perna abrem e a pressão cai; pior aos 10 s | Resistência dos vasos cai uns 36% aos 7 s; ponto mais baixo entre 8 e 11 s. PMC8103784 | Alta |
-| A visão apaga antes da consciência | Campo fecha, perde a cor e escurece antes do desmaio. PubMed 19587129 (revisão) | Alta |
-| Coração acelera e vasos apertam | Barorreflexo começa em 2 a 3 s, máximo por volta de 10 s; volta em uns 20 s. PMC8103784 | Alta |
-| No peso, sobe muito e despenca ao soltar; em pé, pior | PMC8160070 (revisão, 2021); em geral jovens saudáveis, maioria homens | Boa |
-| Mexer as pernas 30 s antes; contrair depois | Queda de pressão e sintomas menores, 24 mulheres jovens. Sheikh, 2022, Heart Rhythm. O teste foi levantando da cadeira | Média, estudo pequeno |
-| Esperar para andar | Uns 5 passos logo ao levantar podem aumentar a queda. PMC8103784 | Média |
-| Não prender o ar à toa | A revisão desaconselha a manobra até em saudáveis, mas diz que é difícil evitar acima de uns 80% da carga máxima | Boa; por isso "à toa", e não "nunca" |
-| Alertas | Desmaio no esforço, dor no peito, falta de ar, palpitação antes: alto risco na diretriz europeia de 2018 (PMC7400488). Um olho só: RACGP, 2021 | Alta |
-
-**Cuidados:** não dizer que é sempre inofensivo; remédio de pressão, desidratação e idade podem estar por trás. Quem sente sempre deve investigar. "Sobra menos força" é simplificação. O chuveiro é comparação nossa.
+**Cuidados:** acima de uns 80% da carga máxima quase ninguém consegue não prender o ar (MacDougall 1992); por isso é dica, não proibição. Remédio de pressão, idade e desidratação também contam. Quem sente sempre deve investigar.
+**Saiu depois da checagem:** "espera um pouco pra andar" (base fraca).
+O chuveiro é comparação nossa.
