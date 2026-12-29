@@ -1,8 +1,8 @@
 # Motor do vídeo: personagem em qualidade cheia (24 quadros), corpo por dentro em pixel grande (12 quadros)
 from base import *; from dentro import *
 def D(p,a=0): return dep(p,a)
-c=lambda n,t,*a,**k:tela(clipe(n,t),*a,**k)
-IMG={n:cv2.imread(R+'/arte/'+n+'.jpg')[:,:,::-1].copy() for n in('treinado','parado','praia','rosca')}
+c=lambda n,t,*a,**k:tela(clipe(n+'-v2',t),*a,**k)
+IMG={n:cv2.imread(R+'/arte/'+n+'-v2.jpg')[:,:,::-1].copy() for n in('treinado','parado')}
 VM=(196,30,44); RX_=(120,60,200); VD=(40,130,70); ESC=(20,12,30)
 def chip(f,s,x,y,cor,t,t0,k=9):
     if t>=t0: cola(f,texto(s,k,(255,255,255) if cor!=AMAR else ESC,cor),x,y+(-12 if t-t0<.06 else 0))
@@ -11,8 +11,8 @@ def barra(f,k,nome,y,cor):
 def nitido(f): return cv2.addWeighted(f,1.45,cv2.GaussianBlur(f,(0,0),1.6),-.45,0)
 _y,_x=np.mgrid[0:2048,0:1152].astype(np.float32)
 def palito(img,k,bamba=0.):   # afina as duas pernas da arte; k: 0 normal, 1 palito
-    y=_y; m=np.clip((y-1262)/36,0,1)*np.clip((1712-y)/60,0,1); m=m*m*(3-2*m); s=1-.60*k*m; mx=_x.copy(); h,Hh=94.,148.
-    for ce in(np.interp(y[:,0],(1262,1480,1700),(450,428,421)),np.interp(y[:,0],(1262,1480,1700),(733,745,751))):
+    y=_y; m=np.clip((y-1270)/36,0,1)*np.clip((1712-y)/60,0,1); m=m*m*(3-2*m); s=1-.55*k*m; mx=_x.copy(); h,Hh=78.,126.
+    for ce in(np.interp(y[:,0],(1262,1480,1700),(453,433,426)),np.interp(y[:,0],(1262,1480,1700),(712,728,734))):
         ce=ce[:,None].astype(np.float32); d=_x-ce-bamba*m*np.sin(np.pi*np.clip((y-1262)/450,0,1)); a=np.abs(d); hs=h*s
         novo=np.where(a<hs,a/s,h+(a-hs)*(Hh-h)/np.maximum(1,Hh-hs)); q=(a<Hh)&(m>0); mx=np.where(q,ce+np.sign(d)*novo,mx)
     return cv2.remap(img,mx.astype(np.float32),_y,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)

@@ -80,3 +80,5 @@ Fontes: sprites.ai/ai-characters e deepseek.com.br/quem-e-jean-phil. Quatro orig
 29/12, 18:26: o André respondeu "Ok" e logo pediu "mais alguns" nesse estilo sério. Prancha nova, números 5 a 10: `seis-serios-numerados.png`. Vídeo pausado até ele escolher. Narração já gravada, serve para qualquer personagem (o fim cita "a perna que você nunca treinou").
 
 **Aprovado em 29/12/2026, 18:52: nº 9, o Cogumelo.** Estilo que ele aprovou para figurões: humano esquisito, corpo e cabelo absurdos, cara séria, roupa comum de treino, na academia.
+
+**Limite do exagero (29/12/2026):** cabelo, rosto e bigode podem ser absurdos, mas **coxa e quadril têm tamanho normal**. Corpo bufante demais ele não quer.

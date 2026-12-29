@@ -37,7 +37,7 @@ def parou(t): return c('murcha',np.interp(t,(VOL+.2,SO2-.25),(4.0,.05)),1.12,.44
 def perna(t): k=sm(seg(t,SO2+.2,QUE-.1)); return tela(IMG['treinado'],1.15+.5*k,.5,.30+.46*k)
 def nunca(t): k=eo(seg(t,QUE+.1,QUE+.45)); return tela(palito(IMG['treinado'],k,9*np.sin(t*26)*(seg(t,QUE+.4,QUE+.6)*(1-seg(t,MAR-.35,MAR)))),1.65,.5,.76)
 def marca(t):   # só treina braço: rosca em cima das pernas de palito
-    q=cv2.resize(clipe('rosca',.1+(t-MAR)*1.25),(1152,2048),interpolation=cv2.INTER_CUBIC); return tela(palito(q,1,10*np.sin(t*20)),1.02)
+    q=cv2.copyMakeBorder(cv2.resize(clipe('rosca-v2',.1+(t-MAR)*1.25),(1152,2016),interpolation=cv2.INTER_CUBIC),16,16,0,0,cv2.BORDER_REPLICATE); return tela(palito(q,1,10*np.sin(t*20)),1.02)
 ROT=[(0,murcho),(CAD,cade),(SUM,sumiu),(BOR,entra),(NOC,cheio),(GUA,guarda),(PAR,baixa),(ELM,elemurcha),(PNE,pneu),(SEM,semanas),(CUS,custa),(BAN,banca),(AFI,afina),(NSO,encolhe),(FOR,forca),(AGO,boa),(TRE,treina),(GAN,ganha),(MAN,mandam),(PA2,para),(ENC,encolhe2),(FIC,ficam),(DEZ,dez1),(PD,dez2),(DA,volta5),(MEM,memoria),(VIA,viaja),(UM,umtreino),(SEG,segura),(SES,sessenta),(ENT,zero),(VOL,parou),(SO2,perna),(QUE,nunca),(MAR,marca)]
 PAL_=dict(cheio='r',guarda='r',baixa='r',pneu='r',custa='m',banca='f',afina='f',encolhe='f',ganha='n',mandam='n',encolhe2='n',ficam='n',memoria='n',segura='f')
 TEC=[(D('açúcar')-.1,PAR,'GLICOGÊNIO + ÁGUA','o recheio do músculo'),(CUS+.35,BAN,'MITOCÔNDRIA','onde o músculo gasta energia'),(AFI+.5,FOR,'ATROFIA','a fibra fica mais fina'),(GAN+.5,MAN,'CÉLULAS SATÉLITES','entram na fibra e viram núcleo'),(MAN+.3,PA2,'NÚCLEOS DA FIBRA','mandam construir músculo'),(SEG+.3,SES,'MANUTENÇÃO','o treino avisa: tá em uso'),(MEM+.3,VIA,'MEMÓRIA MUSCULAR','quem já treinou volta antes')]
@@ -57,7 +57,7 @@ def extra(f,nome,t):
     if nome=='sessenta': chip(f,'60+',540,1400,ESC,t,D('sessenta')-.1,11); chip(f,'2x POR SEMANA',540,1610,VD,t,D('dois',SES)-.2,9)
     if nome=='zero': barra(f,.58,'MÚSCULO',1590,AMAR); 
     if nome=='parou': barra(f,.58+.42*eo(seg(t,VOL+.2,SO2-.25)),'MÚSCULO',1590,(70,210,120))
-    if nome=='nunca': chip(f,'0% MEMÓRIA',540,420,VM,t,D('nunca')-.1,11)
+    if nome=='nunca': chip(f,'0% MEMÓRIA',540,470,VM,t,D('nunca')-.1,11)
     if nome=='marca': chip(f,'MARCA ELE!',540,1670,RX_,t,D('amigo')-.1,9)
 def leg(nome,t):
     if nome in PAL_: return 300

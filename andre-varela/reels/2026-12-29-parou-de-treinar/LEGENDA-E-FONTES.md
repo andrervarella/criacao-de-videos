@@ -1,5 +1,5 @@
 # Parou de treinar: o músculo some? (29/12/2026, 62 s)
-Personagem aprovado pelo André: número 9, o Cogumelo (humano esquisito de cara séria, roupa comum de treino). Qualidade cheia nele; corpo por dentro em pixel grande. Sem logo.
+Personagem aprovado pelo André: número 9, o Cogumelo (humano esquisito de cara séria, roupa comum de treino). Em 29/12, 19:05, ele pediu **coxa e quadril de tamanho normal**: `scripts/troca_quadril.py` trocou só essa parte nos clipes prontos, sem gerar vídeo de novo. Qualidade cheia nele; corpo por dentro em pixel grande. Sem logo.
 
 ## Legenda
 Dois meses sem treinar e o braço... cadê? 😳
