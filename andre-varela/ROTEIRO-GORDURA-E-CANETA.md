@@ -6,15 +6,20 @@ Pedido do André: começar pelo da gordura; depois explicar a tirzepatida (Reel 
 ## Plano de 29/12: primeiro UM vídeo curto com tudo, depois o longo em 2 episódios
 Pedido do André. O curto reaproveita a perua e as cenas de dentro do corpo; os clipes servem depois nos episódios.
 
-### Versão curta (tudo em um, uns 50 s)
-Ela perdeu vinte quilos com a caneta emagrecedora. Todo mundo elogiou! Só que agora ela não levanta nem o halter rosinha. O que foi embora junto com a gordura?
-Olha por dentro. A tirzepatida imita dois hormônios do intestino e avisa o cérebro: tô satisfeita! A fome cai e ela come menos do que gasta.
+### Versão curta (tudo em um, uns 55 s)
+Essas duas perderam vinte quilos com a caneta emagrecedora. Uma levanta o pesadão. A outra não levanta nem o halter rosinha! O que mudou?
+A caneta não derrete gordura sozinha. A tirzepatida imita dois hormônios do intestino e avisa o cérebro: tô satisfeita! A fome cai e você come menos do que gasta.
 Aí o corpo abre a despensa: a gordura guardada. Ela vira energia, e a maior parte sai pela respiração!
-Só que, comendo mal e sem treinar, o músculo vai junto e a força cai. O osso também pode enfraquecer. E aí um tombo bobo pode virar fratura.
-Agora olha essa aqui. Mesmo remédio, quase o mesmo peso a menos. Só que ela fez musculação e comeu direito. A força dela subiu!
-A balança mostra o mesmo número. O corpo, não.
+Só que essa aqui comeu mal e não treinou. Foi gordura, mas foi músculo junto, e a força caiu. O osso também pode enfraquecer. Aí um tombo bobo pode virar fratura.
+Já essa fez musculação e comeu direito. O músculo recebeu o recado: fica, que eu tô te usando! E a força subiu.
 Caneta é remédio: só com médico. E o treino entra junto, desde o começo.
-Manda pra quem só olha a balança!
+Manda pra quem só olha a balança. Porque tem coisa que ela não conta...
+
+**Emenda:** a última frase cola na primeira ("...tem coisa que ela não conta" / "Essas duas perderam vinte quilos").
+
+**Pesquisa de vídeos que estouraram (29/12, vidIQ, desde agosto):** no Brasil, o ângulo da perda de músculo é o mais forte (TikTok @dr.luisvilaboim 2,5 mi; @drmoacir 705 mil; Instagram @mariomaia.personal, perfil de 4,6 mil seguidores, 650 mil). Animação de "não queima gordura" também (@ashzfilms 476 mil; @fabriciopanetto12 125 mil). Duas pessoas com o mesmo peso na balança (@penguindealss 1,1 mi, anúncio). Pixel art de treino (@internalgains 588 mil em dois dias). Vários usam "próxima pandemia": NÃO usar, não tem base.
+
+**Estratégias:** contraste já no 1º quadro; texto grande legível sem som; troca visual a cada 2 a 4 s; pergunta aberta até o meio; comparação popular mais termo técnico na tela; frase para mandar para alguém; final que emenda no começo; capa que não repete o título.
 
 ## Personagem escolhida (29/12): a perua do condomínio, com roupa de ginástica
 Arte: `personagens-virais/gordura-e-caneta/perua-academia-3-fases-2048x1152.jpg`. Três fases: antes (mais gordinha), magra sem treino (rosto "derretido", abatida) e magra com treino. Estilo pixelado, 16 bits ou um pouco mais. Pedido dele: bastante cena de fisiologia, do emagrecimento e da ação da tirzepatida.
