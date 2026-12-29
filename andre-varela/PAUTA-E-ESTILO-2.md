@@ -63,3 +63,6 @@ Fontes: Reel DgtFNIoTGPM (@wilsonsabatini_personal, pixel art, 44 s) e prints de
 - **Contraintuição com base:** gordura e abdominal. Nunca frase falsa para chocar.
 - **Para o André gravar:** o que observa antes de montar um treino; o que não faz e por quê; história de aluno, só com autorização.
 Não usar: lista até o primeiro lugar, muro de tijolo como músculo, promessa de venda.
+
+## Personagem do "Parou de treinar" (29/12/2026)
+O André quer **gente, nunca animal nem criatura**, com visual bem exótico. Não quis: fortão da praia, rainha de bateria, sertanejo, nem a prancha com caramelo e pombo. Opções humanas em `personagens-virais/parou-de-treinar/seis-humanos-exoticos-numerados.png`.
