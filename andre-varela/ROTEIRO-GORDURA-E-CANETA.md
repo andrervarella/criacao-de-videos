@@ -1,3 +1,5 @@
+> **Versões finais (29/12):** curto em `reels/2026-12-29-caneta-duas-peruas/`; episódios em `reels/2026-12-29-caneta-episodios/`. As falas finais estão em `audio/palavras.json` de cada um.
+
 # Gordura e caneta: duas partes (29/12/2026)
 Pedido do André: começar pelo da gordura; depois explicar a tirzepatida (Reel DhgLug7Tkur) ligada ao déficit calórico, com treino e proteína para não perder músculo, cenas de fisiologia e uma personagem mulher bem estereotipada que emagrece bem ou mal. Esperando ele escolher a personagem e aprovar as falas.
 

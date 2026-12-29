@@ -158,3 +158,62 @@ def aplica(t,t0,espalha=0.):   # t0: instante do clique. O dedo afunda o botão,
         for i in range(12):
             a=np.pi*(.04+.92*(i+.5)/12); d=(120,215,310)[i*2%3]*eo(min(1,espalha*1.15)); molecula(f,PX_+np.cos(a)*d*1.25,PY_+45+np.sin(a)*d*.75+np.sin(t*6+i)*6,.95)
     return f
+# ---- cenas novas (proteína e episódios)
+AMI=[(255,96,130),(90,200,255),(255,222,90),(130,235,150)]
+def peca(f,x,y,i,r=19): C(f,x,y,r+6,(30,10,34)); C(f,x,y,r,AMI[i%4]); C(f,x-r*.3,y-r*.35,r*.3,(255,255,255))
+def corrente(f,x,y,s,n=3):   # aminoácidos: as peças da proteína
+    for j in range(n): peca(f,x+(j-(n-1)/2)*38,y+np.sin(j*1.9+s)*11,j+s)
+def aminos(t,entra=0.,sai=0.,grossa=1.,monta=0.,sinal=0.):   # peças chegando à fibra (entra) ou indo embora (sai)
+    f=fibra(t,grossa,sinal,monta); r=np.random.default_rng(21)
+    for i in range(16):
+        x0=r.uniform(70,1010); y1=r.uniform(760,1300); q=(t*(.5+.2*r.random())+r.random())%1
+        if i/16<entra: corrente(f,x0+(r.uniform(-90,90))*(1-q),1960-(1960-y1)*q,i)
+        if i/16<sai: corrente(f,x0+90*np.sin(i)*q,y1+(1960-y1)*q,i,2)
+    return f
+def vaso(t,mol=0.,gor=0.):   # dentro do vaso de sangue
+    f=FG.copy(); cv2.rectangle(f,(0,560),(1080,1380),(60,8,22),-1); cv2.rectangle(f,(0,590),(1080,1350),(150,20,36),-1); cv2.rectangle(f,(0,590),(1080,640),(214,64,70),-1); r=np.random.default_rng(3)
+    for i in range(15):
+        x=(r.uniform(0,1500)+t*(300+60*r.random()))%1500-200; y=r.uniform(700,1270); a=(110,8,24)
+        for w,h,c in((104,66,(96,6,20)),(86,50,(232,58,56)),(44,20,(170,24,34))): cv2.ellipse(f,((float(x),float(y)),(float(w*1.5),float(h*1.5)),float(12*np.sin(t*2+i))),c,-1)
+    for i in range(12):
+        x=(r.uniform(0,1500)+t*380)%1500-200; y=r.uniform(690,1280)+np.sin(t*4+i)*14
+        if i/12<mol: molecula(f,x,y,1.5)
+        if i/12<gor: gota(f,x,y,30)
+    return f
+def estomago(t):   # a comida demora mais para sair
+    f=TO.copy(); r=np.random.default_rng(9); cor=[(222,150,70),(196,70,50),(120,170,70),(240,206,130)]
+    for i in range(44):
+        a=r.random()*6.28; d=r.random()**.5; x=725+np.cos(a)*62*d+np.sin(t*3+i)*4; y=955+np.sin(a)*88*d+np.cos(t*2.6+i)*4; C(f,x,y,15,(70,20,20)); C(f,x,y,11,cor[i%4])
+    q=(t*.22)%1; P=np.array([(690,1030),(610,1068),(520,1062),(462,1090),(455,1160)],float); L=np.r_[0,np.cumsum(np.hypot(*np.diff(P,axis=0).T))]; x,y=np.interp(q*L[-1],L,P[:,0]),np.interp(q*L[-1],L,P[:,1]); C(f,x,y,16,(70,20,20)); C(f,x,y,12,cor[0])
+    return tela(f,1.95,.60,.515)
+def agua(t):
+    f=FR.copy(); r=np.random.default_rng(5)
+    for i in range(26):
+        x=r.uniform(60,1020); y=(r.uniform(0,2100)+t*620)%2100-90; s=r.uniform(20,46)
+        for q,c in((s+8,(10,24,60)),(s,(84,180,255))): C(f,x,y,q,c); cv2.fillPoly(f,[np.array([(x-q*.86,y-q*.4),(x+q*.86,y-q*.4),(x,y-q*2.1)]).astype(np.int32)],c)
+        C(f,x-s*.3,y-s*.1,s*.24,(236,250,255))
+    return f
+def enche(t,k):   # a célula murcha enche de novo se a pessoa para tudo
+    f=FG.copy(); r=np.random.default_rng(2); R=370*(.64+.36*k)
+    for i in range(18): a=r.random()*6.28; p=1-(t*.8+r.random())%1; gota(f,540+np.cos(a)*(R*.8+420*p),960+np.sin(a)*(R*.8+420*p),14)
+    celula(f,540,960,R,t); return f
+def dez(t,k):   # de cada 10 quilos: 7,5 de gordura e 2,5 de massa magra
+    f=FG.copy()
+    for i in range(10):
+        if i/10>=k: continue
+        x,y=540+(i%2*2-1)*150,1440-(i//2)*190; C(f,x,y,90,(40,12,24)); C(f,x,y,80,(255,200,74)); C(f,x-26,y-28,20,(255,244,196))
+        if i>=8: C(f,x,y,80,(214,44,60)); C(f,x-26,y-28,20,(255,170,170))
+        if i==7: cv2.ellipse(f,(x,y),(80,80),0,-90,90,(214,44,60),-1)
+    return f
+def osso_bem(t,k):   # cálcio chegando e o osso ficando mais cheio
+    f=RX.copy(); a,b=np.array(FE[0],float),np.array(FE[1],float); u=(b-a)/np.hypot(*(b-a)); n=np.array((-u[1],u[0])); L=np.hypot(*(b-a)); r=np.random.default_rng(5)
+    for i,(p,o,q) in enumerate(FUR):
+        s=max(0,1-k*1.25*(1-i/70))*q; w=a+u*L*p+n*o*44
+        if s>1.5 and i<30: C(f,*w,s+4,(176,140,86)); C(f,*w,s,(120,84,56))
+    for i in range(16):
+        q=1-(t*.7+r.random())%1; P=a+u*L*r.uniform(.15,.85)+n*(-30-q*240); bloco(f,P[0]-12,P[1]-12,P[0]+12,P[1]+12,(40,60,70)); bloco(f,P[0]-7,P[1]-7,P[0]+7,P[1]+7,(255,255,250))
+    return tela(f,1.62,.52,.315)
+ME_=le('mesa.jpg'); FOCO=dict(ovo=(469,1387),frango=(881,1490),peixe=(400,1690),feijao=(150,1350),tudo=(540,960))
+def mesa(t,alvo='tudo',z=1.):   # ela leva o garfo e balança de leve; a câmera vai em cada comida
+    g=np.exp(-((XX-240)/150)**2-((YY-790)/190)**2); c=np.exp(-((XX-560)/420)**2-((YY-420)/420)**2); dy=-(16*np.sin(t*4.2)*g)+5*np.sin(t*2.1)*c; dx=10*np.sin(t*4.2)*g+7*np.sin(t*2.1)*c
+    f=cv2.remap(ME_,(XX-dx).astype(np.float32),(YY-dy).astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE); x,y=FOCO[alvo]; return tela(f,z,x/1080,y/1920)
