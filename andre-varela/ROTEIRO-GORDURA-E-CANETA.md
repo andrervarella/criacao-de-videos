@@ -3,24 +3,34 @@ Pedido do André: começar pelo da gordura; depois explicar a tirzepatida (Reel 
 
 **Regra dele (29/12): os 7 primeiros segundos precisam puxar muita atenção.** Ir contra o senso comum só com base sólida; nunca desmentir o que é certeza.
 
-## Parte 1: ela perdeu 20 kg... e o que mais? (uns 60 s)
-Ela perdeu vinte quilos com a caneta emagrecedora. Todo mundo elogiou. Só que agora ela não consegue abrir um pote! O que foi embora junto com a gordura?
-Vamos por partes. A tirzepatida, que vem na caneta, não derrete gordura sozinha: ela corta a fome. Você come menos do que gasta, e o corpo abre a despensa, que é a sua gordura guardada. Isso é o déficit calórico.
-A célula solta a gordura no sangue, ela pega carona até o músculo e vira energia. E sabe por onde ela sai? Pela respiração! De cada dez quilos de gordura, mais de oito saem no ar que você solta. O resto vira água.
-Não adianta bufar, viu? Quem abre a despensa é comer menos do que gasta. E a célula não some. Ela murcha.
-Até aqui, tudo lindo. O problema é comer mal e não treinar. Aí o corpo não leva só a gordura.
-Na parte dois, eu mostro o músculo e o osso dela.
+## Personagem escolhida (29/12): a perua do condomínio, com roupa de ginástica
+Arte: `personagens-virais/gordura-e-caneta/perua-academia-3-fases-2048x1152.jpg`. Três fases: antes (mais gordinha), magra sem treino (rosto "derretido", abatida) e magra com treino. Estilo pixelado, 16 bits ou um pouco mais. Pedido dele: bastante cena de fisiologia, do emagrecimento e da ação da tirzepatida.
+
+## Parte 1: ela perdeu 20 kg... e o que mais? (uns 75 s)
+| Fala | Cena |
+|---|---|
+| Ela perdeu vinte quilos com a caneta emagrecedora. Todo mundo elogiou! Só que agora ela não levanta nem o halter rosinha. O que foi embora junto com a gordura? | PERUA: gordinha e feliz, corte seco, magra e abatida sofrendo com o halter |
+| Bora entrar no corpo dela. Quando você come, o intestino solta uns hormônios que avisam: chegou comida! A tirzepatida imita dois deles. | DENTRO: intestino soltando as bolinhas; a tirzepatida encaixa nos mesmos receptores. Termo: GIP e GLP-1 |
+| No cérebro, ela baixa o volume da fome. | DENTRO: cérebro, região da fome apagando aos poucos. Termo: hipotálamo |
+| No estômago, principalmente no começo, a comida demora mais pra sair. | DENTRO: estômago esvaziando devagar. Termo: esvaziamento gástrico |
+| Resultado: ela come menos do que gasta. E aí o corpo abre a despensa: a gordura guardada. | PERUA empurra o prato; DENTRO: célula de gordura abrindo. Termo: déficit calórico |
+| A célula solta a gordura no sangue, ela pega carona até o músculo e vira energia. | DENTRO: célula, vaso, músculo, mitocôndria. Termos: lipólise, ácidos graxos |
+| E sabe por onde ela sai? Pela respiração! De cada dez quilos de gordura, mais de oito saem no ar que você solta. O resto vira água. | DENTRO: pulmão soltando o ar. Termo: CO2 |
+| Mas não adianta bufar, viu? E a célula não some. Ela murcha. | PERUA bufando; DENTRO: célula murchando |
+| No rosto também tem gordura. Emagreceu muito e rápido, ele pode murchar junto. | PERUA: rosto derretendo; DENTRO: gordura da bochecha diminuindo |
+| Só que tem coisa pior, que o espelho não mostra. Na parte dois, eu mostro o músculo e o osso dela. | DENTRO: braço, músculo e osso no escuro |
 
 ## Parte 2: mesma balança, dois finais (uns 70 s)
-A mesma mulher. Os mesmos vinte quilos a menos. Uma não abre o pote. A outra carrega o galão! O que mudou?
-Olha a primeira por dentro. Come pouco e não treina. De cada dez quilos que saíram, uns dois e meio eram de massa magra. E a força caiu.
-E o osso? Mais leve, ele recebe menos carga. E, com pouco cálcio na comida, o corpo busca cálcio no próprio osso, que vai ficando mais fraco.
-Músculo fraco segura menos um tropeço. Osso fraco aguenta menos o tombo. E aí pode vir a fratura, principalmente em quem tem mais idade.
-Agora olha a segunda. Musculação três vezes por semana. O treino avisa: esse músculo tá em uso. A força subiu! E o osso, com carga, se segura melhor.
-No prato: proteína, cálcio e vitamina D, na quantidade que o nutricionista acertar.
-Não zera a perda. Mas muda o final.
-Caneta emagrecedora é remédio: só com médico e receita. E treino e comida entram junto, desde o começo.
-Manda pra quem só olha a balança!
+| Fala | Cena |
+|---|---|
+| A mesma mulher. Os mesmos vinte quilos a menos. Uma sofre com o halter rosinha. A outra levanta o pesadão! O que mudou? | PERUA: as duas lado a lado |
+| Olha a primeira por dentro. Come pouco e não treina. De cada dez quilos que saíram, uns dois e meio eram de massa magra. E a força caiu. | DENTRO: fibra do músculo afinando. Termo: massa magra |
+| E o osso? Mais leve, ele recebe menos carga. E, com pouco cálcio na comida, o corpo busca cálcio no próprio osso, que vai ficando mais fraco. | DENTRO: osso soltando cálcio no sangue. Termo: densidade óssea |
+| Músculo fraco segura menos um tropeço. Osso fraco aguenta menos o tombo. E aí pode vir a fratura, principalmente em quem tem mais idade. | PERUA tropeça; DENTRO: osso com trinca |
+| Agora olha a segunda. Musculação três vezes por semana. O treino avisa: esse músculo tá em uso. A força subiu! E o osso, com carga, se segura melhor. | PERUA treinando; DENTRO: sinal na fibra, osso firme |
+| No prato: proteína, cálcio e vitamina D, na quantidade que o nutricionista acertar. | DENTRO: aminoácidos chegando ao músculo |
+| Não zera a perda. Mas muda o final. | PERUA forte |
+| Caneta emagrecedora é remédio: só com médico e receita. E treino e comida entram junto, desde o começo. Manda pra quem só olha a balança! | PERUA e cachorrinho |
 
 **Nomes (André, 29/12):** falar só "caneta emagrecedora" e "tirzepatida". Sem marca de remédio, de suplemento, nem FTW.
 
@@ -45,3 +55,13 @@ Manda pra quem só olha a balança!
 | Sarcopenia | Estudos de observação em idosos sugerem, sem provar causa (PubMed 43244526) | Fraca: não afirmar |
 
 **Cuidados:** o pote é exagero de personagem; o estudo mediu força em aparelho. Nunca dizer que treino e comida evitam tudo. Treinar diminuiu a perda, não zerou. Não desenhar a versão sem treino como esqueleto: a diferença foi de cerca de 1 kg de massa magra; a grande diferença foi a força. Sem zombar de corpo gordo. Não mostrar marca, dose nem aplicação: a Anvisa proíbe propaganda de remédio de tarja vermelha ao público. Por isso, sem logo FTW e sem whey de marca neste vídeo. O texto completo do T-REx não abriu em 29/12; números do resumo e do carrossel de 20/11.
+
+## Checagem do que entrou em 29/12
+| Fala | Base | Confiança |
+|---|---|---|
+| Imita dois hormônios do intestino (GIP e GLP-1) | s13300-025-01804-w; PMC11304055 | Alta |
+| Baixa a fome no cérebro | PMC9992880; PMC11304055. O papel exato do GIP no cérebro ainda está em estudo (fendo.2025.1532076): não detalhar | Alta para o efeito |
+| Estômago esvazia mais devagar | s13300-025-01804-w; PMC9992880. "Principalmente no começo" ainda precisa de fonte direta: conferir antes de gravar | Alta / a conferir |
+| Rosto pode murchar | PMC11427949 (revisão: perda grande de peso traz perda de gordura e flacidez no rosto); jcrm.2026.01010019 (vem da perda rápida ou grande, não é doença própria do remédio) | Boa |
+
+**Rosto:** não dizer que é efeito só da caneta, nem que o treino evita. O rosto cheio da versão treinada é caricatura.
