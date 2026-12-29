@@ -4,8 +4,8 @@ Pedido do André: começar pelo da gordura; depois explicar a tirzepatida (Reel 
 **Regra dele (29/12): os 7 primeiros segundos precisam puxar muita atenção.** Ir contra o senso comum só com base sólida; nunca desmentir o que é certeza.
 
 ## Parte 1: ela perdeu 20 kg... e o que mais? (uns 60 s)
-Ela perdeu vinte quilos com a caneta. Todo mundo elogiou. Só que agora ela não consegue abrir um pote! O que foi embora junto com a gordura?
-Vamos por partes. A caneta não derrete gordura sozinha: ela corta a fome. Você come menos do que gasta, e o corpo abre a despensa, que é a sua gordura guardada. Isso é o déficit calórico.
+Ela perdeu vinte quilos com a caneta emagrecedora. Todo mundo elogiou. Só que agora ela não consegue abrir um pote! O que foi embora junto com a gordura?
+Vamos por partes. A tirzepatida, que vem na caneta, não derrete gordura sozinha: ela corta a fome. Você come menos do que gasta, e o corpo abre a despensa, que é a sua gordura guardada. Isso é o déficit calórico.
 A célula solta a gordura no sangue, ela pega carona até o músculo e vira energia. E sabe por onde ela sai? Pela respiração! De cada dez quilos de gordura, mais de oito saem no ar que você solta. O resto vira água.
 Não adianta bufar, viu? Quem abre a despensa é comer menos do que gasta. E a célula não some. Ela murcha.
 Até aqui, tudo lindo. O problema é comer mal e não treinar. Aí o corpo não leva só a gordura.
@@ -19,8 +19,10 @@ Músculo fraco segura menos um tropeço. Osso fraco aguenta menos o tombo. E aí
 Agora olha a segunda. Musculação três vezes por semana. O treino avisa: esse músculo tá em uso. A força subiu! E o osso, com carga, se segura melhor.
 No prato: proteína, cálcio e vitamina D, na quantidade que o nutricionista acertar.
 Não zera a perda. Mas muda o final.
-Caneta é remédio: só com médico e receita. E treino e comida entram junto, desde o começo.
+Caneta emagrecedora é remédio: só com médico e receita. E treino e comida entram junto, desde o começo.
 Manda pra quem só olha a balança!
+
+**Nomes (André, 29/12):** falar só "caneta emagrecedora" e "tirzepatida". Sem marca de remédio, de suplemento, nem FTW.
 
 ## Checagem
 | Fala | Base | Confiança |
