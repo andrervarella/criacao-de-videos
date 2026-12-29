@@ -1,5 +1,5 @@
 # Parou de treinar: o músculo some? (29/12/2026)
-Tema escolhido pelo André. Três personagens exóticos em `personagens-virais/parou-de-treinar/`; ele aprova um. Mesmo padrão da caneta: personagem em qualidade cheia, corpo por dentro em pixel grande. Falas abaixo são rascunho, a ajustar ao personagem aprovado.
+Personagem aprovado: o Cogumelo (nº 9). Vídeo pronto em `reels/2026-12-29-parou-de-treinar/`. A fala final está em `audio/palavras.json`; o texto abaixo é o rascunho que deu origem a ela.
 
 ## Rascunho (uns 60 s)
 Dois meses sem treinar. Cadê o braço que tava aqui? O músculo sumiu? Bora entrar e ver!

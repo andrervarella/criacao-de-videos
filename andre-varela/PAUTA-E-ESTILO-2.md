@@ -78,3 +78,5 @@ Jean Phil, Benjamin Stachio, Archibald Brown e Derek Mercer (IA, desde 17/09/202
 Fontes: sprites.ai/ai-characters e deepseek.com.br/quem-e-jean-phil. Quatro originais nossos: `personagens-virais/parou-de-treinar/quatro-serios-numerados.png` (no 1, tirar o desenho que saiu no peito da camiseta).
 
 29/12, 18:26: o André respondeu "Ok" e logo pediu "mais alguns" nesse estilo sério. Prancha nova, números 5 a 10: `seis-serios-numerados.png`. Vídeo pausado até ele escolher. Narração já gravada, serve para qualquer personagem (o fim cita "a perna que você nunca treinou").
+
+**Aprovado em 29/12/2026, 18:52: nº 9, o Cogumelo.** Estilo que ele aprovou para figurões: humano esquisito, corpo e cabelo absurdos, cara séria, roupa comum de treino, na academia.
