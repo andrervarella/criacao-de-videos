@@ -61,7 +61,7 @@ Arte: `personagens-virais/gordura-e-caneta/perua-academia-3-fases-2048x1152.jpg`
 |---|---|---|
 | Imita dois hormônios do intestino (GIP e GLP-1) | s13300-025-01804-w; PMC11304055 | Alta |
 | Baixa a fome no cérebro | PMC9992880; PMC11304055. O papel exato do GIP no cérebro ainda está em estudo (fendo.2025.1532076): não detalhar | Alta para o efeito |
-| Estômago esvazia mais devagar | s13300-025-01804-w; PMC9992880. "Principalmente no começo" ainda precisa de fonte direta: conferir antes de gravar | Alta / a conferir |
+| Estômago esvazia mais devagar | s13300-025-01804-w; PMC9992880. "Principalmente no começo": Urva 2020, PMC7539915 (atrasa após a primeira dose e diminui com as seguintes; em quem tem diabetes tipo 2 ainda sobra algum atraso) | Alta |
 | Rosto pode murchar | PMC11427949 (revisão: perda grande de peso traz perda de gordura e flacidez no rosto); jcrm.2026.01010019 (vem da perda rápida ou grande, não é doença própria do remédio) | Boa |
 
 **Rosto:** não dizer que é efeito só da caneta, nem que o treino evita. O rosto cheio da versão treinada é caricatura.
