@@ -23,3 +23,5 @@ De `scripts/`: `python3 monta.py`. O corpo por dentro é código (`dentro.py`); 
 Ilustrativo: a barra de força, a medida da fome, os furinhos do osso e a magreza da versão sem treino. No estudo a diferença de massa magra foi de cerca de 1 kg; a grande diferença foi a força.
 Abertura (pedido do André): perua aplicando uma caneta genérica, sem marca, dose ou passo a passo; imagem única animada por código (`aplica`).
 Gasto: 216 créditos do vidIQ (60 de imagens, 156 de clipes) e 661 do ElevenLabs.
+
+**Nitidez (pedido do André, 29/12):** cenas da mulher em qualidade cheia, sem pixelar, para a diferença entre as duas aparecer; só o corpo por dentro usa o pixel grande.

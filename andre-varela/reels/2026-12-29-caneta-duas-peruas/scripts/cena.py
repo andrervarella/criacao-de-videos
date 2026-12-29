@@ -43,11 +43,12 @@ def chip(f,s,x,y,cor,t,t0,k=9):
 def forca(f,k,t): # barra deitada de força
     bloco(f,150,1590,930,1680,ESC); w=756*k; bloco(f,162,1602,162+w,1668,(70,210,120) if k>.5 else (240,60,50)); bloco(f,162,1602,162+w,1620,(150,240,180) if k>.5 else (255,130,110)); cola(f,texto('FORÇA',7,(255,255,255),ESC),540,1510)
 CAIXA=('duas','forte','fraca','mal','solta','tombo','treina','subiu','junto','final')
+def nitido(f): return cv2.addWeighted(f,1.45,cv2.GaussianBlur(f,(0,0),1.6),-.45,0)
 def quadro(n):
-    n0=n; n=n//2*2; t=n/FPS; j=[i for i,r in enumerate(ROT) if r[0]<=t+1e-9][-1]; g=ROT[j][1]; nome=g.__name__; f=g(t); p=PALETA[nome]
+    n0=n; n=n//2*2; t=n/FPS; j=[i for i,r in enumerate(ROT) if r[0]<=t+1e-9][-1]; g=ROT[j][1]; nome=g.__name__; p=PALETA[nome]; nitida=p in 'gpke'; t=n0/FPS if nitida else t; f=g(t)   # a mulher em qualidade cheia e 24 quadros; o corpo por dentro em pixel grande e 12 quadros
     if j and t-ROT[j][0]<.08: f=cv2.addWeighted(f,1,np.full_like(f,255),.25,0)
     if nome=='tombo' and t>FRA-.28: f=np.roll(f,int(np.sin(t*70)*2)*6,0)
-    f=pixel(f,p,AM[p]).copy(); t=n0/FPS
+    f=nitido(f) if nitida else pixel(f,p,AM[p]).copy(); t=n0/FPS
     if nome=='de_novo': [chip(f,'-20 kg',x,1330,VM if x<540 else VD,t,0,10) for x in(300,800)]
     if nome=='mudou': cola(f,texto('O QUE MUDOU?',11 if t-QM>.06 else 12,AMAR,ESC),540,960)
     if nome=='soz': chip(f,'CÉLULA DE GORDURA',540,560,RX_,t,CAN+.2,7); chip(f,'NÃO DERRETE SOZINHA',540,1420,VM,t,D('sozinha')-.75,7)
