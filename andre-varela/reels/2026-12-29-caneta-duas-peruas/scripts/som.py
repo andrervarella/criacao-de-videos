@@ -13,7 +13,7 @@ def ferro(t,g=.9): poe(tom(120,45,.3,6,0),t,g); poe(ruido(.12,7,2),t,g*.7); [poe
 def agua(a,b,g): d=b-a; x=rg.standard_normal(int(d*SR)); x=x-np.convolve(x,np.ones(6)/6,'same'); r=np.minimum(1,np.minimum(tt(d)*12,(d-tt(d))*5)); poe(x*r,a,g)
 for a in [r[0] for r in ROT[1:]]: poe(sopro(.35),a-.15,1.)
 acorde=lambda t,L,g=.16,d=.08,q=.28:[poe(tom(x,x,q,4),t+i*d,g) for i,x in enumerate(L)]
-ferro(.02,.8); [blip(.05+i*.09,500+i*90,.1) for i in range(4)]; [poe(tom(260,620,.2,3),q,.18) for q in(UM+.1,UM+.9)]; ferro(D('pesadão'),.7)
+[(poe(ruido(.03,5,2),q,1.3),poe(tom(1900,1200,.05,4),q,.3),poe(tom(150,60,.22,5,0),q+.02,.9),poe(tom(300,190,.35,3,0),q+.06,.25)) for q in(CL1,CL2)]; [poe(tom(420+i*70,520+i*70,.09,4,0),CL2+.15+i*.08,.15) for i in range(9)]; ferro(ROT[1][0],.6); [poe(tom(260,620,.2,3),q,.18) for q in(UM+.1,UM+.9)]; ferro(D('pesadão'),.7)
 [poe(tom(190+(i%2)*30,150,.1,4),OUT+i*.16,.14) for i in range(12)]; poe(tom(520,120,.45,2,0),QM-.6,.3); ferro(QM-.2,.35); acorde(QM,(392,466,554),.16)
 poe(tom(180,120,.3,3,0),CAN+.4,.35); poe(tom(260,170,.35,4),D('derrete'),.18); [poe(tom(300+i*60,420+i*60,.09,4,0),CAN+.3+i*.12,.16) for i in range(7)]
 poe(tom(700,980,.12,4),TZ+.1,.16); poe(tom(880,1180,.12,4),TZ+.16,.14); poe(tom(900,300,.4,2,0),TZ+.55,.2); poe(ruido(.08,7,3),TZ+1.4,.5); acorde(TZ+1.42,(523,784),.18)

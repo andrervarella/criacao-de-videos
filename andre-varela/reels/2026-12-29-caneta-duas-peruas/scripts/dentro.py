@@ -146,3 +146,15 @@ def osso(t,perde,trinca=0.,cai=0.):   # fêmur: o osso fica mais poroso; na qued
         cv2.polylines(f,[P],False,(24,8,20),30); cv2.polylines(f,[P],False,(255,60,50),12); luz(f,*m,120,(255,50,40),.3+.15*np.sin(t*16))
     return tela(f,1.62,.52,.315)
 AMC=np.zeros((1920,1080,3),np.uint8); [AMC.__setitem__(slice(i*213,(i+1)*213),k) for i,k in enumerate((ROXO,AZ,VE,OURO,(255,250,214),(226,176,255),(240,60,50),(196,234,255),(255,255,255),(20,12,30)))]
+
+AP=le('aplica.jpg'); PX_,PY_=482.,1452.   # ponta da caneta
+def aplica(t,t0,espalha=0.):   # t0: instante do clique. O dedo afunda o botão, a mão empurra e a barriga balança
+    u=t-t0; k=eo(seg(u,-.12,0))*(1-.6*seg(u,.9,1.2)); treme=np.sin(t*46)*3*seg(u,-.6,-.12)*(1-seg(u,-.12,0)); g=np.exp(-((XX-470)/95)**2-((YY-945)/75)**2); mao=np.exp(-((XX-430)/210)**2-((YY-1210)/330)**2)
+    r=np.sqrt((XX-PX_)**2+(YY-PY_)**2); b=np.clip((YY-1130)/160,0,1)*np.clip((1760-YY)/140,0,1); onda=0 if u<0 else 20*np.exp(-u*2.6)*np.sin(r/52-u*24)*np.exp(-r/430)*b
+    dy=20*k*g+(10*k+treme)*mao+onda+np.sin(t*5)*3*b; dx=(0 if u<0 else 11*np.exp(-u*2.6)*np.sin(u*30))*b*(1-mao)
+    f=cv2.remap(AP,(XX-dx).astype(np.float32),(YY-dy).astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
+    if espalha>0:
+        luz(f,PX_,PY_+170,250*espalha,(186,96,255),.42,100*espalha); q=np.random.default_rng(11)
+        for i in range(12):
+            a=np.pi*(.04+.92*(i+.5)/12); d=(120,215,310)[i*2%3]*eo(min(1,espalha*1.15)); molecula(f,PX_+np.cos(a)*d*1.25,PY_+45+np.sin(a)*d*.75+np.sin(t*6+i)*6,.95)
+    return f

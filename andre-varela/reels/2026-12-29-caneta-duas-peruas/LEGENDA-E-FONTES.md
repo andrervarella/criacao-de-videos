@@ -21,4 +21,5 @@ Manda pra aquela pessoa que só olha a balança 👇
 ## Como refazer
 De `scripts/`: `python3 monta.py`. O corpo por dentro é código (`dentro.py`); a perua, no MiniMax H3. O clipe `tropeca` ganhou uma mancha vermelha no chão a partir de 3,0 s: usar só até 2,9 s. No `forte`, o halter sai da tela depois de 1,3 s.
 Ilustrativo: a barra de força, a medida da fome, os furinhos do osso e a magreza da versão sem treino. No estudo a diferença de massa magra foi de cerca de 1 kg; a grande diferença foi a força.
-Gasto: 204 créditos do vidIQ (48 de imagens, 156 de clipes) e 661 do ElevenLabs.
+Abertura (pedido do André): perua aplicando uma caneta genérica, sem marca, dose ou passo a passo; imagem única animada por código (`aplica`).
+Gasto: 216 créditos do vidIQ (60 de imagens, 156 de clipes) e 661 do ElevenLabs.
