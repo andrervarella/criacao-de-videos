@@ -3,6 +3,19 @@ Pedido do André: começar pelo da gordura; depois explicar a tirzepatida (Reel 
 
 **Regra dele (29/12): os 7 primeiros segundos precisam puxar muita atenção.** Ir contra o senso comum só com base sólida; nunca desmentir o que é certeza.
 
+## Plano de 29/12: primeiro UM vídeo curto com tudo, depois o longo em 2 episódios
+Pedido do André. O curto reaproveita a perua e as cenas de dentro do corpo; os clipes servem depois nos episódios.
+
+### Versão curta (tudo em um, uns 50 s)
+Ela perdeu vinte quilos com a caneta emagrecedora. Todo mundo elogiou! Só que agora ela não levanta nem o halter rosinha. O que foi embora junto com a gordura?
+Olha por dentro. A tirzepatida imita dois hormônios do intestino e avisa o cérebro: tô satisfeita! A fome cai e ela come menos do que gasta.
+Aí o corpo abre a despensa: a gordura guardada. Ela vira energia, e a maior parte sai pela respiração!
+Só que, comendo mal e sem treinar, o músculo vai junto e a força cai. O osso também pode enfraquecer. E aí um tombo bobo pode virar fratura.
+Agora olha essa aqui. Mesmo remédio, quase o mesmo peso a menos. Só que ela fez musculação e comeu direito. A força dela subiu!
+A balança mostra o mesmo número. O corpo, não.
+Caneta é remédio: só com médico. E o treino entra junto, desde o começo.
+Manda pra quem só olha a balança!
+
 ## Personagem escolhida (29/12): a perua do condomínio, com roupa de ginástica
 Arte: `personagens-virais/gordura-e-caneta/perua-academia-3-fases-2048x1152.jpg`. Três fases: antes (mais gordinha), magra sem treino (rosto "derretido", abatida) e magra com treino. Estilo pixelado, 16 bits ou um pouco mais. Pedido dele: bastante cena de fisiologia, do emagrecimento e da ação da tirzepatida.
 
