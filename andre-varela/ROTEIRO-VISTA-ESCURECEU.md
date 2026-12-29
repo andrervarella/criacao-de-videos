@@ -25,7 +25,7 @@ Agora, se você desmaiou, se foi no meio do esforço, se veio dor no peito, falt
 E manda pra quem levanta da cama no susto!
 
 ## Personagem
-Dorminhoco: uns 30 anos, black power gigante amassado de um lado, máscara de dormir na testa, olheira, camiseta branca com a logo da FTW, calça de pijama estampada e pantufa de bicho. Vai treinar do mesmo jeito que saiu da cama. Corpo proporcional.
+O dorminhoco foi recusado pelo André (28/12). Três artes para ele escolher em `personagens-virais/vista-escureceu/`: roqueiro oitentista, tia da hidro e nerd do terra. As cenas abaixo serão ajustadas ao escolhido.
 
 ## Cenas
 1. Pula da cama com o despertador; a tela fecha nas bordas e perde a cor.
