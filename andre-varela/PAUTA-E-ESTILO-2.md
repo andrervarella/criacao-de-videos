@@ -72,3 +72,7 @@ Também não quis os exóticos de fora da academia (circo, discoteca, viking): *
 Pediu "mais esquisitos": cara, corpo e mania bem estranhos (não bonitos nem sarados), sempre gente e na academia. Prancha: `seis-esquisitos-numerados.png`.
 
 Regra final dele: **a pessoa é esquisita (rosto, cabelo, corpo), a roupa é a comum de academia** (regata, camiseta, short, legging, tênis). Nada de fantasia. Prancha: `seis-esquisitos-roupa-de-treino-numerados.png`.
+
+### Referência: onda dos "personagens esquisitos" (pesquisa de 29/12/2026)
+Jean Phil, Benjamin Stachio, Archibald Brown e Derek Mercer (IA, desde 17/09/2026). O que funciona: corpo e cabelo absurdos + **cara séria, sem expressão** + lugar comum + um gesto que se repete + nenhuma explicação. Usar só a fórmula; não copiar cabelo, bigode, terno nem gesto deles.
+Fontes: sprites.ai/ai-characters e deepseek.com.br/quem-e-jean-phil. Quatro originais nossos: `personagens-virais/parou-de-treinar/quatro-serios-numerados.png` (no 1, tirar o desenho que saiu no peito da camiseta).
