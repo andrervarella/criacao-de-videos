@@ -68,3 +68,5 @@ Não usar: lista até o primeiro lugar, muro de tijolo como músculo, promessa d
 O André quer **gente, nunca animal nem criatura**, com visual bem exótico. Não quis: fortão da praia, rainha de bateria, sertanejo, nem a prancha com caramelo e pombo. Opções humanas em `personagens-virais/parou-de-treinar/seis-humanos-exoticos-numerados.png`.
 
 Também não quis os exóticos de fora da academia (circo, discoteca, viking): **o personagem tem que ser frequentador de academia, na academia**. Prancha: `seis-da-academia-numerados.png`.
+
+Pediu "mais esquisitos": cara, corpo e mania bem estranhos (não bonitos nem sarados), sempre gente e na academia. Prancha: `seis-esquisitos-numerados.png`.
