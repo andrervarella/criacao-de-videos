@@ -51,3 +51,13 @@ Cuidados: soltar gordura da célula não é o mesmo que emagrecer; no fim do dia
 
 ## Gancho (pedido do André, 28/12/2026)
 A primeira frase já é o problema que a pessoa sente ("Sabe aquela dor do lado da barriga..."), para ela se reconhecer. A primeira imagem mostra a mesma coisa. Situação, lugar ou público (km 5, Hyrox) só depois.
+
+## Ideias de três referências (29/12/2026, consulta opcional, esperando a escolha do André)
+Fontes: Reel DgtFNIoTGPM (@wilsonsabatini_personal, pixel art, 44 s) e prints de @rafaelaraujocn e @rodrigo_mansano_.
+- **Série com nome e número:** "Por dentro do corpo, episódio N", e o fim anuncia o próximo.
+- **Mais curto:** testar 45 a 55 s, com uma ideia por cena e troca a cada 2 a 4 s.
+- **Uma barra que segue o vídeo inteiro**, ligada ao problema (visão, fôlego, dor). Visual nosso; não copiar o painel de XP e nível dele.
+- **Vídeo de 7 s:** clipe já pronto em loop, uma frase de até 12 palavras e a explicação na legenda.
+- **Contraintuição com base:** gordura e abdominal. Nunca frase falsa para chocar.
+- **Para o André gravar:** o que observa antes de montar um treino; o que não faz e por quê; história de aluno, só com autorização.
+Não usar: lista até o primeiro lugar, muro de tijolo como músculo, promessa de venda.
