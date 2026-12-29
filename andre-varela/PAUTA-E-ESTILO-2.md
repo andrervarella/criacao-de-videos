@@ -25,6 +25,8 @@ Pedido do André: combinar o nosso esquema (narração, faixa técnica, ciência
 Dor de lado: feito em `reels/2026-12-28-dor-de-lado-correndo`, esperando a aprovação do André.
 Gordura e caneta: roteiros em `ROTEIRO-GORDURA-E-CANETA.md` (29/12).
 
+Parou de treinar: roteiro em `ROTEIRO-PAROU-DE-TREINAR.md`, escolhido pelo André em 29/12.
+
 Vista escureceu: roteiro em `ROTEIRO-VISTA-ESCURECEU.md`, escolhido pelo André em 28/12.
 
 ## Cãibra: base
