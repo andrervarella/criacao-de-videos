@@ -76,3 +76,5 @@ Regra final dele: **a pessoa é esquisita (rosto, cabelo, corpo), a roupa é a c
 ### Referência: onda dos "personagens esquisitos" (pesquisa de 29/12/2026)
 Jean Phil, Benjamin Stachio, Archibald Brown e Derek Mercer (IA, desde 17/09/2026). O que funciona: corpo e cabelo absurdos + **cara séria, sem expressão** + lugar comum + um gesto que se repete + nenhuma explicação. Usar só a fórmula; não copiar cabelo, bigode, terno nem gesto deles.
 Fontes: sprites.ai/ai-characters e deepseek.com.br/quem-e-jean-phil. Quatro originais nossos: `personagens-virais/parou-de-treinar/quatro-serios-numerados.png` (no 1, tirar o desenho que saiu no peito da camiseta).
+
+29/12, 18:26: o André respondeu "Ok" e logo pediu "mais alguns" nesse estilo sério. Prancha nova, números 5 a 10: `seis-serios-numerados.png`. Vídeo pausado até ele escolher. Narração já gravada, serve para qualquer personagem (o fim cita "a perna que você nunca treinou").
