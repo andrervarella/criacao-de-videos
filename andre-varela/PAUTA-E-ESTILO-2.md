@@ -23,7 +23,7 @@ Pedido do André: combinar o nosso esquema (narração, faixa técnica, ciência
 | Parou de treinar: o músculo some? | 10 semanas parado; em 5 semanas de volta, recuperou o nível de antes | Halonen et al., 2024, PubMed 39364857 | Um estudo, com iniciantes |
 
 Dor de lado: feito em `reels/2026-12-28-dor-de-lado-correndo`, esperando a aprovação do André.
-Próxima pauta pedida pelo André (28/12): **como a gordura é queimada**, no nosso estilo, com cenas de célula e fisiologia inspiradas num vídeo que ele citou (link ainda não chegou). Conferir a ciência antes de escrever.
+Gordura e caneta: roteiros em `ROTEIRO-GORDURA-E-CANETA.md` (29/12).
 
 Vista escureceu: roteiro em `ROTEIRO-VISTA-ESCURECEU.md`, escolhido pelo André em 28/12.
 
