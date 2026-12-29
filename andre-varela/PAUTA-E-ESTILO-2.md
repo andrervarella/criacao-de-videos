@@ -25,6 +25,8 @@ Pedido do André: combinar o nosso esquema (narração, faixa técnica, ciência
 Dor de lado: feito em `reels/2026-12-28-dor-de-lado-correndo`, esperando a aprovação do André.
 Próxima pauta pedida pelo André (28/12): **como a gordura é queimada**, no nosso estilo, com cenas de célula e fisiologia inspiradas num vídeo que ele citou (link ainda não chegou). Conferir a ciência antes de escrever.
 
+Vista escureceu: roteiro em `ROTEIRO-VISTA-ESCURECEU.md`, escolhido pelo André em 28/12.
+
 ## Cãibra: base
 Miller et al., 2022, J Athl Train, PMC8775277 (revisão): vários fatores, não uma causa só; alongar com calma é o tratamento na hora; "beba mais água" para todo mundo não é a melhor prevenção.
 
