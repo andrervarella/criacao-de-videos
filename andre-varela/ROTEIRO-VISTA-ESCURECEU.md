@@ -37,3 +37,18 @@ Lidas: as revisões PMC8103784 e PMC8160070 e o estudo PMC3966248 (por leitura a
 **Cuidados:** acima de uns 80% da carga máxima quase ninguém consegue não prender o ar (MacDougall 1992); por isso é dica, não proibição. Remédio de pressão, idade e desidratação também contam. Quem sente sempre deve investigar.
 **Saiu depois da checagem:** "espera um pouco pra andar" (base fraca).
 O chuveiro é comparação nossa.
+
+## Comparação com grandes instituições e especialistas (29/12/2026)
+| Fala | Quem confirma |
+|---|---|
+| Olho sente a falta de sangue | Dr. Stephen Juraschek (Harvard / Beth Israel), Live Science: a retina gasta muito oxigênio, então uma queda pequena já afeta a vista. É outro motivo, que soma com a pressão do olho |
+| Vasos da perna abrem | Dr. Wouter Wieling e colegas, Clinical Science 2007 (PubMed 17199559): abertura dos vasos no músculo que trabalha |
+| Coração acelera e vasos apertam | Mayo Clinic |
+| Senta ou deita | Mayo Clinic |
+| Mexer as pernas antes; contrair coxa e bumbum | Mayo Clinic Care Network (fala em panturrilha antes de sentar e em coxa, abdômen e glúteo) |
+| Solta o ar subindo, não prende | Mayo Clinic e Harvard Health |
+| Desmaio no esforço, coração disparado, dor no peito | American Heart Association, NINDS, Cleveland Clinic |
+| Apagou um olho só | Cleveland Clinic: qualquer perda súbita da visão é emergência |
+
+**Diferença:** Mayo, Harvard e Manual MSD explicam a queda pela gravidade, que segura sangue nas pernas. O vídeo fala só dos vasos abrindo. As duas coisas valem; na queda dos primeiros segundos, Wieling dá mais peso aos vasos.
+**Falta na narração (está só na legenda):** "se acontece sempre, investiga". Mayo e Juraschek recomendam. Universidade de Michigan (Kellogg): apagões repetidos de segundos ao levantar podem indicar inchaço do nervo do olho. Proposta feita ao André em 29/12, esperando o OK.
