@@ -70,3 +70,5 @@ O André quer **gente, nunca animal nem criatura**, com visual bem exótico. Nã
 Também não quis os exóticos de fora da academia (circo, discoteca, viking): **o personagem tem que ser frequentador de academia, na academia**. Prancha: `seis-da-academia-numerados.png`.
 
 Pediu "mais esquisitos": cara, corpo e mania bem estranhos (não bonitos nem sarados), sempre gente e na academia. Prancha: `seis-esquisitos-numerados.png`.
+
+Regra final dele: **a pessoa é esquisita (rosto, cabelo, corpo), a roupa é a comum de academia** (regata, camiseta, short, legging, tênis). Nada de fantasia. Prancha: `seis-esquisitos-roupa-de-treino-numerados.png`.
