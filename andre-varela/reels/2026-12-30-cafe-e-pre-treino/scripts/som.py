@@ -21,20 +21,21 @@ desce=lambda t,d=.8,g=.26:poe(tom(620,140,d,1.5,0),t,g)
 sobe=lambda t,d=.7,g=.18:poe(tom(220,880,d,1.6),t,g)
 def tombo_(a,b,v): poe(tom(900,140,.55,1.6,0),a+.35,.3); poe(tom(110,40,.4,5,0),b-.3,1.); poe(ruido(.2,6,6),b-.3,.9); [poe(ruido(.07,9,1),v+i*.05,1.) for i in range(3)]; poe(tom(90,40,.6,4,0),v+.05,.9)
 grilo=lambda t,g=.12:[poe(tom(4200,4300,.035,3,0),t+k*.05,g) for k in range(4)]
-gemido=lambda t,g=.3:(poe(tom(170,95,.38,2.2),t,g),poe(ruido(.25,4,5),t,g*.8))
-urro=lambda t,d,g=.4:poe(tom(150,105,d,.8)*(1+.45*np.sin(2*np.pi*31*tt(d))),t,g)
-[gemido(q) for q in(.15,1.5)]; [blip(q,600+i*40,.16) for i,q in enumerate(np.linspace(0,BAR-.2,6))]; [poe(tom(150,90,.18,3,0),q,.6) for q in(BAR+.2,BAR+.75,BAR+1.3)]
-acorde(BLO+.1,(988,1175,1480),.12); clica(BLO+.9); acorde(D('mil'),(659,784,988),.15); acorde(D('secava'),(784,988,1175,1568),.15); poe(tom(280,150,.5,3),SER,.22); poe(tom(160,900,1.,.6,0),BOR,.3); poe(sopro(1.),BOR+.05,2.)
-[urro(q,.55,.32) for q in(TRE+.1,TRE+.9,FOR+.2,FOR+.95)]; poe(tom(200,120,.4,3,0),EMB,.7); bolhas(GOR+.1,COB,300); acorde(D('cobertor'),(392,494,587),.16); sobe(FOR+.2,1.1,.13); poe(tom(260,170,.4,3),MAS+.1,.2)
-urro(BER+.05,EAG-BER-.1,.5); agua(BER,EAG,.25); poe(tom(900,900,.02,1,0),EAG,.0); poe(tom(420,210,.8,1.4,0),EAG+.15,.24); poe(tom(250,200,.3,3),D('nem',EAG),.28)
-poe(tom(330,440,.3,3,0),D('lado')-.1,.25); [poe(tom(300,520,.12,4,0),q,.22) for q in np.arange(NPU+.2,SAI,.27)]; poe(tom(220,90,.4,4),D('não',NPU),.28); cai(SAI+.2,CAI+.2); agua(CAI,ENE,.6); [poe(tom(70,45,.16,5,0),q,.7) for q in np.arange(CAI,ORD,.5)]; bip(ENE+.2,ORD)
-poe(tom(330,440,.4,3,0),D('primeiro')-.1,.25); poe(tom(260,140,.45,3),D('não',ISS),.24); [desce(q+.25,.5,.26) for q in(ROS,PER,BA2)]; [acorde(q,(523+i*80,659+i*80),.13) for i,q in enumerate((ROS,PER,BA2))]
-acorde(ENT+.6,(392,494,587),.15); [poe(tom(120,60,.12,5,0),q,.7) for q in np.arange(GAS+.1,MUS,.32)]; sobe(GAS+.2,.9,.14); acorde(D('semanas'),(523,659,784),.15); ferro(MUS+.25,.8); ferro(MUS+.95,.6); [poe(tom(120,60,.12,5,0),q,.7) for q in np.arange(CAM+.05,PRO,.26)]; bolhas(PRO+.1,INU,520); acorde(D('segurar'),(523,659,784),.15)
-poe(tom(280,120,.45,3),D('inútil'),.24); acorde(NAD,(523,659,784),.18); [urro(q,.5,.3) for q in(DEI+.1,DEI+.85)]; desce(AFI+.25,1.2,.28); urro(APA+.05,.85,.45); acorde(APA+.1,(523,659,784,1047),.2)
-[gemido(q) for q in(MAN+.2,MAN+1.3)]; acorde(D('mil',MAN),(784,988,1175),.15); [poe(ruido(.06,5,3),q,.9) for q in np.arange(PIZ+.35,PIZ+1.4,.21)]; poe(tom(240,120,.5,3),D('pizza')+.25,.24)
+gole_=lambda t,g=.3:[poe(tom(180+i*50,330+i*60,.09,3,0),t+i*.11,g) for i in range(3)]
+plim=lambda t,g=.13:acorde(t,(1047,1319,1568),g,.05,.2)
+gole_(.25); poe(tom(300,150,.4,3),D('energia')+.2,.2); acorde(QV-.7,(659,880,1175,1568),.14); gole_(QV+.1,.28); poe(tom(700,200,1.1,1.,0),QV+.4,.2)
+plim(D('cem')-.05); bolhas(XIC+.2,DES-.3,380,.1,.2); cai(DES+.2,PAS,.15); bolhas(PAS+.1,SAN,300,.15); agua(SAN,CER,.4); sobe(CER+.1,.9,.15)
+[poe(tom(420,300,.3,3,0),q,.15) for q in np.arange(LA+.3,SOQ-.2,.75)]; [clica(q) for q in(D('tampa'),)]; plim(D('encaixe',SOQ)); [poe(tom(260,170,.16,4,0),q,.24) for q in(D('recado',CON),D('não',CON),D('chega',CON))]
+[poe(ruido(.07,5,3),q,.8) for q in np.arange(AGO+.1,MES,.16)]; acorde(D('pré-treino'),(523,659,784,1047),.15); plim(D('mesma'))
+[poe(tom(320,620,.14,3,0),q,.2) for q in np.arange(ANI+.3,MIC,.62)]; [poe(tom(700,420,.12,4,0),q,.15) for q in np.arange(MIC+1.2,COM,.4)]; sobe(COM+.3,2.2,.13); plim(D('hora'))
+plim(D('foco')); plim(D('atenção')); [ferro(q,.45) for q in(TRE+.3,TRE+1.4)]; acorde(D('leve'),(523,659,784),.14)
+poe(tom(330,210,.5,3,0),D('demora'),.2); poe(ruido(.1,6,2),D('quebra'),1.); plim(D('quebra')+.05); bolhas(RIM,XIX,500,.15); cai(XIX,MET,.17,.1); desce(MET+.5,1.2,.2); acorde(D('metade'),(392,494,587),.14)
+blip(D('sete'),880,.18); blip(D('sete')+.15,880,.18); [grilo(q,.07) for q in(MEI+.1,MEI+1.)]; acorde(D('festa'),(784,988,1175,1568,1175,1568),.15,.09); poe(tom(330,440,.3,3,0),D('pode')-.05,.2)
+plim(D('duzentos')); acorde(D('quatrocentos'),(523,659,784,1047),.15); [poe(tom(70,45,.16,5,0),q,.7) for q in np.arange(GRA+.1,MAN,.55)]; plim(D('médico'))
+[poe(ruido(.07,5,3),q,.7) for q in np.arange(MAN+.2,REC-.1,.16)]; [grilo(q,.08) for q in(REC+.1,REC+.8)]; poe(tom(300,120,.6,3),D('dorme')+.2,.22); acorde(T-.7,(784,1047,1319),.12)
 fx/=max(1,abs(fx).max())
 voz=le(A+'/'+CFG['narr']); voz=np.pad(voz,(0,max(0,n-len(voz))))[:n]
-m0=le(A+'/musica.mp3'); BPM=108; cp=int(int((len(m0)/SR-.1)/(240/BPM))*240/BPM*SR); cf=int(.05*SR); m0=m0[:cp+cf]; mus=np.zeros(n+cp+2*cf); g=np.ones(len(m0)); g[:cf]=np.linspace(0,1,cf); g[-cf:]=np.linspace(1,0,cf)
+m0=le(A+'/musica.mp3'); BPM=118; cp=int(int((len(m0)/SR-.1)/(240/BPM))*240/BPM*SR); cf=int(.05*SR); m0=m0[:cp+cf]; mus=np.zeros(n+cp+2*cf); g=np.ones(len(m0)); g[:cf]=np.linspace(0,1,cf); g[-cf:]=np.linspace(1,0,cf)
 for q in range(0,n,cp): L=min(len(m0),len(mus)-q); mus[q:q+L]+=(m0*g)[:L]
 mus=mus[:n]; rms=lambda x:np.sqrt(np.mean(x[abs(x)>1e-3]**2)); env=np.convolve(np.abs(voz),np.ones(4800)/4800,'same'); duck=1-.35*np.clip(env/.05,0,1)
 voz*=.13/rms(voz); mus*=.024/rms(mus); mix=voz+mus*duck+fx*.16

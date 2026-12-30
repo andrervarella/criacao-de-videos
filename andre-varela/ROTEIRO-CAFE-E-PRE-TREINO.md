@@ -1,5 +1,5 @@
 # O caminho do café e do pré-treino (escolhido pelo André em 30/12/2026, 14:22)
-Um vídeo só, com os dois: a bebida e o pote. Roteiro em rascunho, esperando o André.
+Um vídeo só, com os dois: a bebida e o pote. **Feito em 30/12:** `reels/2026-12-30-cafe-e-pre-treino` (a fala final está na legenda do vídeo e em `audio/palavras.json`; o rascunho abaixo tem um número de cafezinho que foi corrigido).
 
 ## Fala (rascunho)
 Café não te dá energia! Então por que você acorda? Bora seguir esse gole!

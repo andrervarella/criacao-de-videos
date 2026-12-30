@@ -1,8 +1,8 @@
 # Motor do vídeo: personagem em qualidade cheia (24 quadros), corpo por dentro em pixel grande (12 quadros)
-from base import *; from dentro import *
+from base import *
 def D(p,a=0): return dep(p,a)
 c=lambda n,t,*a,**k:tela(clipe(n,t),*a,**k)
-IMG={n:cv2.imread(R+'/arte/'+n+'.jpg')[:,:,::-1].copy() for n in('barriga','dupla')}
+IMG={}
 VM=(196,30,44); RX_=(120,60,200); VD=(40,130,70); ESC=(20,12,30)
 def chip(f,s,x,y,cor,t,t0,k=9):
     if t>=t0: cola(f,texto(s,k,(255,255,255) if cor!=AMAR else ESC,cor),x,y+(-12 if t-t0<.06 else 0))
