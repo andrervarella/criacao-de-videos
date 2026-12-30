@@ -56,3 +56,14 @@ Não dizer: que whey cura ou evita sarcopenia, nem que todo idoso precisa de whe
 - O pote do 100% Whey 900 g e a coqueteleira da FTW aparecem sempre com ela.
 - Coqueteleira: Transparente Tampa Preta 600 ml com logo FTW (ftw.com.br/products/coqueteleira-transparente-tampa-preta-600ml-ftw), porque deixa ver o shake.
 - Fala 1 passa para ela; o homem 1 entra no "Ué, e o resto?".
+
+---
+## Trecho a acrescentar (pedido do André, 30/12/2026, 16:30): personagem homem novo + curiosidade do leite
+Personagens: `personagens-virais/whey/opcoes-whey-homens-21-a-26.jpg` (originais; os prints de marcelpectoral e captainpopayo foram só inspiração de atitude). Esperando a escolha.
+
+| Curiosidade | Fonte | Limite |
+|---|---|---|
+| 1 kg de whey concentrado pede uns 110 a 170 L de soro (WPC-70 e WPC-80; soro com 0,6 a 0,8% de proteína) | Jayaprakasha e Yoon 2005, animbiosci.org/upload/pdf/18_68.pdf | Soro é 85 a 95% do leite, então dá mais de 100 L de leite. Dizer "mais de cem litros". O mesmo leite também vira queijo |
+| Uma dose de 30 g = soro de uns 4 L de leite (3,3 a 5,1 L de soro) | conta com os números acima | aproximado |
+| O soro era descartado ou dado a porcos | agrilifetoday.tamu.edu; foodprint.org | |
+| O corpo renova 300 a 400 g de proteína por dia e come 50 a 80 g; recicla quase tudo | PubMed 22139560 | |
