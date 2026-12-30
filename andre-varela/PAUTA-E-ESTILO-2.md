@@ -51,6 +51,11 @@ Caminho: adrenalina sobe e insulina baixa; enzimas (ATGL e HSL) quebram a gota d
 Destino: 84% da massa sai como CO2 pela respiração e 16% como água; 10 kg de gordura pedem 29 kg de oxigênio (Meerman e Brown, BMJ 2014, PubMed 25516540; é cálculo).
 Cuidados: soltar gordura da célula não é o mesmo que emagrecer; no fim do dia manda o gasto maior que o consumo. Respirar mais rápido parado não emagrece. A célula murcha, não some.
 
+## Corpo por dentro: cena nova em cada vídeo (correção do André, 29/12/2026)
+- **Não repetir** entre vídeos: fibra listrada, mitocôndria laranja, vaso reto em pixel, bolinhas coloridas de proteína. Ele achou repetido e genérico.
+- **O que ele aprovou:** gordura e músculo com rosto, em desenho detalhado e animado (`reels/2026-12-29-mil-abdominais/arte/corte.jpg`).
+- Cada cena mostra o que é específico daquele tema: que lugar do corpo, quem faz o quê. Antes de montar, conferir se a cena já apareceu em outro vídeo.
+
 ## Gancho (pedido do André, 28/12/2026)
 A primeira frase já é o problema que a pessoa sente ("Sabe aquela dor do lado da barriga..."), para ela se reconhecer. A primeira imagem mostra a mesma coisa. Situação, lugar ou público (km 5, Hyrox) só depois.
 
@@ -92,6 +97,6 @@ Fontes: sprites.ai/ai-characters e deepseek.com.br/quem-e-jean-phil. Quatro orig
 | Tema | Base | Personagem proposto (esperando o André) |
 |---|---|---|
 | 30 dias de academia por dentro | falta pesquisar | novato de pescoço fino, orelha de abano e olho saltado |
-| Mil abdominais secam a barriga? | conferida | tiozão de monocelha, queixo triplo e topete lambido |
+| Mil abdominais secam a barriga? | **feito em 29/12** | Projeto verão e Blogueira |
 | Bolha ou calo na barra | conferida, roteiro em rascunho | mulher de mãozona, dentuça e cabelo em pé |
 | Vista escureceu ao puxar peso | falta pesquisar | careca narigudo que vai ficando roxo |
