@@ -23,3 +23,30 @@ Manda pra quem toma whey... e falta no treino!
 
 **Não dizer:** que whey emagrece, que é obrigatório ou que o resto "vai pro lixo".
 **Cenas novas:** não repetir estômago, intestino, fígado nem músculo do café e dos abdominais.
+
+---
+# VERSÃO 2 (30/12/2026): com o público mais velho. ESTA VALE, a fala acima é antiga
+Pedido do André: além do caminho, mostrar o benefício e a necessidade de proteína para os mais velhos.
+Elenco: homem 1 (magrelo), senhor 7 (sobrancelhas brancas), mulheres 15 (loira forte) e 16 (senhora elegante). As duas mulheres são a minha leitura de "mulher 1 e mulher 2"; confirmar com ele.
+
+## Fala
+1. (homem 1) Você toma vinte gramas de proteína... e só umas duas viram músculo novo nas primeiras horas! Ué, e o resto? Bora seguir esse shake!
+2. No estômago, a proteína começa a ser cortada. No intestino, vira pedacinhos: os aminoácidos! E o whey é ligeiro: em uma hora, o sangue já tá cheio deles.
+3. Só que tem pedágio! Intestino e fígado seguram quase metade, pra se renovar. O resto roda o corpo todo.
+4. (mulher 15) E no músculo? A leucina aperta o botão, e o treino deixa ele com muito mais fome de proteína!
+5. (senhor 7) Agora, olha esse senhorzinho! Com a idade, o músculo fica meio surdo: chega a mesma proteína, e ele responde menos. Pra acordar, precisa de mais em cada refeição: se pro novinho bastam uns dezessete gramas, pra ele são uns vinte e oito!
+6. (mulher 16) Só que muita gente mais velha vive de café com pão e sopinha. Aí o whey ajuda: é fácil de tomar e completa o que faltou no prato.
+7. (15, 7 e 16 treinando) Mas sozinho não faz milagre! É proteína com treino de força. Isso ajuda a levantar da cadeira, subir escada e continuar independente.
+8. Tem problema no rim? Fala com o médico antes!
+9. Manda pra quem toma whey e falta no treino... ou pro seu pai e pra sua mãe!
+
+## Checagem da parte nova
+| Ponto | Fonte | Limite |
+|---|---|---|
+| Acima de 65 anos: pelo menos 1 a 1,2 g/kg por dia; mais em quem treina ou está doente | PROT-AGE 2013 (PubMed 23867520); ESPEN 2014 (PMC4208946) | vários autores têm vínculo com a indústria |
+| Por refeição: 0,40 g/kg no idoso e 0,24 no jovem; em 70 kg, 28 g e 17 g | Moore 2015 (PubMed 25056502) | homens; médias com variação grande; p=0,055 por peso corporal, p<0,01 por massa magra |
+| Whey com treino de força melhora massa e força em quem tem sarcopenia | PMC10421506 (2023) | |
+| Em idosos em geral o ganho é pequeno, mais em força de perna; massa magra melhora quando junta treino | PubMed 41228181; PubMed 39303495 | uma revisão (PubMed 37196876) não viu ganho de massa nem força com whey sozinho. Por isso "sozinho não faz milagre" |
+| Doença renal grave sem diálise pode precisar limitar proteína | PROT-AGE 2013 | |
+
+Não dizer: que whey cura ou evita sarcopenia, nem que todo idoso precisa de whey. O rótulo da FTW não indica para gestantes, lactantes e crianças.
