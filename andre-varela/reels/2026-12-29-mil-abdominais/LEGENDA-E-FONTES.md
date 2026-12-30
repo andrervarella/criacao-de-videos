@@ -35,3 +35,5 @@ O André achou repetidas as cenas da fibra. Refazer `saida`, `vaso`, `energia`, 
 4. Homem sem pele agachando, com vários músculos fazendo força.
 5. Prato, intestino e o músculo comendo os aminoácidos.
 Base: PMC7767423 (adrenalina, lipases e albumina).
+
+Prancha v2 (30/12, "Melhorou"): seguir `arte/prancha-cenas-novas-v2.jpg`. Corrigir na arte final: cena 3, músculo fino atrás de toda a gordura e gotas saindo da barriga pelos vasos (não pelos ossos); cena 4, acender também as costas; cena 5, aminoácidos saindo do intestino, não do estômago.

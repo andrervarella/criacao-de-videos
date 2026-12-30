@@ -54,6 +54,7 @@ Cuidados: soltar gordura da célula não é o mesmo que emagrecer; no fim do dia
 ## Corpo por dentro: cena nova em cada vídeo (correção do André, 29/12/2026)
 - **Não repetir** entre vídeos: fibra listrada, mitocôndria laranja, vaso reto em pixel, bolinhas coloridas de proteína. Ele achou repetido e genérico.
 - **O que ele aprovou:** gordura e músculo com rosto, em desenho detalhado e animado (`reels/2026-12-29-mil-abdominais/arte/corte.jpg`).
+- **Corpo e músculo normais** (30/12/2026): ele achou bizarro o homem sem pele e o músculo com rosto na coxa. O que melhorou: personagem em raio X transparente, fundo azul-escuro, pixel art limpa, osso branco e só o músculo do assunto aceso (`reels/2026-12-29-mil-abdominais/arte/prancha-cenas-novas-v2.jpg`). Rosto só nas células de gordura e no músculo berrando do corte.
 - Cada cena mostra o que é específico daquele tema: que lugar do corpo, quem faz o quê. Antes de montar, conferir se a cena já apareceu em outro vídeo.
 
 ## Gancho (pedido do André, 28/12/2026)
