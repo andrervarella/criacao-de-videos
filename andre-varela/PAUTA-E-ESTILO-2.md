@@ -82,3 +82,16 @@ Fontes: sprites.ai/ai-characters e deepseek.com.br/quem-e-jean-phil. Quatro orig
 **Aprovado em 29/12/2026, 18:52: nº 9, o Cogumelo.** Estilo que ele aprovou para figurões: humano esquisito, corpo e cabelo absurdos, cara séria, roupa comum de treino, na academia.
 
 **Limite do exagero (29/12/2026):** cabelo, rosto e bigode podem ser absurdos, mas **coxa e quadril têm tamanho normal**. Corpo bufante demais ele não quer.
+
+## Segunda pesquisa de esquisitos e próximos temas (29/12/2026, 22:40)
+**Referência que o André mandou:** instagram.com/reel/DhDjDtxsAjZ (@morbid.virus, 13 s). Careca de cabeça pontuda, narigão caído, bocão, bigodinho ralo, rugas; berra fazendo remada. Close no rosto (0 a 3 s), corpo inteiro (3 a 6 s), volta ao grito (6 a 10 s) e corte seco para um patinho de borracha na máquina.
+**Aproveitar:** começar com o rosto ocupando a tela, careta de esforço máximo, corte para objeto bobo. **Não aproveitar:** o rosto dele, o patinho e o tronco gigante com perna fina.
+**Outros:** @oreidoscortsofc (corte de cabelo num velho narigudo, 21,3 mi), @dada_ahoufe_ (susto na câmera, 16,9 mi), @face_witness (rosto montado em retrato falado, "deixaria ele entrar?", 4,2 mi), Benjamin Stachio.
+**Padrão:** rosto absurdo fazendo coisa comum, bem de perto, som real da ação e final sem explicação.
+
+| Tema | Base | Personagem proposto (esperando o André) |
+|---|---|---|
+| 30 dias de academia por dentro | falta pesquisar | novato de pescoço fino, orelha de abano e olho saltado |
+| Mil abdominais secam a barriga? | conferida | tiozão de monocelha, queixo triplo e topete lambido |
+| Bolha ou calo na barra | conferida, roteiro em rascunho | mulher de mãozona, dentuça e cabelo em pé |
+| Vista escureceu ao puxar peso | falta pesquisar | careca narigudo que vai ficando roxo |
