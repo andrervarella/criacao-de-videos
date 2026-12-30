@@ -1,8 +1,10 @@
-# O caminho do whey, do copo ao músculo (30/12/2026, 81 s)
+# O caminho do whey, do copo ao músculo (30/12/2026, 94 s)
 Principal: mulher 15 (loira forte), com o pote 100% Whey 900 g sabor Leite e a coqueteleira transparente da FTW. Também: homem 1, senhor 7 e mulher 16.
 
 ## Legenda
 Pra onde vai o seu whey? 🥛💪
+
+Whey é o soro que sobra do queijo. Pra fazer 1 kg, vai mais de 100 litros de leite! E antigamente muito desse soro ia pro lixo... ou pro porco 🐷
 
 De 20 g de proteína do leite, só umas 2 g viram músculo novo nas primeiras horas. E o resto não foi jogado fora:
 
@@ -32,6 +34,7 @@ Tabelas em `../../ROTEIRO-CAMINHO-DO-WHEY.md`. O "2 g de 20 g" veio de caseína 
 ## Gasto
 vidIQ: 36 em personagens, 132 em artes, 240 em clipes (a cena da leucina foi refeita porque saiu com cara brava; a do treino, porque os idosos estavam em cima de caixotes). ElevenLabs: 651 na fala; a transcrição indicou 165. PixelLab: 10 gerações.
 Versão 2 (pedido do André): trecho "proteína do whey ou da comida, suplemento não substitui comida, alimentação equilibrada". Mais 12 do vidIQ (`arte/comidas.png`) e 118 do ElevenLabs; emenda em `scripts/emenda.py`.
+Versão 3: homens 24 (queijaria) e 26 (fazenda) com a curiosidade do leite, logo depois de "E o resto?". Mais 72 do vidIQ e 112 do ElevenLabs; emenda em `scripts/emenda2.py`. A boca do 24 veio vermelha e foi recolorida para o tom natural (evitar caricatura racista).
 
 ## Aprendizado
 - Bolinha "determinada" sai com cara de brava: pedir olhos redondos, sem sobrancelha.
@@ -39,4 +42,4 @@ Versão 2 (pedido do André): trecho "proteína do whey ou da comida, suplemento
 - Na capa com produto, não usar frase que pareça falar mal dele ("só 2 g viram músculo").
 
 ## Não reaproveitar em outro vídeo
-Cenas do corpo: `colar`, `jardim`, `pedagio`, `botao`, `senhor`.
+Cenas do corpo: `colar`, `jardim`, `pedagio`, `botao`, `senhor`. Também não repetir `queijo` e `fazenda`.
