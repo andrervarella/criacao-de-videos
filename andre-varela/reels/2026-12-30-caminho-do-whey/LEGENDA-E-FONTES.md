@@ -1,0 +1,39 @@
+# O caminho do whey, do copo ao músculo (30/12/2026, 70 s)
+Principal: mulher 15 (loira forte), com o pote 100% Whey 900 g sabor Leite e a coqueteleira transparente da FTW. Também: homem 1, senhor 7 e mulher 16.
+
+## Legenda
+Pra onde vai o seu whey? 🥛💪
+
+De 20 g de proteína do leite, só umas 2 g viram músculo novo nas primeiras horas. E o resto não foi jogado fora:
+
+1️⃣ no estômago e no intestino, a proteína é cortada em pedacinhos, os aminoácidos
+2️⃣ intestino e fígado seguram quase metade, pra se renovar
+3️⃣ o que sobra roda o corpo inteiro
+4️⃣ no músculo, a leucina dá a largada, e o treino deixa ele com mais fome de proteína
+
+👵👴 Com a idade, o músculo responde menos. Numa pessoa de 70 kg, um jovem se resolve com uns 17 g por refeição. O mais velho precisa de uns 28 g.
+
+O whey ajuda porque é fácil de tomar e completa o que faltou no prato. Se a comida já dá conta, talvez você nem precise. E sozinho ele não faz milagre: é proteína com treino de força.
+
+Tem problema no rim, alergia ao leite ou alguma doença? Fala com o médico ou com a nutricionista antes.
+
+Manda pra quem toma whey e falta no treino... ou pro seu pai e pra sua mãe ❤️
+
+Parceria com a FTW Suplementos
+
+#whey #proteina #musculação #terceiraidade #personaltrainer
+
+## Fontes e cuidados
+Tabelas em `../../ROTEIRO-CAMINHO-DO-WHEY.md`. O "2 g de 20 g" veio de caseína (proteína do leite), em 12 homens jovens em repouso, em 5 h: por isso a tela diz "proteína do leite". 17 g e 28 g valem para 70 kg (0,24 e 0,40 g/kg, Moore 2015, só homens).
+- **Publicidade:** o André presta serviço para a FTW e o produto aparece o vídeo todo. Marcar "parceria paga".
+
+## Gasto
+vidIQ: 36 em personagens, 132 em artes, 240 em clipes (a cena da leucina foi refeita porque saiu com cara brava; a do treino, porque os idosos estavam em cima de caixotes). ElevenLabs: 651 na fala; a transcrição indicou 165. PixelLab: 10 gerações.
+
+## Aprendizado
+- Bolinha "determinada" sai com cara de brava: pedir olhos redondos, sem sobrancelha.
+- Pote parado: `scripts/rotulo.py` conserta as letrinhas e `cena.py` cola o desenho nítido por cima em todos os quadros.
+- Na capa com produto, não usar frase que pareça falar mal dele ("só 2 g viram músculo").
+
+## Não reaproveitar em outro vídeo
+Cenas do corpo: `colar`, `jardim`, `pedagio`, `botao`, `senhor`.

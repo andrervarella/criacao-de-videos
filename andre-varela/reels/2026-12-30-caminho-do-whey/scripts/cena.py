@@ -1,69 +1,71 @@
-# O caminho do café e do pré-treino: a mulher do cafezinho (2) e o homem do pré-treino (6)
+# O caminho do whey, do copo ao músculo: loira forte (principal), magrelo, senhor das sobrancelhas e senhora elegante
 from comum import *
-QV=D('quer'); XIC=D('uma'); DES=D('ela',XIC); PAS=D('passa'); SAN=D('e',PAS); CER=D('e',D('sangue')); LA=D('lá'); SOQ=D('só',LA); CON=D('o',D('encaixe')); AGO=D('agora'); MES=D('a',D('pré-treino')); ANI=D('a',D('café',MES)); MIC=D('já'); COM=D('a',D('poucos')); FOC=D('aí'); TRE=D('e',D('atenção')); DEM=D('só',D('leve')); FIG=D('o',D('embora')); RIM=D('o',FIG+.1); XIX=D('e',RIM); MET=D('em',XIX); SET=D('tomou'); MEI=D('à',SET); QUA=D('e',D('festa')); ADU=D('adulto'); SOM=D('somando'); GRA=D('tá',SOM); MAN=D('e',D('médico')); REC=D('e',MAN+1)
-ida=lambda t,v=1.: (lambda q:q if q<3.9 else 7.8-q)((t*v)%7.8)
-P=cv2.imread(R+'/arte/homem-pote.jpg')[:,:,::-1].copy(); _q=clipe('homem',0); _h,_w=_q.shape[:2]; P=cv2.resize(P,(_w,_h),interpolation=cv2.INTER_AREA).astype(np.float32); _k=_w/1152
-_m=np.zeros((_h,_w),np.uint8); cv2.fillPoly(_m,[(np.array([(905,1400),(975,1385),(1152,1440),(1152,1700),(1075,1730),(1010,1880),(800,1880),(712,1790),(790,1540)])*_k).astype(np.int32)],255); _m=cv2.GaussianBlur(_m,(0,0),2.5)[:,:,None]/255.
-def homem(t,*a): q=clipe('homem',t); return tela((q*(1-_m)+P*_m).astype(np.uint8),*a)   # rótulo sempre igual ao da foto oficial
-def gole(t): return c('mulher',np.interp(t,(0,D('ele')),(.0,1.6)),1.05+.10*seg(t,0,D('ele')),.55,.25)
-def acorda(t): return c('mulher',np.interp(t,(D('ele'),QV-.35,QV),(2.2,3.75,3.96)),1.35+.12*seg(t,D('ele'),QV),.6,.20)
-def segue(t): k=sm(seg(t,QV+.2,XIC)); return c('desce',np.interp(t,(QV,XIC),(0,1.6)),1.15+1.0*k,.55,.22+.26*k)
-def xicara(t): return c('tipos',.1+ida(t-XIC),1.42+.06*seg(t,XIC,DES),.5,.17)
-def estomago(t): return c('desce',.4+(t-DES)*1.0,1.75,.62,.60)
-def intestino(t): k=sm(seg(t,SAN,SAN+.6)); return c('desce',1.7+(t-PAS)*.85,1.8-.1*k,.55+.15*k,.80-.22*k)
-def cerebro(t): k=sm(seg(t,CER,CER+1.0)); return c('desce',ida(t-CER+.3),1.6+.5*k,.66-.18*k,.55-.42*k)
-def recado(t): return c('neuronio',ida(t-LA+.0,.9),1.35-.05*seg(t,LA,SOQ),.5,.16)
-def tampa(t): k=sm(seg(t,SOQ,SOQ+.45)); return c('neuronio',ida(t-LA,.9),1.35+.35*k,.5-.12*k,.16+.32*k)
-def naochega(t): return c('neuronio',ida(t-LA,.9),1.03+.05*seg(t,CON,AGO),.5,.5)
-def pre(t): return homem(ida(t-AGO,1.2),1.03+.05*seg(t,AGO,MES),.6,.6)
-def mesma(t): return homem(ida(t-AGO,1.2),1.55,.52,.24)
-def anidra(t): return c('tipos',ida(t-ANI,1.1),1.45+.05*seg(t,ANI,MIC),.5,.5)
-def micro(t): return c('tipos',np.interp(t,(MIC,COM),(.2,3.9)),1.45+.06*seg(t,MIC,COM),.55,.86)
-def pico(t): return c('treino',ida(t-COM),1.02+.04*seg(t,COM,FOC),.5,.45)
-def foco(t): return c('treino',1.2+ida(t-FOC,.9)*.65,2.0+.12*seg(t,FOC,TRE),.51,.10)
-def leve(t): return c('treino',ida(t-TRE),1.22,.5,.22)
-def demora(t): return c('figado',np.interp(t,(DEM,FIG),(.45,1.3)),1.75,.62,.10)
-def figado(t): return c('figado',np.interp(t,(FIG,RIM),(1.3,2.8)),1.35,.5,.10)
-def rim(t): return c('figado',.3+(t-RIM)*1.2,1.5,.5,.64)
-def xixi(t): return c('figado',.9+(t-XIX)*1.2,1.7,.5,.95)
-def metade(t): return c('figado',ida(t-MET+.2),1.3,.5,.10)
-def sete(t): return homem(ida(t-SET,1.3),1.12,.6,.75)
-def meianoite(t): z=sm(seg(t,D('festa')-.2,D('festa')+.2)); return c('cama',ida(t-MEI,1.1),1.03+.35*z,.5-.0*z,.2+.12*z)
-def quanto(t): return c('mulher',np.interp(t,(QUA,ADU),(3.6,3.96)),1.5,.62,.18)
-def pode(t): return c('mulher',.6+ida(t-ADU,.55)*.6,1.03,.5,.2)
-def medico(t): return c('treino',ida(t-GRA,1.),2.1+.1*seg(t,GRA,MAN),.55,.33)
-def manda(t): return homem(ida(t-MAN,1.3),1.2,.6,.8)
-def reclama(t): return c('cama',np.interp(t,(REC,T),(2.0,3.95)),1.15+.40*sm(seg(t,REC,T)),.5,.50)
-ROT=[(0,gole),(D('ele'),acorda),(QV,segue),(XIC,xicara),(DES,estomago),(PAS,intestino),(CER,cerebro),(LA,recado),(SOQ,tampa),(CON,naochega),(AGO,pre),(MES,mesma),(ANI,anidra),(MIC,micro),(COM,pico),(FOC,foco),(TRE,leve),(DEM,demora),(FIG,figado),(RIM,rim),(XIX,xixi),(MET,metade),(SET,sete),(MEI,meianoite),(QUA,quanto),(ADU,pode),(GRA,medico),(MAN,manda),(REC,reclama)]
+DU=D('só'); UE=D('ué'); BO=D('bora'); ES=D('no',BO); IN=D('no',ES); LI=D('e',D('aminoácidos')); PE=D('só',LI); QU=D('quase'); RE=D('o',D('renovar')); MU=D('e',D('inteiro')); LE=D('a',D('no',MU)); TR=D('e',D('construir')); AG=D('agora'); ID=D('com',AG); AC=D('pra',D('menos',ID)); NO=D('se',AC); EL=D('pra',NO); CA=D('só',EL); CF=D('café'); AI=D('aí'); MA=D('mas'); FO=D('é',MA); RI=D('tem',FO); FI=D('manda'); PM=D('ou',FI)
+ida=lambda t,v=1.,a=0.,b=4.4:a+(lambda q:q if q<b-a else 2*(b-a)-q)((t*v)%(2*(b-a)))
+POT=[(135,75),(160,58),(300,52),(440,60),(470,80),(468,155),(462,160),(462,178),(500,215),(518,260),(518,740),(500,785),(460,805),(300,812),(120,800),(85,775),(68,735),(68,260),(90,210),(130,180),(142,165),(133,150)]
+def _fixa(n,arte,masc):   # o pote fica parado: usa sempre o desenho nítido, com as letras certas
+    q=clipe(n,0); h,w=q.shape[:2]; A=cv2.resize(arte,(w,h),interpolation=cv2.INTER_AREA).astype(np.float32); m=np.zeros(arte.shape[:2],np.uint8); cv2.fillPoly(m,[np.int32(masc)],255); m=cv2.GaussianBlur(cv2.resize(m,(w,h),interpolation=cv2.INTER_AREA),(0,0),1.2)[:,:,None]/255.; return A,m
+_L=cv2.imread(R+'/arte/loira-pote.jpg')[:,:,::-1]; _pl=np.float32(POT)+(540,1100)
+_e=474/757; _pt=(_pl-_pl.min(0))*_e+(861,1280); _M=np.float32([[_e,0,861-_pl[:,0].min()*_e],[0,_e,1280-_pl[:,1].min()*_e]]); _T=cv2.warpAffine(_L,_M,(1152,2048),flags=cv2.INTER_AREA)
+_me=cv2.imread(R+'/arte/mesa.jpg')[:,:,::-1]; FX={'loira':_fixa('loira',_L,_pl),'trio':_fixa('trio',_T,_pt)}
+def cf(n,t,*a): A,m=FX[n]; return tela((clipe(n,t)*(1-m)+A*m).astype(np.uint8),*a)
+def gancho(t): return cf('loira',np.interp(t,(0,DU),(.35,1.9)),1.03+.02*t,.5,.3)
+def duas(t): return cf('loira',np.interp(t,(DU,UE),(2.0,4.4)),1.06+.04*seg(t,DU,UE),.38,.35)
+def ue(t): return c('magrelo',np.interp(t,(UE,BO),(2.9,4.4)),1.12,.55,.25)
+def segue(t): k=sm(seg(t,BO+.1,ES)); return cf('loira',ida(t-BO,1.,0,1.6),1.1+2.4*k,.5-.32*k,.3-.02*k)
+def colar(t): return c('colar',np.interp(t,(ES,IN),(.1,3.9)),1.12-.10*sm(seg(t,ES,IN)),.5,.42)
+def jardim(t): return c('jardim',(t-IN)*1.,1.03+.10*seg(t,IN,LI),.4,.4)
+def vaso(t): k=sm(seg(t,LI,LI+.7)); return c('jardim',ida(t-LI+3.3),1.15+.55*k,.4+.25*k,.4+.55*k)
+def pedagio(t): return c('pedagio',ida(t-PE),1.42+.05*seg(t,PE,QU),.42,.04)
+def metade(t): return c('pedagio',ida(t-PE),1.75,.52,.16)
+def roda(t): k=sm(seg(t,RE+.4,MU)); return c('pedagio',ida(t-RE),1.35+.35*k,.5+.32*k,.80-.02*k)
+def pergunta(t): return c('botao',.0+.12*seg(t,MU,LE),1.05,.5,.4)
+def leucina(t): return c('botao',np.interp(t,(LE,D('botão'),TR),(.12,.62,2.4)),1.25+.25*sm(seg(t,LE,D('botão')))-.3*sm(seg(t,D('bora',LE),TR)),.46,.46)
+def fome(t): return c('botao',ida(t-TR,1.,2.2,4.4),1.45,.3+.35*seg(t,TR,AG),.58-.1*seg(t,TR,AG))
+def senhor(t): return c('senhor',ida(t-AG),1.03,.5,.3)
+def surdo(t): k=sm(seg(t,ID+.1,ID+.9)); return c('senhor',ida(t-ID,1.,.1,2.3),1.05+1.25*k,.5-.27*k,.3+.27*k)
+def acorda(t): return c('senhor',np.interp(t,(AC,D('acordar')+.2,NO),(2.5,3.4,4.4)),2.5,.23,.57)
+def novinho(t): return c('magrelo',ida(t-NO,.8,3.5,4.4),1.15,.55,.25)
+def dele(t): return c('senhor',ida(t-EL),1.18,.6,.2)
+def mesa(t): return c('mesa',np.interp(t,(CA,CF),(.1,1.9)),1.04,.4,.3)
+def cafe(t): return c('mesa',ida(t-CF),2.0,.18,.98)
+def ajuda(t): return c('mesa',np.interp(t,(AI,AI+1.9,MA),(2.2,4.1,4.4)),1.03+.12*sm(seg(t,AI+1.2,MA)),.75,.75)
+def milagre(t): return cf('loira',ida(t-MA,.9,2.6,4.4),1.3,.62,.2)
+def treino(t): return cf('trio',np.interp(t,(FO,D('ajuda',FO),D('cadeira'),RI),(0,1.05,2.0,4.4)),1.02,.5,.5)
+def rim(t): return cf('loira',ida(t-RI,.9,2.6,4.4),1.05,.5,.3)
+def falta(t): return c('magrelo',np.interp(t,(FI,PM),(.2,2.6)),1.05,.5,.3)
+def familia(t): return cf('trio',ida(t-PM,1.,2.7,4.4),1.02,.5,.5)
+ROT=[(0,gancho),(DU,duas),(UE,ue),(BO,segue),(ES,colar),(IN,jardim),(LI,vaso),(PE,pedagio),(QU,metade),(RE,roda),(MU,pergunta),(LE,leucina),(TR,fome),(AG,senhor),(ID,surdo),(AC,acorda),(NO,novinho),(EL,dele),(CA,mesa),(CF,cafe),(AI,ajuda),(MA,milagre),(FO,treino),(RI,rim),(FI,falta),(PM,familia)]
 PAL_={}
-TEC=[(XIC+1.3,DES,'XÍCARA DE 150 ML','varia de 80 a 150 mg'),(PAS+.1,CER,'ABSORÇÃO','quase tudo em uns 45 min'),(LA+.6,SOQ,'ADENOSINA','o recado de sono'),(SOQ+.5,CON,'RECEPTOR','o encaixe do recado'),(ANI+.4,MIC,'CAFEÍNA ANIDRA','a mesma, só que sem água'),(MIC+.9,COM,'MICROENCAPSULADA','libera mais devagar'),(FOC+.3,TRE,'ATENÇÃO E VIGILÂNCIA','o cérebro fica mais ligado'),(TRE+.3,DEM,'PERCEPÇÃO DE ESFORÇO','o mesmo treino pesa menos'),(FIG+.2,RIM,'METABOLISMO','a enzima CYP1A2 quebra')]
-MR=(120,66,34); LAR=(232,120,30)
+TEC=[(ES+.4,IN,'ENZIMAS','cortam a proteína'),(D('aminoácidos')-.1,LI,'AMINOÁCIDOS','os pedacinhos da proteína'),(PE+.9,QU,'PRIMEIRA PASSAGEM','intestino e fígado pegam antes'),(LE+.2,TR,'LEUCINA','o aminoácido que dá a largada'),(TR+.4,AG,'SÍNTESE PROTEICA','treinou, ela sobe mais'),(ID+.9,AC,'RESISTÊNCIA ANABÓLICA','com a idade, responde menos'),(FO+.3,D('levantar')-.1,'TREINO DE FORÇA','junto com a proteína')]
+VE=(214,24,36); LAR=(232,120,30)
 def extra(f,nome,t):
-    if nome=='gole': chip(f,'ENERGIA?',540,1590,MR,t,D('energia')-.05,13)
-    if nome=='xicara': chip(f,'100 MG',540,735,LAR,t,D('cem')-.05,12)
-    if nome=='mesma': chip(f,'MESMA CAFEÍNA',540,1600,LAR,t,D('mesma')-.05,10)
-    if nome=='pico': barra(f,.15+.8*sm(seg(t,COM+.3,D('hora'))),'PICO: 30 A 60 MIN',1640,(255,170,60))
-    if nome=='metade': barra(f,1-.5*sm(seg(t,MET+.5,D('metade')+.1)),'5 HORAS DEPOIS',1650,(255,170,60))
-    if nome=='sete': chip(f,'19:00',300,1440,LAR,t,D('sete')-.1,16)
-    if nome=='meianoite': chip(f,'METADE AINDA TÁ AÍ',540,1690,LAR,t,D('metade',MEI)-.05,8)
-    if nome=='pode':
-        if t>=D('duzentos')-.15: barra(f,.5*sm(seg(t,D('duzentos')-.15,D('duzentos')+.4)),'DE UMA VEZ: 200 MG',1330,(70,210,120))
-        if t>=D('quatrocentos')-.15: barra(f,sm(seg(t,D('quatrocentos')-.15,D('quatrocentos')+.4)),'NO DIA: 400 MG',1590,(255,170,60))
-    if nome=='medico': chip(f,'MÉDICO ANTES!',540,1600,VD,t,D('médico')-.05,10)
+    if nome=='gancho': chip(f,'20 G',270,1480,ESC,t,D('vinte')-.05,14)
+    if nome=='duas': chip(f,'2 G',270,1480,VE,t,D('duas')-.05,16); (t>D('nas')) and cola(f,texto('PROTEÍNA DO LEITE',4,(255,255,255),ESC),285,1700)
+    if nome=='vaso': barra(f,.08+.87*sm(seg(t,LI+.7,D('hora')+.3)),'1 HORA DEPOIS',1300,(70,210,120))
+    if nome=='metade': barra(f,.45*sm(seg(t,QU,D('metade')+.1)),'QUASE METADE',1500,(255,150,70))
+    if nome=='novinho': chip(f,'17 G',540,1490,LAR,t,D('dezessete')-.05,13)
+    if nome=='dele': chip(f,'28 G',540,1490,VD,t,D('vinte',EL)-.05,13)
+    if nome in('novinho','dele'): cola(f,texto('PESSOA DE 70 KG, POR REFEIÇÃO',4,(255,255,255),ESC),540,1700)
+    if nome=='rim': chip(f,'MÉDICO',285,1420,VD,t,D('médico')-.05,10); chip(f,'ANTES!',285,1640,VD,t,D('antes')-.05,10)
 def leg(nome,t):
-    if nome=='xicara': return 1290
-    if nome in('recado',): return 1330
-    if nome in('estomago','intestino','rim','xixi'): return 330
-    if nome=='metade': return 1420
-    if nome in('pre','manda'): return 1060
-    if nome=='sete': return 1010
-    if nome=='pode': return 1030
-    if nome in('meianoite','reclama'): return 1500
-    if nome=='tampa': return 1360
-    if nome=='naochega': return 1570
-    if nome=='micro': return 850
-    if nome=='medico': return 1400
-    if nome in('figado','demora'): return 1330
+    if nome in('gancho','duas','rim'): return 1010
+    if nome=='segue': return 1560
+    if nome=='milagre': return 1130
+    if nome=='pergunta': return 1400
+    if nome in('ue','novinho','falta','dele'): return 1190
+    if nome in('colar',): return 1330
+    if nome=='jardim': return 330
+    if nome=='vaso': return 420
+    if nome in('pedagio',): return 1330
+    if nome=='metade': return 1250
+    if nome=='roda': return 330
+    if nome in('leucina','fome'): return 1330
+    if nome=='surdo': return 1380
+    if nome in('acorda','senhor'): return 1500
+    if nome in('mesa','ajuda'): return 900
+    if nome=='cafe': return 700
+    if nome in('treino','familia'): return 1180 if nome=='familia' else 1130
     return 1310
 def quadro(n): return quadro_de(n,ROT,PAL_,TEC,extra,leg)
 assert all(a[0]<b[0] for a,b in zip(ROT,ROT[1:])),[(r[0],r[1].__name__) for r in ROT]

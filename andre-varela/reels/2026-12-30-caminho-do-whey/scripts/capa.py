@@ -1,7 +1,6 @@
-# Capa: os dois personagens, café em cima e pré-treino embaixo
+# Capa: loira forte com o pote e a coqueteleira
 from comum import *
-L=lambda n:cv2.imread(R+'/arte/'+n+'.jpg')[:,:,::-1].copy()
-a=tela(L('mulher'),1.05,.5,.0)[60:950]; b=tela(L('homem-pote'),1.0,.5,.0)[140:1170]
-f=nitido(np.vstack([a,b])).copy(); f[882:898]=ESC
-cola(f,texto('CAFÉ NÃO TE DÁ',9,(255,255,255)),540,830); cola(f,texto('ENERGIA!',11,AMAR),540,975)
+L=cv2.imread(R+'/arte/loira-pote.jpg')[:,:,::-1].copy()
+f=nitido(tela(L,1.0,.5,.0)).copy()
+cola(f,texto('PRA ONDE VAI',8,(255,255,255)),540,890); cola(f,texto('O SEU WHEY?',10,AMAR),540,1015)
 cv2.imwrite(R+'/capa-1080x1920.png',f[:,:,::-1])
