@@ -1,6 +1,6 @@
 # O caminho do whey, do copo ao músculo: loira forte (principal), magrelo, senhor das sobrancelhas e senhora elegante
 from comum import *
-DU=D('só'); UE=D('ué'); BO=D('bora'); ES=D('no',BO); IN=D('no',ES); LI=D('e',D('aminoácidos')); PE=D('só',LI); QU=D('quase'); RE=D('o',D('renovar')); MU=D('e',D('inteiro')); LE=D('a',D('no',MU)); TR=D('e',D('construir')); AG=D('agora'); ID=D('com',AG); AC=D('pra',D('menos',ID)); NO=D('se',AC); EL=D('pra',NO); CA=D('só',EL); CF=D('café'); AI=D('aí'); MA=D('mas'); FO=D('é',MA); RI=D('tem',FO); FI=D('manda'); PM=D('ou',FI)
+DU=D('só'); UE=D('ué'); BO=D('bora'); ES=D('no',BO); IN=D('no',ES); LI=D('e',D('aminoácidos')); PE=D('só',LI); QU=D('quase'); RE=D('o',D('renovar')); MU=D('e',D('inteiro')); LE=D('a',D('no',MU)); TR=D('e',D('construir')); AG=D('agora'); ID=D('com',AG); AC=D('pra',D('menos',ID)); NO=D('se',AC); EL=D('pra',NO); CA=D('só',EL); CF=D('café'); AI=D('aí'); NV=D('e',D('prato')); CO=D('ou',NV); SU=D('só',CO); BA=D('a',D('viu')); MA=D('e',D('equilibrada')); FO=D('é',MA); RI=D('tem',FO); FI=D('manda'); PM=D('ou',FI)
 ida=lambda t,v=1.,a=0.,b=4.4:a+(lambda q:q if q<b-a else 2*(b-a)-q)((t*v)%(2*(b-a)))
 POT=[(135,75),(160,58),(300,52),(440,60),(470,80),(468,155),(462,160),(462,178),(500,215),(518,260),(518,740),(500,785),(460,805),(300,812),(120,800),(85,775),(68,735),(68,260),(90,210),(130,180),(142,165),(133,150)]
 def _fixa(n,arte,masc):   # o pote fica parado: usa sempre o desenho nítido, com as letras certas
@@ -29,15 +29,27 @@ def novinho(t): return c('magrelo',ida(t-NO,.8,3.5,4.4),1.15,.55,.25)
 def dele(t): return c('senhor',ida(t-EL),1.18,.6,.2)
 def mesa(t): return c('mesa',np.interp(t,(CA,CF),(.1,1.9)),1.04,.4,.3)
 def cafe(t): return c('mesa',ida(t-CF),2.0,.18,.98)
-def ajuda(t): return c('mesa',np.interp(t,(AI,AI+1.9,MA),(2.2,4.1,4.4)),1.03+.12*sm(seg(t,AI+1.2,MA)),.75,.75)
+def ajuda(t): return c('mesa',np.interp(t,(AI,AI+1.9,NV),(2.2,4.1,4.4)),1.03+.12*sm(seg(t,AI+1.2,NV)),.75,.75)
+def pote(t): return cf('loira',ida(t-NV,1.,0,1.6),1.04+.30*sm(seg(t,NV+.2,CO)),.75,.75)
+def comidas(t): return cf('loira',ida(t-CO,.8,2.4,4.4),1.03,.5,.5)
+def prato(t): return c('mesa',ida(t-SU,.9,2.4,4.4),1.04+.04*seg(t,SU,BA),.4,.3)
+def base(t): return escuro(cv2.GaussianBlur(c('mesa',ida(t-BA,.9,2.4,4.4),1.25,.5,.4),(0,0),9),.55)
+_co=cv2.imread(R+'/arte/comidas.png',-1)[:,:,[2,1,0,3]]
+_n,_l,_st,_ce=cv2.connectedComponentsWithStats((_co[:,:,3]>150).astype(np.uint8))
+def _sp(i):   # recorta uma comida inteira da folha, sem a sujeira do fundo
+    g=[k for k in range(1,_n) if _st[k,4]>40000 and int(_ce[k][0]//683)==i%3 and int(_ce[k][1]//576)==i//3]; assert len(g)==1,(i,g); x,y,w,h=_st[g[0]][:4]; q=_co[y:y+h,x:x+w].copy(); q[:,:,3]=np.where(_l[y:y+h,x:x+w]==g[0],q[:,:,3],0); return q
+SP=dict(zip('ovo frango peixe leite feijão prato'.split(),map(_sp,range(6))))
+def comida(f,n,x,y,larg,t,t0,fase=0.):   # entra pulando e fica balançando
+    if t<t0: return
+    k=seg(t,t0,t0+.3); s=SP[n]; e=larg/max(s.shape[:2])*max(.05,back(k)); s=cv2.resize(s,None,fx=e,fy=e*(1+.03*np.sin(t*7+fase)),interpolation=cv2.INTER_AREA); cola(f,s,x,y-abs(np.sin(t*3.5+fase))*16*k)
 def milagre(t): return cf('loira',ida(t-MA,.9,2.6,4.4),1.3,.62,.2)
 def treino(t): return cf('trio',np.interp(t,(FO,D('ajuda',FO),D('cadeira'),RI),(0,1.05,2.0,4.4)),1.02,.5,.5)
 def rim(t): return cf('loira',ida(t-RI,.9,2.6,4.4),1.05,.5,.3)
 def falta(t): return c('magrelo',np.interp(t,(FI,PM),(.2,2.6)),1.05,.5,.3)
 def familia(t): return cf('trio',ida(t-PM,1.,2.7,4.4),1.02,.5,.5)
-ROT=[(0,gancho),(DU,duas),(UE,ue),(BO,segue),(ES,colar),(IN,jardim),(LI,vaso),(PE,pedagio),(QU,metade),(RE,roda),(MU,pergunta),(LE,leucina),(TR,fome),(AG,senhor),(ID,surdo),(AC,acorda),(NO,novinho),(EL,dele),(CA,mesa),(CF,cafe),(AI,ajuda),(MA,milagre),(FO,treino),(RI,rim),(FI,falta),(PM,familia)]
+ROT=[(0,gancho),(DU,duas),(UE,ue),(BO,segue),(ES,colar),(IN,jardim),(LI,vaso),(PE,pedagio),(QU,metade),(RE,roda),(MU,pergunta),(LE,leucina),(TR,fome),(AG,senhor),(ID,surdo),(AC,acorda),(NO,novinho),(EL,dele),(CA,mesa),(CF,cafe),(AI,ajuda),(NV,pote),(CO,comidas),(SU,prato),(BA,base),(MA,milagre),(FO,treino),(RI,rim),(FI,falta),(PM,familia)]
 PAL_={}
-TEC=[(ES+.4,IN,'ENZIMAS','cortam a proteína'),(D('aminoácidos')-.1,LI,'AMINOÁCIDOS','os pedacinhos da proteína'),(PE+.9,QU,'PRIMEIRA PASSAGEM','intestino e fígado pegam antes'),(LE+.2,TR,'LEUCINA','o aminoácido que dá a largada'),(TR+.4,AG,'SÍNTESE PROTEICA','treinou, ela sobe mais'),(ID+.9,AC,'RESISTÊNCIA ANABÓLICA','com a idade, responde menos'),(FO+.3,D('levantar')-.1,'TREINO DE FORÇA','junto com a proteína')]
+TEC=[(ES+.4,IN,'ENZIMAS','cortam a proteína'),(D('aminoácidos')-.1,LI,'AMINOÁCIDOS','os pedacinhos da proteína'),(PE+.9,QU,'PRIMEIRA PASSAGEM','intestino e fígado pegam antes'),(LE+.2,TR,'LEUCINA','o aminoácido que dá a largada'),(TR+.4,AG,'SÍNTESE PROTEICA','treinou, ela sobe mais'),(ID+.9,AC,'RESISTÊNCIA ANABÓLICA','com a idade, responde menos'),(BA+.5,MA,'ALIMENTAÇÃO EQUILIBRADA','vem antes do suplemento'),(FO+.3,D('levantar')-.1,'TREINO DE FORÇA','junto com a proteína')]
 VE=(214,24,36); LAR=(232,120,30)
 def extra(f,nome,t):
     if nome=='gancho': chip(f,'20 G',270,1480,ESC,t,D('vinte')-.05,14)
@@ -47,10 +59,20 @@ def extra(f,nome,t):
     if nome=='novinho': chip(f,'17 G',540,1490,LAR,t,D('dezessete')-.05,13)
     if nome=='dele': chip(f,'28 G',540,1490,VD,t,D('vinte',EL)-.05,13)
     if nome in('novinho','dele'): cola(f,texto('PESSOA DE 70 KG, POR REFEIÇÃO',4,(255,255,255),ESC),540,1700)
+    if nome=='comidas':
+        for n,x,y,l,p in(('ovo',165,1190,250,0),('frango',430,1240,270,1),('peixe',170,1470,270,2),('leite',420,1500,250,3),('feijão',270,1730,260,4)): comida(f,n,x,y,l,t,D(n,CO)-.08,p)
+    if nome=='prato':
+        comida(f,'prato',310,1625,580,t,SU+.1); cola(f,texto('SUPLEMENTO NÃO',8,(255,255,255),VE),540,800) if t>=D('suplemento')-.05 else None; cola(f,texto('SUBSTITUI COMIDA!',8,(255,255,255),VE),540,944) if t>=D('substitui')-.05 else None
+    if nome=='base':
+        for n,x,y,l,p in(('ovo',210,640,290,0),('frango',545,600,300,1),('peixe',860,650,300,2),('feijão',210,1375,260,4),('leite',890,1345,270,3)): comida(f,n,x,y,l,t,BA-1,p)
+        comida(f,'prato',540,1020,800,t,BA+.05)
     if nome=='rim': chip(f,'MÉDICO',285,1420,VD,t,D('médico')-.05,10); chip(f,'ANTES!',285,1640,VD,t,D('antes')-.05,10)
 def leg(nome,t):
     if nome in('gancho','duas','rim'): return 1010
     if nome=='segue': return 1560
+    if nome in('pote','comidas'): return 1010
+    if nome=='prato': return None if t>=D('suplemento')-.05 else 860
+    if nome=='base': return 330
     if nome=='milagre': return 1130
     if nome=='pergunta': return 1400
     if nome in('ue','novinho','falta','dele'): return 1190

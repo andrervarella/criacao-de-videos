@@ -1,4 +1,4 @@
-# O caminho do whey, do copo ao músculo (30/12/2026, 70 s)
+# O caminho do whey, do copo ao músculo (30/12/2026, 81 s)
 Principal: mulher 15 (loira forte), com o pote 100% Whey 900 g sabor Leite e a coqueteleira transparente da FTW. Também: homem 1, senhor 7 e mulher 16.
 
 ## Legenda
@@ -13,7 +13,9 @@ De 20 g de proteína do leite, só umas 2 g viram músculo novo nas primeiras ho
 
 👵👴 Com a idade, o músculo responde menos. Numa pessoa de 70 kg, um jovem se resolve com uns 17 g por refeição. O mais velho precisa de uns 28 g.
 
-O whey ajuda porque é fácil de tomar e completa o que faltou no prato. Se a comida já dá conta, talvez você nem precise. E sozinho ele não faz milagre: é proteína com treino de força.
+A proteína pode vir do whey ou da comida: ovo, frango, peixe, leite, feijão. O whey ajuda porque é fácil de tomar e completa o que faltou no prato, mas suplemento não substitui comida. A base é uma alimentação equilibrada. Se ela já dá conta, talvez você nem precise.
+
+E whey sozinho não faz milagre: é proteína com treino de força.
 
 Tem problema no rim, alergia ao leite ou alguma doença? Fala com o médico ou com a nutricionista antes.
 
@@ -29,6 +31,7 @@ Tabelas em `../../ROTEIRO-CAMINHO-DO-WHEY.md`. O "2 g de 20 g" veio de caseína 
 
 ## Gasto
 vidIQ: 36 em personagens, 132 em artes, 240 em clipes (a cena da leucina foi refeita porque saiu com cara brava; a do treino, porque os idosos estavam em cima de caixotes). ElevenLabs: 651 na fala; a transcrição indicou 165. PixelLab: 10 gerações.
+Versão 2 (pedido do André): trecho "proteína do whey ou da comida, suplemento não substitui comida, alimentação equilibrada". Mais 12 do vidIQ (`arte/comidas.png`) e 118 do ElevenLabs; emenda em `scripts/emenda.py`.
 
 ## Aprendizado
 - Bolinha "determinada" sai com cara de brava: pedir olhos redondos, sem sobrancelha.

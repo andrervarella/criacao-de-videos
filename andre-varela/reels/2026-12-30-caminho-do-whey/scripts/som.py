@@ -32,7 +32,7 @@ poe(tom(330,480,.35,3,0),D('músculo',MU)+.2,.2); poe(tom(900,300,.35,2,0),D('ap
 acorde(AG+.1,(392,494,587),.14); [poe(tom(420,300,.3,3,0),q,.12) for q in(D('surdo'),)]; [poe(tom(1000+i*90,1300+i*90,.07,4,0),q,.13) for i,q in enumerate(np.arange(D('chega',ID),D('responde'),.22))]; poe(tom(300,150,.5,3,0),D('responde'),.2); acorde(D('acordar'),(659,880,1175),.16)
 plim(D('dezessete')); acorde(D('vinte',EL),(523,659,784,1047),.16)
 poe(tom(260,180,.5,3,0),D('velha'),.16); poe(ruido(.09,7,4),D('pão'),.6); bolhas(D('sopinha'),AI-.1,300,.12); acorde(D('whey',AI),(659,784,988,1319),.15); plim(D('completa'))
-poe(tom(330,200,.5,3,0),D('milagre'),.22); [ferro(q,.4) for q in(FO+.25,D('treino',FO))]; sobe(D('levantar'),1.0,.18); acorde(D('escada'),(523,659,784),.13); acorde(D('independente'),(784,988,1175,1568),.15)
+poe(tom(500,700,.12,3),CO,.14); [(poe(tom(420+i*70,840+i*90,.13,3,0),D(n,CO)-.06,.26),poe(ruido(.04,7,3),D(n,CO)-.06,.5)) for i,n in enumerate('ovo frango peixe leite feijão'.split())]; poe(tom(150,70,.25,4,0),SU+.15,.6); [poe(tom(300,240,.2,3),D(q,SU),.18) for q in('suplemento','substitui')]; sobe(BA+.05,.6,.13); acorde(D('equilibrada'),(523,659,784,1047,1319),.16); poe(tom(330,200,.5,3,0),D('milagre'),.22); [ferro(q,.4) for q in(FO+.25,D('treino',FO))]; sobe(D('levantar'),1.0,.18); acorde(D('escada'),(523,659,784),.13); acorde(D('independente'),(784,988,1175,1568),.15)
 poe(tom(440,330,.3,3,0),D('rim'),.18); plim(D('médico')); [poe(tom(900,700,.08,4,0),FI+.6+i*.14,.14) for i in range(3)]; poe(tom(400,160,.5,3),D('falta'),.2); acorde(D('pai'),(523,659,784),.14); acorde(D('mãe'),(784,1047,1319,1568),.16)
 fx/=max(1,abs(fx).max())
 voz=le(A+'/'+CFG['narr']); voz=np.pad(voz,(0,max(0,n-len(voz))))[:n]
