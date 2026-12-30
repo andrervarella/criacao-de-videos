@@ -27,13 +27,8 @@ Tabela completa em `../../ROTEIRO-MIL-ABDOMINAIS.md`.
 - "Cada corpo tem a sua ordem": varia com sexo, genética e peso. Por isso não se diz que a barriga fica por último.
 - A camada de gordura afinando em segundos é efeito de vídeo.
 
-## Versão 1 não entregue: trocar cinco cenas (29/12/2026, 22:54)
-O André achou repetidas as cenas da fibra. Refazer `saida`, `vaso`, `energia`, `fibra` e `aminos`:
-1. Adrenalina acorda a célula de gordura e ela solta as gotas.
-2. Ácido graxo viaja no sangue de carona na albumina.
-3. As gotas saem da barriga e vão para coxa, coração, braço e costas.
-4. Homem sem pele agachando, com vários músculos fazendo força.
-5. Prato, intestino e o músculo comendo os aminoácidos.
-Base: PMC7767423 (adrenalina, lipases e albumina).
-
-Prancha v2 (30/12, "Melhorou"): seguir `arte/prancha-cenas-novas-v2.jpg`. Corrigir na arte final: cena 3, músculo fino atrás de toda a gordura e gotas saindo da barriga pelos vasos (não pelos ossos); cena 4, acender também as costas; cena 5, aminoácidos saindo do intestino, não do estômago.
+## Cenas do corpo refeitas (30/12/2026)
+A primeira montagem repetia a fibra, a mitocôndria e o vaso de outros vídeos. Trocadas por cenas próprias: `acorda` (adrenalina acorda a célula de gordura), `carona` (albumina carrega a gordura no sangue), `espalha` (vai para coxa, coração e braço), `agacha` (musculação em raio X) e `proteina` (do intestino ao músculo).
+- Base: PMC7767423 (adrenalina, lipases, albumina).
+- Não reaproveitar estas cenas em outro vídeo.
+- Gasto do vídeo inteiro no vidIQ: 396 créditos (192 + 24 de pranchas + 180).

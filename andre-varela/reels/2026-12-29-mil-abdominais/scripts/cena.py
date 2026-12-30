@@ -20,9 +20,9 @@ def naopula(t):
     f=c('corte',ida(t-PQ),1.05,.5,.52); r=np.random.default_rng(8)   # gotas tentam descer e voltam na membrana
     for i in range(12): p=((t-NPU)*1.0+r.random())%1; x=r.uniform(120,960); y=1070-300*abs(2*p-1)**1.; gota(f,x+(p-.5)*70,y,20)
     return f
-def sai(t): return saida(t,sm(seg(t,SAI,CAI)))
-def sangue(t): return vaso(t,0,1)
-def usa(t): return energia(t,1)
+def sai(t): return c('acorda',.1+(t-SAI)*1.6,1.03+.10*sm(seg(t,SAI,CAI)),.5,.45)
+def sangue(t): return c('carona',.2+(t-CAI)*1.3,1.04,.5,.5)
+def usa(t): return c('espalha',np.interp(t,(ENE,ORD),(.1,3.8)),1.03+.05*seg(t,ENE,ORD),.5,.5)
 def onde(t): return c('barriga',ida(t-ORD,1.),1.02)
 def escolhe(t): return c('barriga',ida(t-ORD,1.),1.02+.12*seg(t,ISS,CAD),.5,.4)
 _z=[0,0]
@@ -32,9 +32,9 @@ def perna(t): q=fino(IMG['barriga'],.31,.80,.115,.11,.42*eo(seg(t,PER+.2,BA2-.35
 def barri(t): return tela(fino(IMG['barriga'],.505,.37,.27,.12,.30*eo(seg(t,BA2+.3,ENT-.25))),1.45,.5,.33)
 def oque(t): return c('barriga',np.interp(t,(ENT,GAS),(2.9,3.9)),2.0,.5,.12)
 def gasta(t): return c('esteira',ida(t-GAS+.2,1.1),1.05,.5,.42)
-def musc(t): return fibra(t,1+.05*sm(seg(t,MUS+.5,CAM)),1,sm(seg(t,MUS+.4,CAM)))
+def musc(t): return c('agacha',np.interp(t,(MUS,MUS+.8),(3.05,3.95)) if t<MUS+.8 else np.interp(t,(MUS+.8,CAM),(0,.95)),1.0,.5,.5)
 def anda(t): return c('esteira',ida(t-CAM+.3,1.35),1.25,.5,.30)
-def prot(t): return aminos(t,1,0,1.,1,.6)
+def prot(t): return c('proteina',np.interp(t,(PRO,INU),(0,3.9)),1.02,.5,.5,0,70)
 def inutil(t): return c('dupla',.5+(t-INU)*1.2,1.3,.42,.36)
 def nada(t): return c('dupla',2.4+(t-NAD)*1.2,1.3,.42,.36)
 def deixa(t): return c('corte',ida(t-DEI,1.2),1.38+.03*np.sin(t*16),.5,.88)
@@ -43,8 +43,8 @@ def aparece(t): return tela(afina(clipe('corte',ida(t-DEI,1.2)),.32),1.04+.10*ba
 def manda(t): return c('dupla',.55+(t-MAN)*1.35,1.06,.5,.42)
 def pizza(t): return c('pizza',np.interp(t,(PIZ,PIZ+1.0,T),(0,1.9,3.9)),1.04+.25*sm(seg(t,PIZ+1.1,T)),.52,.26)
 ROT=[(0,abdo),(BAR,balanca),(BLO,blogueira),(SER,sera),(BOR,entra),(TRE,musculo),(SOQ,embaixo),(GOR,porcima),(COB,cobertor),(FOR,forte),(MAS,continua),(BER,berra),(EAG,nemai),(PQ,lado),(NPU,naopula),(SAI,sai),(CAI,sangue),(ENE,usa),(ORD,onde),(ISS,escolhe),(CAD,cada),(ROS,rosto),(PER,perna),(BA2,barri),(ENT,oque),(GAS,gasta),(MUS,musc),(CAM,anda),(PRO,prot),(INU,inutil),(NAD,nada),(DEI,deixa),(AFI,cobafina),(APA,aparece),(MAN,manda),(PIZ,pizza)]
-PAL_=dict(sai='s',sangue='v',usa='m',musc='f',prot='a')
-TEC=[(TRE+.8,SOQ,'RETO ABDOMINAL','o músculo do tanquinho'),(GOR+.35,FOR,'GORDURA SUBCUTÂNEA','fica entre a pele e o músculo'),(SAI+.35,CAI,'LIPÓLISE','a gordura sai da célula'),(CAI+.1,ENE,'ÁCIDOS GRAXOS','a gordura viajando no sangue'),(ENE+.3,ORD,'MITOCÔNDRIA','onde ela vira energia'),(MUS+.3,CAM,'MUSCULAÇÃO','avisa: esse músculo tá em uso'),(PRO+.2,INU,'AMINOÁCIDOS','as peças da proteína')]
+PAL_={}
+TEC=[(TRE+.8,SOQ,'RETO ABDOMINAL','o músculo do tanquinho'),(GOR+.35,FOR,'GORDURA SUBCUTÂNEA','fica entre a pele e o músculo'),(SAI+.35,CAI,'LIPÓLISE','a gordura sai da célula'),(CAI+.05,ENE,'ALBUMINA','dá carona pra gordura'),(ENE+.3,ORD,'COXA, CORAÇÃO, BRAÇO...','quem precisa, usa'),(PRO+.2,INU,'AMINOÁCIDOS','os pedacinhos da proteína')]
 def extra(f,nome,t):
     if nome=='abdo': chip(f,'ABDOMINAL %d'%int(np.interp(t,(0,BAR-.2),(994,999.99))),540,1590,VM,t,0,9)
     if nome=='blogueira': chip(f,'1000 POR DIA',540,1330,RX_,t,D('mil')-.1,10); chip(f,'E SECA!',540,1590,RX_,t,D('secava')-.05,12)
@@ -56,7 +56,9 @@ def extra(f,nome,t):
     if nome=='aparece': chip(f,'OLHA ELE AÍ!',540,1640,VD,t,D('ele',APA)-.05,10)
     if nome=='manda': chip(f,'ABDOMINAL 1000',540,1590,VD,t,D('mil',MAN)-.1,8)
 def leg(nome,t):
-    if nome in PAL_: return 300
+    if nome in('sai','sangue'): return 300
+    if nome=='musc': return 1430
+    if nome=='prot': return 190
     if nome=='blogueira': return 1090
     if nome in('musculo','forte','berra','deixa','aparece'): return 300
     if nome in('embaixo','porcima','cobertor','continua','lado','naopula','cobafina'): return 1330

@@ -9,7 +9,7 @@ def chip(f,s,x,y,cor,t,t0,k=9):
 def barra(f,k,nome,y,cor):
     bloco(f,150,y,930,y+90,ESC); w=756*k; bloco(f,162,y+12,162+w,y+78,cor); bloco(f,162,y+12,162+w,y+30,tuple(min(255,q+70) for q in cor)); cola(f,texto(nome,7,(255,255,255),ESC),540,y-70)
 def nitido(f): return cv2.addWeighted(f,1.45,cv2.GaussianBlur(f,(0,0),1.6),-.45,0)
-AM={'f':lambda:[fibra(1,1,1,1),fibra(2),AMC],'m':lambda:[energia(1,1)],'s':lambda:[saida(1,1),saida(2,1)],'v':lambda:[vaso(1,0,1),vaso(2,0,1)],'a':lambda:[aminos(1,1,0,1,1,1),aminos(2,1,0,1,1,1),AMC]}
+AM={}
 def quadro_de(n,ROT,PAL,TEC,extra,leg):
     n0=n; n=n//2*2; t=n/FPS; j=[i for i,r in enumerate(ROT) if r[0]<=t+1e-9][-1]; g=ROT[j][1]; nome=g.__name__; p=PAL.get(nome,'g'); t=n0/FPS if p=='g' else t; f=g(t)
     if j and t-ROT[j][0]<.08: f=cv2.addWeighted(f,1,np.full_like(f,255),.25,0)
