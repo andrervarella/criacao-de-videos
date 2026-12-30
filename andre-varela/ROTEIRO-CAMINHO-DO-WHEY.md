@@ -50,3 +50,9 @@ Elenco: homem 1 (magrelo), senhor 7 (sobrancelhas brancas), mulheres 15 (loira f
 | Doença renal grave sem diálise pode precisar limitar proteína | PROT-AGE 2013 | |
 
 Não dizer: que whey cura ou evita sarcopenia, nem que todo idoso precisa de whey. O rótulo da FTW não indica para gestantes, lactantes e crianças.
+
+## Direção do André (30/12/2026, 15:23)
+- **Principal: mulher 15 (loira forte).** Abre, conduz e fecha. Homem 1, senhor 7 e mulher 16 são rápidos; o vídeo é focado na parte de dentro do corpo.
+- O pote do 100% Whey 900 g e a coqueteleira da FTW aparecem sempre com ela.
+- Coqueteleira: Transparente Tampa Preta 600 ml com logo FTW (ftw.com.br/products/coqueteleira-transparente-tampa-preta-600ml-ftw), porque deixa ver o shake.
+- Fala 1 passa para ela; o homem 1 entra no "Ué, e o resto?".
