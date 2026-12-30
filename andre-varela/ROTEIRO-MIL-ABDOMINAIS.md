@@ -18,3 +18,5 @@ Manda pra quem faz mil abdominais e desconta tudo na pizza!
 | Aeróbico moderado ou intenso reduz a gordura visceral | Metanálise em rede, Int J Obes 2021 (s41366-021-00767-9) | Musculação sozinha não mostrou efeito nessa análise; outra, de 2024, mostrou |
 
 **Como falar:** "abdominal sozinho não costuma secar a barriga". Não dizer "impossível" nem "zero", por causa do estudo de 2023. Falta conferir na fonte original: ordem de perda de gordura por corpo e o caminho da gordura pelo sangue (já conferido em PAUTA-E-ESTILO-2.md).
+
+**Personagens:** o André pediu tipos estereotipados de academia (Enzo, maromba escroto e outros). Opções 1 a 6 em `personagens-virais/mil-abdominais/seis-opcoes-numeradas.png` e 7 a 12 em `tipos-de-academia-numerados.png`. Esperando a escolha.
