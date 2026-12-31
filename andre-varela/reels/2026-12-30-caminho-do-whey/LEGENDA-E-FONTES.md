@@ -1,4 +1,4 @@
-# O caminho do whey, do copo ao músculo (30/12/2026, 97 s)
+# O caminho do whey, do copo ao músculo (30/12/2026, 101 s)
 Principal: mulher 15 (loira forte), com o pote 100% Whey 900 g sabor Leite e a coqueteleira transparente da FTW. Também: homem 1, senhor 7 e mulher 16.
 
 ## Legenda
@@ -36,8 +36,10 @@ vidIQ: 36 em personagens, 132 em artes, 240 em clipes (a cena da leucina foi ref
 Versão 2 (pedido do André): trecho "proteína do whey ou da comida, suplemento não substitui comida, alimentação equilibrada". Mais 12 do vidIQ (`arte/comidas.png`) e 118 do ElevenLabs; emenda em `scripts/emenda.py`.
 Versão 3: homens 24 (queijaria) e 26 (fazenda) com a curiosidade do leite, logo depois de "E o resto?". Mais 72 do vidIQ e 112 do ElevenLabs; emenda em `scripts/emenda2.py`. A boca do 24 veio vermelha e foi recolorida para o tom natural (evitar caricatura racista).
 Versão 4: explicação passo a passo do leite (leite, queijo, soro, whey), desenhada em código com `arte/leite-passos.png`; saiu a fala do lixo e do porco (ficou só na legenda). Mais 12 do vidIQ e 152 do ElevenLabs; emenda em `scripts/emenda3.py` (parte da v2).
+Versão 5: voltou a fala do lixo e do porco (gravação da v3, sem custo; `scripts/emenda4.py`), com a cena nova `arte/lixo.jpg` animada em código. Mais 12 do vidIQ. O porco só aparece quando é citado.
 
 ## Aprendizado
+- Ao cortar uma fala, conferir se sobrou na imagem algo que só aquela fala explicava (o porquinho).
 - Conta com duas medidas (leite e soro) confunde: mostrar o caminho com desenho e seta antes do número.
 - Bolinha "determinada" sai com cara de brava: pedir olhos redondos, sem sobrancelha.
 - Pote parado: `scripts/rotulo.py` conserta as letrinhas e `cena.py` cola o desenho nítido por cima em todos os quadros.

@@ -1,6 +1,6 @@
 # O caminho do whey, do copo ao músculo: loira forte (principal), magrelo, senhor das sobrancelhas e senhora elegante
 from comum import *
-DU=D('só'); UE=D('ué'); JA=D('já'); EX=D('o',D('whey',JA)); CEM=D('cem',EX); LT=D('pra',JA); BO=D('bora'); ES=D('no',BO); IN=D('no',ES); LI=D('e',D('aminoácidos')); PE=D('só',LI); QU=D('quase'); RE=D('o',D('renovar')); MU=D('e',D('inteiro')); LE=D('a',D('no',MU)); TR=D('e',D('construir')); AG=D('agora'); ID=D('com',AG); AC=D('pra',D('menos',ID)); NO=D('se',AC); EL=D('pra',NO); CA=D('só',EL); CF=D('café'); AI=D('aí'); NV=D('e',D('prato')); CO=D('ou',NV); SU=D('só',CO); BA=D('a',D('viu')); MA=D('e',D('equilibrada')); FO=D('é',MA); RI=D('tem',FO); FI=D('manda'); PM=D('ou',FI)
+DU=D('só'); UE=D('ué'); JA=D('já'); EX=D('o',D('whey',JA)); CEM=D('cem',EX); LT=D('pra',JA); LX=D('e',D('leite',LT)); PO=D('ou',LX)-.32; BO=D('bora'); ES=D('no',BO); IN=D('no',ES); LI=D('e',D('aminoácidos')); PE=D('só',LI); QU=D('quase'); RE=D('o',D('renovar')); MU=D('e',D('inteiro')); LE=D('a',D('no',MU)); TR=D('e',D('construir')); AG=D('agora'); ID=D('com',AG); AC=D('pra',D('menos',ID)); NO=D('se',AC); EL=D('pra',NO); CA=D('só',EL); CF=D('café'); AI=D('aí'); NV=D('e',D('prato')); CO=D('ou',NV); SU=D('só',CO); BA=D('a',D('viu')); MA=D('e',D('equilibrada')); FO=D('é',MA); RI=D('tem',FO); FI=D('manda'); PM=D('ou',FI)
 ida=lambda t,v=1.,a=0.,b=4.4:a+(lambda q:q if q<b-a else 2*(b-a)-q)((t*v)%(2*(b-a)))
 POT=[(135,75),(160,58),(300,52),(440,60),(470,80),(468,155),(462,160),(462,178),(500,215),(518,260),(518,740),(500,785),(460,805),(300,812),(120,800),(85,775),(68,735),(68,260),(90,210),(130,180),(142,165),(133,150)]
 def _fixa(n,arte,masc):   # o pote fica parado: usa sempre o desenho nítido, com as letras certas
@@ -14,7 +14,25 @@ def duas(t): return cf('loira',np.interp(t,(DU,UE),(2.0,4.4)),1.06+.04*seg(t,DU,
 def ue(t): return c('magrelo',np.interp(t,(UE,BO),(2.9,4.4)),1.12,.55,.25)
 def queijo(t): k=sm(seg(t,JA+.6,EX)); return c('queijo',ida(t-JA,1.,0,2.2),1.03+.13*k,.5+.25*k,.35+.10*k)
 def passos(t): return escuro(cv2.GaussianBlur(c('queijo',ida(t-JA,1.,0,2.2),1.25,.5,.4),(0,0),11),.45)
-def litros(t): return c('fazenda',ida(t-LT,1.),1.45-.42*sm(seg(t,LT,D('litros',LT)+.2)),.45,.22)
+def litros(t): return c('fazenda',ida(t-LT,1.),1.52-.10*sm(seg(t,LT,D('litros',LT)+.2)),.42,.17)
+_lx=cv2.imread(R+'/arte/lixo.jpg')[:,:,::-1].copy(); _hl,_wl=_lx.shape[:2]; _gy,_gx=np.mgrid[0:_hl,0:_wl].astype(np.float32)
+_b=lambda x,a,b,s:np.clip((x-a)/s,0,1)*np.clip((b-x)/s,0,1)
+_mj=(_b(_gx,708,852,10)*_b(_gy,640,1600,60))[:,:,None]   # jato
+_ma=np.clip(1.25-(((_gx-700)/470)**2+((_gy-1650)/85)**2),0,1)**.5   # soro dentro da lata
+_go=np.random.default_rng(5).uniform(size=(46,5))
+def lixo(t):
+    u=t-LX; pe=430.; q=np.abs((_gy-1080-u*1500)%(4*pe)-2*pe)-pe   # o desenho do jato desce em vaivém, sem emenda
+    j=cv2.remap(_lx,_gx+2*np.sin(_gy/60-u*22),(1080+q).astype(np.float32),cv2.INTER_LINEAR)
+    f=cv2.remap(_lx,_gx+_ma*7*np.sin(_gy/9+u*13).astype(np.float32),_gy+_ma*6*np.sin(_gx/38-u*15).astype(np.float32)+(5*np.sin(u*5)*np.clip((1500-_gy)/900,0,1)*(1-_mj[:,:,0])).astype(np.float32),cv2.INTER_LINEAR)
+    f=(f*(1-_mj)+j*_mj).astype(np.uint8).copy()
+    for a,b,d,e,g in _go:   # respingos
+        k=(u*1.7+a)%1; x=780+(b-.5)*(180+620*k); y=1610-(260+320*d)*k*1.5+760*k*k; l=int(4+6*e)
+        cv2.rectangle(f,(int(x)-l-3,int(y)-l-3),(int(x)+l+3,int(y)+l+3),(150,156,60),-1); cv2.rectangle(f,(int(x)-l,int(y)-l),(int(x)+l,int(y)+l),(232,232,150) if g>.4 else (250,250,215),-1)
+    k=sm(seg(t,D('soro',LX)-.1,D('lixo')+.3)); return tela(f,1.03+.16*k,.5+.12*k,.35+.45*k)
+def porco(t):   # o soro do cocho fica amarelado, igual ao do latão
+    f=c('fazenda',ida(t-LT,1.),1.75+.28*sm(seg(t,PO,D('porco')+.2)),.8,.86).copy(); g=f[1440:].astype(np.float32); a=g[:,:,0]; b=g[:,:,1]; d=g[:,:,2]; y=np.arange(len(g),dtype=np.float32)[:,None]
+    m=np.clip((d-112)/25,0,1)*np.clip((b-150)/20,0,1)*np.clip((66-(a-b))/12,0,1)*np.clip((y-30)/50,0,1); m=cv2.GaussianBlur(m,(0,0),1.5)[:,:,None]
+    l=(g.mean(2,keepdims=True)/215.); f[1440:]=np.clip(g*(1-m)+l*np.float32([226,228,138])*m,0,255).astype(np.uint8); return f
 def segue(t): k=sm(seg(t,BO+.1,ES)); return cf('loira',ida(t-BO,1.,0,1.6),1.1+2.4*k,.5-.32*k,.3-.02*k)
 def colar(t): return c('colar',np.interp(t,(ES,IN),(.1,3.9)),1.12-.10*sm(seg(t,ES,IN)),.5,.42)
 def jardim(t): return c('jardim',(t-IN)*1.,1.03+.10*seg(t,IN,LI),.4,.4)
@@ -59,7 +77,7 @@ def treino(t): return cf('trio',np.interp(t,(FO,D('ajuda',FO),D('cadeira'),RI),(
 def rim(t): return cf('loira',ida(t-RI,.9,2.6,4.4),1.05,.5,.3)
 def falta(t): return c('magrelo',np.interp(t,(FI,PM),(.2,2.6)),1.05,.5,.3)
 def familia(t): return cf('trio',ida(t-PM,1.,2.7,4.4),1.02,.5,.5)
-ROT=[(0,gancho),(DU,duas),(UE,ue),(JA,queijo),(EX,passos),(LT,litros),(BO,segue),(ES,colar),(IN,jardim),(LI,vaso),(PE,pedagio),(QU,metade),(RE,roda),(MU,pergunta),(LE,leucina),(TR,fome),(AG,senhor),(ID,surdo),(AC,acorda),(NO,novinho),(EL,dele),(CA,mesa),(CF,cafe),(AI,ajuda),(NV,pote),(CO,comidas),(SU,prato),(BA,base),(MA,milagre),(FO,treino),(RI,rim),(FI,falta),(PM,familia)]
+ROT=[(0,gancho),(DU,duas),(UE,ue),(JA,queijo),(EX,passos),(LT,litros),(LX,lixo),(PO,porco),(BO,segue),(ES,colar),(IN,jardim),(LI,vaso),(PE,pedagio),(QU,metade),(RE,roda),(MU,pergunta),(LE,leucina),(TR,fome),(AG,senhor),(ID,surdo),(AC,acorda),(NO,novinho),(EL,dele),(CA,mesa),(CF,cafe),(AI,ajuda),(NV,pote),(CO,comidas),(SU,prato),(BA,base),(MA,milagre),(FO,treino),(RI,rim),(FI,falta),(PM,familia)]
 PAL_={}
 TEC=[(ES+.4,IN,'ENZIMAS','cortam a proteína'),(D('aminoácidos')-.1,LI,'AMINOÁCIDOS','os pedacinhos da proteína'),(PE+.9,QU,'PRIMEIRA PASSAGEM','intestino e fígado pegam antes'),(LE+.2,TR,'LEUCINA','o aminoácido que dá a largada'),(TR+.4,AG,'SÍNTESE PROTEICA','treinou, ela sobe mais'),(ID+.9,AC,'RESISTÊNCIA ANABÓLICA','com a idade, responde menos'),(BA+.5,MA,'ALIMENTAÇÃO EQUILIBRADA','vem antes do suplemento'),(FO+.3,D('levantar')-.1,'TREINO DE FORÇA','junto com a proteína')]
 VE=(214,24,36); AZ=(28,96,190); LAR=(232,120,30)
@@ -99,6 +117,8 @@ def leg(nome,t):
     if nome=='milagre': return 1130
     if nome=='queijo': return 1290
     if nome=='litros': return 1200
+    if nome=='lixo': return 1010
+    if nome=='porco': return 480 if t>=D('ou',LX)-.02 else None
     if nome=='passos': return 300
     if nome=='pergunta': return 1400
     if nome in('ue','novinho','falta','dele'): return 1190
