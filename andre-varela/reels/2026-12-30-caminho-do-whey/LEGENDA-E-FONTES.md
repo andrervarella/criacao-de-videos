@@ -1,10 +1,10 @@
-# O caminho do whey, do copo ao músculo (30/12/2026, 101 s)
+# O caminho do whey, do copo ao músculo (30/12/2026, 97 s)
 Principal: mulher 15 (loira forte), com o pote 100% Whey 900 g sabor Leite e a coqueteleira transparente da FTW. Também: homem 1, senhor 7 e mulher 16.
 
 ## Legenda
 Pra onde vai o seu whey? 🥛💪
 
-Sabe de onde vem o whey? O leite vira queijo, e sobra um líquido: o soro. Filtra, seca e pronto: whey! De 100 litros de leite saem só uns 700 g, por isso 1 kg pede mais de 100 litros. E antigamente muito desse soro ia pro lixo... ou pro porco 🐷
+Sabe de onde vem o whey? O leite vira queijo, e sobra um líquido: o soro. Filtra, seca e pronto: whey! De 100 litros de leite saem só uns 700 g, por isso 1 kg pede mais de 100 litros.
 
 De 20 g de proteína do leite, só umas 2 g viram músculo novo nas primeiras horas. E o resto não foi jogado fora:
 
@@ -37,8 +37,11 @@ Versão 2 (pedido do André): trecho "proteína do whey ou da comida, suplemento
 Versão 3: homens 24 (queijaria) e 26 (fazenda) com a curiosidade do leite, logo depois de "E o resto?". Mais 72 do vidIQ e 112 do ElevenLabs; emenda em `scripts/emenda2.py`. A boca do 24 veio vermelha e foi recolorida para o tom natural (evitar caricatura racista).
 Versão 4: explicação passo a passo do leite (leite, queijo, soro, whey), desenhada em código com `arte/leite-passos.png`; saiu a fala do lixo e do porco (ficou só na legenda). Mais 12 do vidIQ e 152 do ElevenLabs; emenda em `scripts/emenda3.py` (parte da v2).
 Versão 5: voltou a fala do lixo e do porco (gravação da v3, sem custo; `scripts/emenda4.py`), com a cena nova `arte/lixo.jpg` animada em código. Mais 12 do vidIQ. O porco só aparece quando é citado.
+Versão 6 (31/12): saiu de vez a parte do lixo e do porco, da fala e da legenda (o André achou que dá ar de que a proteína não é boa; `emenda4.py` e `arte/lixo.jpg` ficaram sem uso). Apagada a terceira mão da loira em todas as cenas e na capa (`scripts/mao.py`), sem gasto.
 
 ## Aprendizado
+- Contar braços e mãos de cada personagem antes de animar.
+- Curiosidade que liga o produto a lixo ou bicho não entra, mesmo sendo verdade.
 - Ao cortar uma fala, conferir se sobrou na imagem algo que só aquela fala explicava (o porquinho).
 - Conta com duas medidas (leite e soro) confunde: mostrar o caminho com desenho e seta antes do número.
 - Bolinha "determinada" sai com cara de brava: pedir olhos redondos, sem sobrancelha.
