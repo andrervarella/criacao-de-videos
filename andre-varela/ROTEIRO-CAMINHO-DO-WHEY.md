@@ -65,5 +65,6 @@ Personagens: `personagens-virais/whey/opcoes-whey-homens-21-a-26.jpg` (originais
 |---|---|---|
 | 1 kg de whey concentrado pede uns 110 a 170 L de soro (WPC-70 e WPC-80; soro com 0,6 a 0,8% de proteína) | Jayaprakasha e Yoon 2005, animbiosci.org/upload/pdf/18_68.pdf | Soro é 85 a 95% do leite, então dá mais de 100 L de leite. Dizer "mais de cem litros". O mesmo leite também vira queijo |
 | Uma dose de 30 g = soro de uns 4 L de leite (3,3 a 5,1 L de soro) | conta com os números acima | aproximado |
+| 100 L de leite dão uns 10 kg de queijo, 90 L de soro e 0,7 kg de whey (segunda checagem) | abruzzispur.substack.com/p/indias-whey-protein-gap-and-precision (análise do setor, não acadêmica); bate com a conta do estudo acima (90 L de soro = 0,5 a 0,8 kg) | aproximado: dizer "uns 700 gramas" |
 | O soro era descartado ou dado a porcos | agrilifetoday.tamu.edu; foodprint.org | |
 | O corpo renova 300 a 400 g de proteína por dia e come 50 a 80 g; recicla quase tudo | PubMed 22139560 | |
