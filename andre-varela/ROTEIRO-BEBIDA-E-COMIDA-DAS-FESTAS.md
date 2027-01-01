@@ -6,7 +6,7 @@ Mesmo sistema da série: gancho, figurão esquisito, corpo por dentro fofo, term
 |---|---|
 | Treinou pesado, tomou o whey... e de noite virou umas oito latinhas? Olha o que aconteceu com o seu músculo! | FIGURÃO erguendo o halter; corte seco, o mesmo de ressaca, com gelo na cabeça |
 | Depois do treino, o músculo entra em reforma. Chega proteína e a turma trabalha a noite inteira! | DENTRO: fibra com a turminha de aminoácidos trabalhando. Termo: SÍNTESE PROTEICA |
-| Aí chega o álcool. O corpo não tem onde guardar ele, então larga quase tudo pra se livrar dele primeiro. | DENTRO: gotinhas bagunceiras furando a fila no fígado. Termo: METABOLISMO DO ÁLCOOL |
+| Aí chega o álcool. O corpo não tem onde guardar ele, então passa ele na frente da fila, pra se livrar logo! (texto final gravado) | DENTRO: gotinhas bagunceiras furando a fila no fígado. Termo: METABOLISMO DO ÁLCOOL |
 | E a reforma do músculo desacelera: rendeu quase um quarto a menos. Mesmo com proteína! | DENTRO: metade da turminha para e boceja; barra caindo 24% |
 | A queima de gordura também vai pro fim da fila. Com menos de duas latinhas, ela já despenca por algumas horas! | DENTRO: células de gordura de férias, deitadas na rede. Termo: OXIDAÇÃO DE GORDURA |
 | E o sono? Você apaga rápido... mas dorme pior. A bebida encurta a fase dos sonhos. | FIGURÃO roncando; cérebro com a luz do sonho piscando. Termo: SONO REM |
