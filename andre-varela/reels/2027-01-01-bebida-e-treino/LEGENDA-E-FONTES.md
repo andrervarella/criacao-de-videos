@@ -1,27 +1,40 @@
-# Bebida e treino (01/01/2027, 54 s)
-Personagens: 6 (careca do bigodão ruivo) e 1 (loiro do queixão), escolhidos pelo André.
+# Ressaca da virada e treino (01/01/2027, v2, 72 s)
+Personagens: 6 (bigodudo ruivo) e 1 (loiro do queixão). Cerveja fictícia de piada: "Skolapso", lata lilás e verde, desenho próprio, sem copiar logo.
 
 ## Legenda
-Bebeu depois do treino? Olha o que acontece com o seu músculo 🍺💪
+Encheu a cara no Réveillon e hoje a cabeça tá explodindo? 🎆🥴
 
-Depois do treino, o músculo entra em reforma. Aí chega o álcool, e o corpo não tem onde guardar ele. Então passa ele na frente da fila:
+Olha o que tá rolando aí dentro:
 
-🔧 a construção de músculo desacelera: depois de beber pesado, rendeu quase um quarto a menos nas horas seguintes, mesmo com proteína
-🔥 a queima de gordura despenca por algumas horas, e menos de duas latinhas já fazem isso
-😴 você apaga rápido, mas dorme pior: a fase dos sonhos encolhe
+🤢 Estômago: o álcool irrita a parede, e vem o enjoo
+🚽 Rim: ele bagunça o aviso de segurar água. É xixi a noite inteira e boca seca
+🧪 Fígado: o álcool vira acetaldeído, que é ainda mais tóxico
+🔥 Corpo todo: entra em alerta, inflamado. Por isso parece gripe
 
-Perdeu tudo? Não! Uma noite não apaga o seu ano de treino. O problema é quando a festa vira rotina.
+Só beber água não cura a ressaca. Mata a sede, mas quem resolve é o tempo!
 
-Vai beber? Bebe menos, come antes, toma água no meio e não dirige. E se você não bebe, não tem motivo pra começar 😉
+E o treino? Depois de beber pesado, a construção de músculo rendeu quase um quarto a menos nas horas seguintes, mesmo com proteína. Mas calma: uma noite não apaga o seu ano de treino. O problema é quando a festa vira rotina.
 
-Toma remédio, está grávida ou tem alguma doença? Fala com o médico antes.
+Hoje é água, comida leve e descanso. E não dirige enquanto não estiver bem.
 
-Manda pra aquele amigo que treina na segunda e some na sexta 😂
+⚠️ Cuidado com remédio: paracetamol com álcool pode fazer mal pro fígado. Na dúvida, fala com o farmacêutico ou com o médico. Vômito que não para, confusão ou dificuldade pra respirar: liga 192.
 
-#treino #musculação #hipertrofia #anonovo #personaltrainer
+Manda pra aquele amigo que encheu a cara e hoje sumiu do grupo 😂
 
-## Fontes e cuidados
-Tabela em `../../ROTEIRO-BEBIDA-E-COMIDA-DAS-FESTAS.md`. O 24% (Parr 2014, PMC3922864) é de dose alta, 1,5 g de álcool por kg, umas 8 latas para 75 kg, em só 8 homens: por isso a tela diz "depois de beber pesado". A queda da queima de gordura (Siler 1999, 24 g de álcool) dura horas e também veio de 8 homens. "Cem quilos" é sensação: a revisão de 2019 não achou queda clara de força.
+(Skolapso é uma cerveja de mentira, tá?)
+
+#ressaca #anonovo #treino #musculação #personaltrainer
+
+## Fontes da ressaca
+- Estômago, rim (vasopressina), acetaldeído, inflamação, sono, só o tempo cura, paracetamol: NIAAA, https://niaaa.nih.gov/publications/brochures-and-fact-sheets/resaca
+- Água não cura; desidratação e ressaca andam juntas, mas são coisas separadas: Mackus 2024, PubMed 39069212
+- Inflamação como causa principal proposta: Turner 2024 (revisão). A causa exata ainda é estudada.
+
+## Fontes do treino
+Tabela em `../../ROTEIRO-BEBIDA-E-COMIDA-DAS-FESTAS.md`. O 24% (Parr 2014, PMC3922864) é de dose alta, umas 8 latas para 75 kg, em só 8 homens: por isso "depois de beber pesado". Queima de gordura: Siler 1999, 24 g de álcool, 8 homens, por horas.
+
+## Cuidado com a marca
+"Skolapso" lembra o nome de uma cerveja real. É paródia pedida pelo André; não usar em anúncio pago nem em post de parceria. Conferir com advogado se for impulsionar.
 
 ## Gasto
-vidIQ: 84 em imagens e 96 em clipes. PixelLab: US$ 0,08 na música. As cenas de dentro do corpo são animadas em código (`scripts/viva.py`).
+v1: vidIQ 180, PixelLab US$ 0,08. v2: ElevenLabs 4.840 (8 imagens e a narração) e vidIQ 12 (clipe do Réveillon em 480p). Cenas do corpo animadas em código (`scripts/viva.py`). Versão 1 em `scripts/cena-v1.py` e `som-v1.py`.
