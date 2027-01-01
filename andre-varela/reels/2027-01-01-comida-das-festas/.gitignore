@@ -1,4 +1,3 @@
 *.mp4
-audio/narracao.mp3
+audio/narracao*.mp3
 __pycache__/
-audio/narracao-original.mp3
