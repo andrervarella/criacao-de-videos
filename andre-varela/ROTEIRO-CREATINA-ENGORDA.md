@@ -1,14 +1,14 @@
 # Roteiro: Creatina engorda? (02/01/2027, uns 65 a 70 s)
 
-Situação: tema aprovado pelo André em 01/01/2027. Personagens: esperando ele escolher (37 a 41).
+Situação: vídeo pronto em 02/01/2027, com os personagens 38 e 37. Texto final e mudanças em `reels/2027-01-02-creatina-engorda/LEGENDA-E-FONTES.md`.
 Gancho visual: a pessoa de creatina na mão sobe na balança e surta. Não repetir a cena da ceia: aqui a balança "fala" e a camiseta aperta no braço.
 
 ## Narração
 Começou a creatina... e a balança subiu? Calma! Isso não é gordura!
 
-Olha pra onde ela vai. Você toma, ela cai no sangue, e o músculo puxa quase tudo pra dentro. Só que a creatina não entra sozinha: ela leva água junto!
+Olha pra onde ela vai. Você toma, ela cai no sangue, e o músculo puxa pra dentro. Só que a creatina não entra sozinha: ela leva água junto!
 
-O músculo fica mais cheio, e a balança sobe. Nos estudos, dá perto de um quilo, em média. E a gordura? Não aumentou!
+O músculo fica mais cheio, e a balança sobe. Dá perto de um quilo, em média. E a gordura? Não aumentou!
 
 E pra que serve? Na hora da força, o músculo gasta a energia dele em segundos. A creatina recarrega rapidinho, e você consegue aquela repetição a mais. É assim, treinando, que o músculo cresce!
 
